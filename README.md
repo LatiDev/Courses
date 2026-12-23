@@ -1,0 +1,1 @@
+Those course are generated with a custom claude course-writer skill
