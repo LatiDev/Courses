@@ -1,0 +1,1977 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=3pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=4em
+
+% ---------- code styling ----------
+\lstdefinestyle{term}{
+  basicstyle=\ttfamily\small, backgroundcolor=\color{black!5},
+  frame=single, rulecolor=\color{black!30}, breaklines=true,
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  upquote=true, aboveskip=6pt, belowskip=6pt,
+  xleftmargin=4pt, xrightmargin=4pt}
+\lstdefinestyle{inl}{basicstyle=\ttfamily\small, upquote=true}
+\lstset{style=term}
+\newcommand{\cmd}{\lstinline[style=inl]}
+
+% ---------- boxes ----------
+\newtcolorbox{goalbox}{breakable,colback=blue!4,colframe=blue!60!black,
+  title={Learning objectives},fonttitle=\bfseries}
+\newtcolorbox{termbox}[1]{breakable,colback=green!4,colframe=green!40!black,
+  title={Industry term: #1},fonttitle=\bfseries}
+\newtcolorbox{tipbox}{breakable,colback=yellow!8,colframe=orange!70!black,
+  title={Pro tip},fonttitle=\bfseries}
+\newtcolorbox{warnbox}{breakable,colback=red!5,colframe=red!60!black,
+  title={Warning},fonttitle=\bfseries}
+\newtcolorbox{checkbox}{breakable,colback=gray!8,colframe=gray!60!black,
+  title={Verify it worked},fonttitle=\bfseries}
+
+% ---------- exercises / solutions ----------
+\newenvironment{exlist}
+  {\begin{enumerate}[label=\textbf{\thechapter.\arabic*},leftmargin=3.4em,itemsep=5pt]}
+  {\end{enumerate}}
+\newcounter{solc}
+\newenvironment{sollist}
+  {\begin{enumerate}[label=\textbf{\thesolc.\arabic*},leftmargin=3.4em,itemsep=4pt]}
+  {\end{enumerate}}
+\newcommand{\solchap}[2]{\setcounter{solc}{#1}\section*{Chapter #1 --- #2}%
+  \addcontentsline{toc}{section}{Chapter #1 --- #2}}
+\newcommand{\lv}[1]{\textsc{[#1]}}
+\newcommand{\st}[1]{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}
+
+\title{\Huge\bfseries npm from Zero to Professional\\[6pt]
+\Large A step-by-step, drill-based course on the Node Package Manager}
+\author{Self-study course --- 15 chapters, 200+ exercises with solutions}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+% =====================================================================
+\chapter*{How to Use This Course}
+\addcontentsline{toc}{chapter}{How to Use This Course}
+
+\textbf{Goal.} Take you from ``I have heard of \cmd|npm install|'' to being able to
+manage dependencies, automate tasks, publish packages, secure a supply chain and
+run reproducible builds in CI --- using the vocabulary professionals use.
+
+\textbf{The loop (repeat for every chapter).}
+\begin{enumerate}
+  \item \textbf{Read} the chapter. Boxes labelled \emph{Industry term} define the jargon you will hear in teams and job interviews.
+  \item \textbf{Type} every command yourself in a scratch folder. Do not copy-paste blindly: typing builds muscle memory.
+  \item \textbf{Drill}: do the exercises \emph{before} looking at the solutions. Attempt, then check, then retry the ones you missed a day later (spaced repetition).
+  \item \textbf{Verify}: most hands-on exercises end with an expected result you can compare to your terminal.
+\end{enumerate}
+
+\textbf{Exercise tags.}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Tag & Meaning \\ \midrule
+\lv{Recall} & Remember a definition or fact. \\
+\lv{Command} & Write the exact command line (then run it to check). \\
+\lv{Predict} & Say what will happen \emph{before} running it. \\
+\lv{Fix} & Something is broken; find and repair it. \\
+\lv{Scenario} & Real-world situation; decide what a professional would do. \\
+\lv{Lab} & Multi-step hands-on task with a verification checklist. \\ \bottomrule
+\end{tabular}
+\end{center}
+Difficulty: \st{1} easy, \st{2} medium, \st{3} hard.
+
+\textbf{Setup (do this now).}
+\begin{enumerate}
+  \item Install the current \emph{LTS} (Long-Term Support) release of Node.js from \texttt{nodejs.org}. npm is bundled with it.
+  \item Open a terminal (PowerShell, Terminal, bash --- all work). Create a scratch folder:
+\begin{lstlisting}
+$ mkdir npm-lab
+$ cd npm-lab
+\end{lstlisting}
+  \item A leading \cmd|$| in listings is the prompt; do not type it. Lines without it are output.
+\end{enumerate}
+
+\begin{warnbox}
+This course targets npm 10/11 (Node 20/22/24 era). Always check your own version with \cmd|npm -v|. Exact output formatting and some defaults differ between versions; the concepts do not. Where a behaviour is version-dependent it is flagged.
+Many exercises need internet access to reach the public registry.
+\end{warnbox}
+
+\textbf{Roadmap.}
+\begin{center}
+\begin{tabular}{@{}cp{2cm}p{10.5cm}@{}}
+\toprule
+ & Chapters & Theme \\ \midrule
+\textbf{Core} & 1--4 & What npm is, \texttt{package.json}, installing, semantic versioning \\
+\textbf{Daily work} & 5--8 & Scripts, \texttt{npx}/executables, maintenance, lockfiles \\
+\textbf{Professional} & 9--12 & Configuration/registries, publishing, workspaces and advanced dependency types, security \\
+\textbf{Expert} & 13--15 & CI/CD and containers, troubleshooting, capstone project \\ \bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\chapter{Foundations: What npm Is}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Distinguish Node.js, npm the CLI, and the npm registry.
+  \item Use the terms \emph{package}, \emph{module}, \emph{dependency}, \emph{registry}, \emph{manifest}.
+  \item Check your installation and query the registry from the command line.
+\end{itemize}
+\end{goalbox}
+
+\section{The three meanings of ``npm''}
+People say ``npm'' and mean one of three things:
+\begin{enumerate}
+  \item The \textbf{CLI} (command-line interface): the program \cmd|npm| you run in a terminal.
+  \item The \textbf{registry}: the giant public server (\texttt{registry.npmjs.org}) that stores packages and their metadata.
+  \item The \textbf{website/company} (npmjs.com), now owned by GitHub/Microsoft.
+\end{enumerate}
+The name is usually read as ``Node Package Manager'', though officially it is not an acronym.
+
+\begin{termbox}{Package manager}
+A tool that automates \emph{finding}, \emph{downloading}, \emph{versioning}, \emph{installing} and \emph{removing} reusable code (libraries and tools) so you do not copy files by hand.
+\end{termbox}
+
+\begin{termbox}{Runtime}
+The environment that executes your code. Node.js is a JavaScript runtime built on Chrome's V8 engine. npm is \emph{not} the runtime; it is a tool that ships alongside it.
+\end{termbox}
+
+\section{Core vocabulary}
+\begin{center}
+\begin{tabular}{@{}>{\bfseries}p{3.2cm}p{11.5cm}@{}}
+\toprule
+Term & Meaning \\ \midrule
+Package & A folder (or tarball) described by a \texttt{package.json}; the unit you publish and install. \\
+Module & A single file/unit of code that can be loaded with \cmd|require()| or \cmd|import|. A package may contain many modules. \\
+Dependency & A package your project needs in order to work. \\
+Transitive dependency & A dependency of your dependency (indirect). \\
+Dependency tree/graph & All direct and transitive dependencies together. \\
+Registry & A server that hosts packages (public default: npmjs; private ones exist). \\
+Manifest & The metadata file of a package: \texttt{package.json}. \\
+Tarball & A compressed \texttt{.tgz} archive; the format in which packages travel. \\
+Scope & A namespace prefix such as \texttt{@acme}, giving names like \texttt{@acme/ui}. \\
+Semver & Semantic Versioning, the \texttt{MAJOR.MINOR.PATCH} scheme (Chapter 4). \\
+CLI & Command-line interface. \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Checking your installation}
+\begin{lstlisting}
+$ node -v
+v22.11.0
+$ npm -v
+10.9.0
+$ npm help
+$ npm help install
+$ npm config get registry
+https://registry.npmjs.org/
+\end{lstlisting}
+Your numbers will differ. \cmd|npm -v| and \cmd|npm --version| are identical. \cmd|npm help <cmd>| (or \cmd|npm <cmd> -h| for a short usage line) opens documentation for any command.
+
+Where is it installed?
+\begin{lstlisting}
+$ where.exe npm        # Windows (PowerShell/cmd)
+$ which npm            # macOS / Linux / Git Bash
+\end{lstlisting}
+
+\section{Talking to the registry (read-only)}
+You can inspect packages without installing anything:
+\begin{lstlisting}
+$ npm view lodash version          # latest published version
+$ npm view lodash versions --json  # every version ever published
+$ npm view express dist-tags       # named pointers such as latest/next
+$ npm view express dependencies    # what express itself depends on
+$ npm search "http server"         # keyword search
+$ npm docs lodash                  # opens the homepage in a browser
+\end{lstlisting}
+\begin{termbox}{Dist-tag}
+A named, movable label pointing to a version (e.g.\ \texttt{latest}, \texttt{next}, \texttt{beta}). \cmd|npm install pkg| installs whatever \texttt{latest} points to.
+\end{termbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} List the three things people can mean by ``npm''.
+  \item \lv{Recall} \st{1} In one sentence each, what do Node.js and npm do, and how are they delivered to your machine?
+  \item \lv{Command} \st{1} Print the installed Node.js version.
+  \item \lv{Command} \st{1} Print the installed npm version using the \emph{long} flag.
+  \item \lv{Command} \st{1} Open the built-in help page for the \texttt{install} command.
+  \item \lv{Command} \st{1} Print the URL of the registry your npm is configured to use.
+  \item \lv{Command} \st{1} Show where the \cmd|npm| executable lives on your machine (use the right command for your OS).
+  \item \lv{Recall} \st{1} True or false (explain each):
+    \begin{enumerate}[label=(\alph*)]
+      \item npm and Node.js are the same program.
+      \item The public registry is the only registry npm can use.
+      \item A package can contain several modules.
+      \item A transitive dependency is one you list yourself in your manifest.
+    \end{enumerate}
+  \item \lv{Recall} \st{2} Match each term to its definition: (1) manifest, (2) tarball, (3) scope, (4) dist-tag, (5) registry. \\
+    (a) named pointer to a version \quad (b) \texttt{.tgz} archive \quad (c) server hosting packages \quad (d) \texttt{@name/} namespace \quad (e) \texttt{package.json}.
+  \item \lv{Command} \st{1} Without installing it, print the latest version of the package \texttt{express}.
+  \item \lv{Command} \st{2} Print the dist-tags of \texttt{express}.
+  \item \lv{Command} \st{2} Print the list of runtime dependencies of the \texttt{express} package.
+  \item \lv{Scenario} \st{2} A colleague says: ``I installed npm from a random website but \cmd|node| says command not found.'' Explain what is likely wrong and the normal way to get both tools.
+  \item \lv{Recall} \st{2} Explain the difference between a \emph{package} and a \emph{module}. Give an example where one package has multiple modules.
+  \item \lv{Predict} \st{1} You run \cmd|npm view lodash version| twice, a month apart, offline the second time. What happens the second time, and why does the first answer possibly differ from the second if you were online?
+  \item \lv{Lab} \st{1} In \texttt{npm-lab}: (1) record your \cmd|node -v| and \cmd|npm -v|; (2) find the latest version of \texttt{react} and of \texttt{left-pad} (note anything unusual in the output for the latter); (3) list \emph{how many} versions of \texttt{lodash} exist using \cmd|npm view lodash versions --json| and counting lines/items. \\
+  \emph{Verify:} compare with the Chapter 1 solutions.
+\end{exlist}
+
+% =====================================================================
+\chapter{The Manifest: package.json}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Create a project with \cmd|npm init| and edit the manifest correctly.
+  \item Know the key fields and the JSON rules that trip up beginners.
+  \item Use \cmd|npm pkg| to read and write fields from the command line.
+\end{itemize}
+\end{goalbox}
+
+\section{Creating a project}
+\begin{lstlisting}
+$ mkdir hello-npm
+$ cd hello-npm
+$ npm init -y        # -y / --yes accepts every default
+\end{lstlisting}
+Without \cmd|-y|, \cmd|npm init| asks questions interactively (name, version, description, entry point, test command, repository, keywords, author, license). The result is a \texttt{package.json}:
+\begin{lstlisting}
+{
+  "name": "hello-npm",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
+\end{lstlisting}
+
+\begin{termbox}{Manifest}
+The machine-readable description of a package. npm, bundlers, linters and CI all read it. In a team it is the \emph{source of truth} for dependencies and scripts, and it is always committed to version control.
+\end{termbox}
+
+\section{Key fields}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{3cm}p{12cm}@{}}
+\toprule
+\textrm{Field} & Purpose \\ \midrule
+name & Package identifier. Lowercase, URL-safe, max 214 chars, cannot start with \texttt{.} or \texttt{\_}. May be scoped (\texttt{@acme/ui}). \\
+version & Current version, must be valid semver. \textbf{name + version} are the only fields required to publish. \\
+description, keywords & Shown in search results. \\
+main & Entry file when someone does \cmd|require("your-pkg")|. \\
+exports & Modern, stricter replacement/superset of \texttt{main}; defines what consumers may import (Ch.\ 10). \\
+type & \texttt{"module"} makes \texttt{.js} files ES modules; default is CommonJS. \\
+scripts & Named shell commands run with \cmd|npm run| (Ch.\ 5). \\
+dependencies & Packages needed at runtime. \\
+devDependencies & Packages needed only for development/build/test. \\
+bin & Maps command names to executable files (Ch.\ 6). \\
+files & Allow-list of what gets published (Ch.\ 10). \\
+engines & Required Node/npm versions (advisory unless \texttt{engine-strict} is set). \\
+private & \texttt{true} blocks accidental publishing. \\
+license & An SPDX identifier such as \texttt{MIT}, \texttt{Apache-2.0}, \texttt{ISC}. \\
+repository, homepage, bugs & Links used by the registry page and by \cmd|npm repo|/\cmd|npm bugs|. \\
+workspaces & Monorepo member globs (Ch.\ 11). \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{termbox}{SPDX}
+Software Package Data Exchange: a standard list of short license identifiers (\texttt{MIT}, \texttt{Apache-2.0}, \texttt{GPL-3.0-only}) so tools can read licenses automatically.
+\end{termbox}
+
+\section{JSON rules that bite}
+\begin{itemize}
+  \item Keys and strings use \textbf{double quotes} only. No single quotes.
+  \item \textbf{No comments}, no trailing commas.
+  \item Duplicate keys are a bug (the last one silently wins).
+  \item Escape double quotes inside strings with a backslash.
+\end{itemize}
+
+\section{Editing from the command line}
+\begin{lstlisting}
+$ npm pkg get name                          # "hello-npm"
+$ npm pkg set description="My first package"
+$ npm pkg set scripts.start="node index.js"
+$ npm pkg delete keywords
+$ npm pkg get scripts
+\end{lstlisting}
+\cmd|npm pkg| edits \texttt{package.json} safely (always valid JSON), handy in scripts and CI.
+
+\begin{tipbox}
+Set personal defaults once so \cmd|npm init| is pre-filled:
+\cmd|npm config set init-author-name "Your Name"| and \cmd|npm config set init-license MIT|.
+\end{tipbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Command} \st{1} Create a new folder \texttt{demo1} and generate a \texttt{package.json} with all defaults in one command.
+  \item \lv{Recall} \st{1} Which two fields are mandatory for publishing a package?
+  \item \lv{Recall} \st{1} Which of these are valid new package names? (a) \texttt{my-lib} (b) \texttt{My-Lib} (c) \texttt{@acme/ui} (d) \texttt{.hidden} (e) \texttt{left\_pad} (f) \texttt{has space} (g) \texttt{\_private}
+  \item \lv{Fix} \st{1} Find \emph{all} errors in this file:
+\begin{lstlisting}
+{
+  'name': "demo",
+  "version": "1.0.0", // first release
+  "scripts": {
+    "start": "node index.js",
+  }
+}
+\end{lstlisting}
+  \item \lv{Command} \st{1} Using \cmd|npm pkg|, set the description to \texttt{Learning npm}.
+  \item \lv{Command} \st{1} Using \cmd|npm pkg|, print only the \texttt{version}.
+  \item \lv{Command} \st{2} Using \cmd|npm pkg|, add a script \texttt{start} that runs \cmd|node index.js|.
+  \item \lv{Command} \st{2} Using \cmd|npm pkg|, delete the \texttt{keywords} field.
+  \item \lv{Recall} \st{1} What does \cmd|"private": true| do and when would you set it?
+  \item \lv{Recall} \st{2} What is the difference between \texttt{main} and \texttt{type}?
+  \item \lv{Predict} \st{2} Your \texttt{package.json} has \cmd|"type": "module"| and \texttt{index.js} contains \cmd|const fs = require("fs")|. You run \cmd|node index.js|. What happens?
+  \item \lv{Scenario} \st{2} Your library only works on Node 20 or newer. Which field documents this, and is it enforced by default?
+  \item \lv{Recall} \st{2} Match field to purpose: (1) \texttt{bin} (2) \texttt{files} (3) \texttt{engines} (4) \texttt{license} (5) \texttt{devDependencies}. \\
+    (a) tools only needed to build/test (b) legal terms (c) what gets published (d) executables to expose (e) supported runtimes.
+  \item \lv{Fix} \st{2} Give the shortest \emph{valid} \texttt{package.json} that is publishable (write it out).
+  \item \lv{Scenario} \st{2} A teammate commits a \texttt{package.json} containing a \texttt{//} comment to ``document the scripts''. Why does everything break and what is the common workaround?
+  \item \lv{Lab} \st{2} In a new folder: (1) \cmd|npm init| interactively, entering license \texttt{MIT}; (2) set description via \cmd|npm pkg|; (3) set \texttt{type} to \texttt{module}; (4) add \cmd|"private": true|. \\
+    \emph{Verify:} \cmd|npm pkg get license type private| prints an object showing \texttt{MIT}, \texttt{module}, \texttt{true}.
+\end{exlist}
+
+% =====================================================================
+\chapter{Installing and Removing Packages}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Install runtime, development and global packages and know where each lands.
+  \item Explain \texttt{node\_modules}, hoisting and Node's resolution algorithm.
+  \item Install from the registry, a local folder, a tarball or git; list and uninstall.
+\end{itemize}
+\end{goalbox}
+
+\section{The basic command}
+\begin{lstlisting}
+$ npm install lodash            # aliases: npm i, npm add
+$ npm install                   # no argument: install everything in package.json
+$ npm uninstall lodash          # aliases: remove, rm, un, r
+\end{lstlisting}
+After \cmd|npm install lodash| three things change:
+\begin{enumerate}
+  \item \texttt{package.json} gains \cmd|"dependencies": { "lodash": "^4.17.21" }|.
+  \item A \texttt{node\_modules/} directory appears containing lodash (and its dependencies).
+  \item A \texttt{package-lock.json} is created/updated (Chapter 8).
+\end{enumerate}
+
+\begin{termbox}{Dependency types}
+\textbf{dependencies} --- needed when the program runs in production (\texttt{express}, \texttt{react}). \\
+\textbf{devDependencies} --- needed only to develop, build, lint or test (\texttt{jest}, \texttt{eslint}, \texttt{typescript}, \texttt{@types/*}). \\
+Install a dev dependency with \cmd|-D| / \cmd|--save-dev|.
+\end{termbox}
+
+\begin{lstlisting}
+$ npm install --save-dev eslint     # or: npm i -D eslint
+$ npm install -E lodash             # --save-exact: record 4.17.21, not ^4.17.21
+$ npm install lodash@4.17.20        # a specific version
+$ npm install lodash@^3             # newest 3.x
+$ npm install lodash@latest         # whatever the 'latest' dist-tag is
+$ npm install -g typescript         # global (machine-wide), see below
+\end{lstlisting}
+
+\section{node\_modules and resolution}
+\begin{termbox}{Hoisting / flat tree}
+Since npm 3 the installer tries to place packages as high as possible (flat) in \texttt{node\_modules} to avoid duplicates. If two packages need \emph{incompatible} versions of the same dependency, npm nests one copy inside the consumer's own \texttt{node\_modules}.
+\end{termbox}
+When you write \cmd|require("lodash")|, Node looks in \texttt{./node\_modules/lodash}, then \texttt{../node\_modules/lodash}, then the parent's, and so on up to the filesystem root. That is the \textbf{module resolution algorithm}; it is why a dependency nested deeper does not clash with a higher one.
+
+\begin{warnbox}
+Never commit \texttt{node\_modules}. It is huge, platform-specific and reproducible from the manifest plus lockfile. Add \texttt{node\_modules/} to \texttt{.gitignore}.
+\end{warnbox}
+
+\section{Global installs}
+\cmd|npm install -g| puts packages (usually CLI tools) in a machine-wide prefix directory, not in your project. Prefer \emph{local} installs + \cmd|npx| or scripts (Chapters 5--6) so every teammate uses the same tool version. Inspect globals with \cmd|npm ls -g --depth=0| and the global location with \cmd|npm prefix -g|.
+
+\section{Other install sources}
+\begin{lstlisting}
+$ npm install ../my-lib                     # local folder  -> "file:../my-lib"
+$ npm install ./my-lib-1.0.0.tgz            # local tarball
+$ npm install github:expressjs/express      # a git repository
+$ npm install https://example.com/pkg.tgz   # a remote tarball
+$ npm install my-alias@npm:lodash@4         # alias: install lodash under another name
+\end{lstlisting}
+
+\section{Looking inside}
+\begin{lstlisting}
+$ npm ls                    # whole tree
+$ npm ls --depth=0          # only direct dependencies
+$ npm ls lodash             # who needs lodash, and which version?
+$ npm ls --all              # include everything deeply
+\end{lstlisting}
+
+\begin{checkbox}
+After \cmd|npm i lodash|: \cmd|npm ls --depth=0| shows \texttt{lodash@4.x.x}; \cmd|npm pkg get dependencies| shows it; the folder \texttt{node\_modules/lodash} exists.
+\end{checkbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Command} \st{1} Install \texttt{lodash} as a normal dependency.
+  \item \lv{Command} \st{1} Install \texttt{eslint} as a development dependency (short flag).
+  \item \lv{Command} \st{1} Install exactly version \texttt{4.17.20} of \texttt{lodash}.
+  \item \lv{Command} \st{1} Install \texttt{express} and record its version \emph{without} a caret.
+  \item \lv{Command} \st{1} Remove \texttt{lodash} from the project and from \texttt{package.json}.
+  \item \lv{Command} \st{1} Install all dependencies of a freshly cloned project.
+  \item \lv{Command} \st{2} Install \texttt{typescript} globally, then list global packages at depth 0.
+  \item \lv{Command} \st{2} Show only the direct dependencies of the current project.
+  \item \lv{Command} \st{2} Show which packages in the tree depend on \texttt{ms}, and at which versions.
+  \item \lv{Recall} \st{1} Classify each as \texttt{dependencies} or \texttt{devDependencies} for a typical web server project: (a) \texttt{express} (b) \texttt{jest} (c) \texttt{typescript} (d) \texttt{@types/node} (e) \texttt{react} in a deployed React app (f) \texttt{eslint}.
+  \item \lv{Predict} \st{1} After \cmd|npm i lodash@4.17.21| with default settings, what exact string appears in \texttt{package.json}? And after adding \cmd|-E|?
+  \item \lv{Predict} \st{2} You run \cmd|npm install ../my-lib|. What appears in \texttt{dependencies} and what does \texttt{node\_modules/my-lib} contain (a copy or a link)?
+  \item \lv{Predict} \st{2} Package A requires \texttt{ms@\textasciicircum 2}, package B requires \texttt{ms@\textasciicircum 1}. Sketch where npm places the two copies.
+  \item \lv{Scenario} \st{1} A teammate says: ``It works on my machine. I committed \texttt{node\_modules} so you don't need to install.'' Give three reasons this is a bad practice.
+  \item \lv{Scenario} \st{2} You get \cmd|Error: Cannot find module 'express'|. List three likely causes in order of how often they occur.
+  \item \lv{Scenario} \st{2} Why do experienced teams avoid \cmd|npm install -g eslint| for project tooling?
+  \item \lv{Recall} \st{2} Explain \emph{transitive dependency} and \emph{hoisting} to a junior, with one example each.
+  \item \lv{Fix} \st{2} The command \cmd|npm install --save-dev express| was run, but production deploys (which skip dev dependencies) crash with ``Cannot find module express''. What went wrong and what is the fix?
+  \item \lv{Command} \st{3} Install lodash under the alias name \texttt{lo} (so you can \cmd|require("lo")|), pinned to major version 4.
+  \item \lv{Lab} \st{2} In a new project: install \texttt{express} (dependency), \texttt{jest} (dev), then \cmd|npm ls --depth=0|, then uninstall \texttt{jest}. \\
+    \emph{Verify:} after step 2 the tree lists both; after step 3 only \texttt{express}; \texttt{devDependencies} is empty or absent; \cmd|node -e "require('express')"| prints nothing (no error).
+\end{exlist}
+
+% =====================================================================
+\chapter{Semantic Versioning and Version Ranges}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Read and bump \texttt{MAJOR.MINOR.PATCH} correctly.
+  \item Translate caret, tilde, wildcard and comparator ranges into explicit intervals.
+  \item Decide whether a version satisfies a range, including pre-releases.
+\end{itemize}
+\end{goalbox}
+
+\section{Semver}
+\begin{termbox}{Semantic Versioning (semver)}
+A convention: version \texttt{MAJOR.MINOR.PATCH}.
+\begin{itemize}
+  \item \textbf{PATCH}: backward-compatible bug fixes.
+  \item \textbf{MINOR}: new backward-compatible functionality.
+  \item \textbf{MAJOR}: breaking changes.
+\end{itemize}
+\textbf{Pre-release}: \texttt{1.0.0-beta.2} (sorts \emph{before} \texttt{1.0.0}). \textbf{Build metadata}: \texttt{1.0.0+20130313} (ignored in precedence).
+\end{termbox}
+The \textbf{public API} is the contract; semver is a promise by maintainers, not a guarantee. Versions below \texttt{1.0.0} (``0.x'') are treated as unstable: any change may break.
+
+\section{Ranges in package.json}
+A dependency value is a \textbf{version range}, not a single version.
+\begin{center}
+\begin{tabular}{@{}>{\ttfamily}l>{\ttfamily}l p{7cm}@{}}
+\toprule
+\textrm{Range} & \textrm{Means} & Notes \\ \midrule
+1.2.3 & exactly 1.2.3 & ``pinned'' \\
+\textasciicircum 1.2.3 & >=1.2.3 <2.0.0 & \textbf{caret}: allow changes that do not modify the left-most non-zero digit; npm's default \\
+\textasciicircum 0.2.3 & >=0.2.3 <0.3.0 & left-most non-zero is the minor \\
+\textasciicircum 0.0.3 & >=0.0.3 <0.0.4 & left-most non-zero is the patch \\
+\textasciitilde 1.2.3 & >=1.2.3 <1.3.0 & \textbf{tilde}: patch updates only \\
+\textasciitilde 1.2 & >=1.2.0 <1.3.0 & \\
+\textasciitilde 1 & >=1.0.0 <2.0.0 & \\
+1.x or 1.* & >=1.0.0 <2.0.0 & wildcard \\
+* or "" & any version & risky \\
+>=1.2.0 <2.0.0 & as written & space = AND \\
+1.2.3 - 2.3.4 & >=1.2.3 <=2.3.4 & hyphen range, inclusive \\
+<1.0.0 || >=2.0.0 & either side & \texttt{||} = OR \\
+latest & the dist-tag & tags can be used as ``versions'' \\ \bottomrule
+\end{tabular}
+\end{center}
+Short forms are filled with zeros/wildcards: \texttt{\textasciicircum 1.2} = \texttt{>=1.2.0 <2.0.0}; \texttt{\textasciicircum 1} = \texttt{>=1.0.0 <2.0.0}; \texttt{\textasciicircum 0} = \texttt{>=0.0.0 <1.0.0}; \texttt{\textasciicircum 0.0} = \texttt{>=0.0.0 <0.1.0}.
+
+\section{Precedence and pre-releases}
+Order (low to high): \\
+\texttt{1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0}.
+Numeric identifiers compare as numbers (\texttt{2 < 11}); alphanumeric ones compare as text.
+
+\begin{warnbox}
+A pre-release version only satisfies a range if the range itself contains a pre-release on the \emph{same} \texttt{MAJOR.MINOR.PATCH}. So \texttt{\textasciicircum 1.2.3} does \textbf{not} match \texttt{1.3.0-beta.1}, but \texttt{\textasciicircum 1.2.3-beta.2} matches \texttt{1.2.3-beta.4} and \texttt{1.2.5}.
+\end{warnbox}
+
+\section{Experimenting}
+\begin{lstlisting}
+$ npm view lodash versions --json
+$ npm view "lodash@^3" version        # lists matches for a range
+$ npx --yes semver -r "^1.2.0" 1.2.3 1.1.0 2.0.0
+1.2.3
+\end{lstlisting}
+The \texttt{semver} CLI prints only the versions that satisfy the range (\texttt{-r}). The same library is what npm uses internally.
+
+\begin{termbox}{Pinning}
+Using an exact version (no range) to prevent automatic upgrades. Trade-off: stability vs.\ missing security patches unless you update deliberately (Chapter 7).
+\end{termbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} What does bumping each of MAJOR, MINOR, PATCH signal?
+  \item \lv{Predict} \st{1} Next version after \texttt{2.4.7} for (a) a bug fix, (b) a new feature, (c) a breaking change.
+  \item \lv{Predict} \st{1} Expand to explicit bounds: (a) \texttt{\textasciicircum 1.2.3} (b) \texttt{\textasciitilde 1.2.3} (c) \texttt{\textasciicircum 0.2.3} (d) \texttt{\textasciicircum 0.0.3} (e) \texttt{\textasciitilde 1.2} (f) \texttt{1.x}.
+  \item \lv{Predict} \st{1} Does \texttt{1.9.0} satisfy \texttt{\textasciicircum 1.2.3}? Does \texttt{2.0.0}? Does \texttt{1.2.2}?
+  \item \lv{Predict} \st{2} Does \texttt{1.2.9} satisfy \texttt{\textasciitilde 1.2.3}? Does \texttt{1.3.0}?
+  \item \lv{Predict} \st{2} Does \texttt{0.2.9} satisfy \texttt{\textasciicircum 0.2.3}? Does \texttt{0.3.0}?
+  \item \lv{Predict} \st{2} Does \texttt{0.0.4} satisfy \texttt{\textasciicircum 0.0.3}?
+  \item \lv{Predict} \st{2} For each version say \emph{yes/no} for the range \texttt{>=2 <4}: \texttt{1.9.9}, \texttt{2.0.0}, \texttt{3.9.9}, \texttt{4.0.0}.
+  \item \lv{Predict} \st{2} For the range \texttt{<1.0.0 || >=2.0.0}, test \texttt{0.9.0}, \texttt{1.5.0}, \texttt{2.0.0}.
+  \item \lv{Predict} \st{2} Expand \texttt{\textasciicircum 1.2}, \texttt{\textasciicircum 1}, \texttt{\textasciicircum 0}, \texttt{\textasciicircum 0.0}.
+  \item \lv{Predict} \st{2} Expand the hyphen range \texttt{1.2.3 - 2.3.4}. Is \texttt{2.3.4} included?
+  \item \lv{Predict} \st{3} Sort from lowest to highest: \texttt{1.0.0}, \texttt{1.0.0-rc.1}, \texttt{1.0.0-beta.11}, \texttt{1.0.0-alpha}, \texttt{1.0.0-beta.2}, \texttt{1.0.0-alpha.1}.
+  \item \lv{Predict} \st{3} Does \texttt{1.3.0-beta.1} satisfy \texttt{\textasciicircum 1.2.3}? Does \texttt{1.2.3-beta.4} satisfy \texttt{\textasciicircum 1.2.3-beta.2}? Does \texttt{1.2.5} satisfy the latter?
+  \item \lv{Command} \st{2} Using the \texttt{semver} CLI via \cmd|npx|, print which of \texttt{1.0.0 1.4.0 2.0.0 2.1.5} satisfy \texttt{\textasciicircum 2}.
+  \item \lv{Command} \st{2} List the versions of \texttt{lodash} matching \texttt{\textasciicircum 3} using \cmd|npm view|.
+  \item \lv{Scenario} \st{2} A dependency is declared as \texttt{"*"}. Why is that dangerous?
+  \item \lv{Scenario} \st{2} Compare the risk and effort of \texttt{"1.2.3"}, \texttt{"\textasciitilde 1.2.3"}, \texttt{"\textasciicircum 1.2.3"} for a production service.
+  \item \lv{Scenario} \st{3} A maintainer ships a breaking change in a PATCH release and your build breaks. Which semver rule was violated, and which two defences protect you? (Hint: Chapters 5 and 8.)
+  \item \lv{Fix} \st{2} Which dependency value would you write to accept any 4.x version \emph{but never 5}, using three different notations?
+  \item \lv{Predict} \st{3} Why does \texttt{\textasciicircum 0.2.3} refuse \texttt{0.3.0} while \texttt{\textasciicircum 1.2.3} accepts \texttt{1.3.0}? What semver convention explains it?
+  \item \lv{Lab} \st{2} Create a throwaway project and install \texttt{lodash@4.17.20}. Run \cmd|npm pkg get dependencies.lodash| and note the range. Change it by hand to \texttt{"\textasciitilde 4.17.0"} using \cmd|npm pkg set|, and run \cmd|npm install|. \\
+    \emph{Verify:} \cmd|npm ls lodash| shows a \texttt{4.17.x} version, never \texttt{4.18+}.
+\end{exlist}
+
+% =====================================================================
+\chapter{npm Scripts and Task Automation}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Define and run scripts; know which ones need \cmd|run|.
+  \item Use lifecycle hooks (\texttt{pre}/\texttt{post}), argument passing and exit codes.
+  \item Write scripts that work on every operating system.
+\end{itemize}
+\end{goalbox}
+
+\section{Defining and running scripts}
+\begin{lstlisting}
+{
+  "scripts": {
+    "start": "node server.js",
+    "test": "jest",
+    "build": "tsc -p .",
+    "lint": "eslint .",
+    "hello": "echo hi"
+  }
+}
+\end{lstlisting}
+\begin{lstlisting}
+$ npm start            # shortcut
+$ npm test             # shortcut (also: npm t)
+$ npm run build        # everything else needs 'run'
+$ npm run              # list all scripts
+$ npm run hello
+> hello-npm@1.0.0 hello
+> echo hi
+
+hi
+\end{lstlisting}
+Only \texttt{start}, \texttt{stop}, \texttt{restart} and \texttt{test} have shortcuts. If \texttt{start} is missing and \texttt{server.js} exists, \cmd|npm start| runs \cmd|node server.js| by default.
+
+\begin{termbox}{Task runner}
+A tool that gives names to repeatable commands (build, test, lint). npm scripts are the lightest-weight task runner and the \emph{common interface} of the JavaScript world: nearly every repo supports \cmd|npm test|.
+\end{termbox}
+
+\section{PATH magic}
+When a script runs, npm prepends \texttt{node\_modules/.bin} to \texttt{PATH}. So a locally installed \texttt{eslint} can be called as plain \cmd|eslint .| inside a script even if it is not installed globally. This is why local tooling plus scripts gives every teammate and the CI server the \emph{same tool versions}.
+
+\section{Lifecycle hooks}
+For any script \texttt{X}, if \texttt{preX} / \texttt{postX} exist, npm runs them around it:
+\begin{lstlisting}
+"scripts": {
+  "prebuild": "rimraf dist",
+  "build":    "tsc",
+  "postbuild": "echo done"
+}
+# npm run build  ==>  prebuild, build, postbuild   (in that order)
+\end{lstlisting}
+Special lifecycle scripts run automatically at events: \texttt{prepare} (after a local \cmd|npm install| and before publishing; used for building/Git hooks), \texttt{prepublishOnly} (just before \cmd|npm publish|), \texttt{preinstall}/\texttt{install}/\texttt{postinstall} (when a package is installed --- see Chapter 12 for the security implications).
+
+\section{Arguments, chaining, exit codes}
+\begin{lstlisting}
+$ npm run build -- --watch      # args after -- go to the script's command
+$ npm run lint --silent         # hide npm's own header lines (-s)
+$ npm run maybe --if-present    # do not fail if the script does not exist
+\end{lstlisting}
+Inside a script:
+\begin{lstlisting}
+"check": "npm run lint && npm test"     // && : run second only if first exits 0
+"fallback": "npm run a || echo failed"  // || : run second only if first fails
+\end{lstlisting}
+\begin{termbox}{Exit code}
+Every process ends with a number: \texttt{0} = success, non-zero = failure. npm exits with the script's code, which is how CI knows a step failed.
+\end{termbox}
+
+\section{Cross-platform scripts}
+By default npm runs scripts with \texttt{sh} on macOS/Linux and \texttt{cmd.exe} on Windows. Therefore:
+\begin{itemize}
+  \item \cmd|NODE_ENV=production node app.js| works on Linux/macOS but fails in Windows \texttt{cmd}. Use the \texttt{cross-env} package: \cmd|cross-env NODE_ENV=production node app.js|.
+  \item \cmd|rm -rf dist| is Unix-only; use \texttt{rimraf dist}.
+  \item \cmd|cmd1 & cmd2| (parallel) is not portable; use \texttt{npm-run-all} or \texttt{concurrently}.
+\end{itemize}
+
+\begin{tipbox}
+Keep scripts short. If a script grows beyond one line, move the logic into a file (\cmd|"build": "node scripts/build.js"|) --- it becomes testable, commentable and portable.
+\end{tipbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Command} \st{1} Add a \texttt{start} script that runs \cmd|node index.js| (use \cmd|npm pkg set|).
+  \item \lv{Command} \st{1} Run the \texttt{test} script using its short alias.
+  \item \lv{Command} \st{1} List every script defined in the current project.
+  \item \lv{Recall} \st{1} Which four script names can be run \emph{without} the word \texttt{run}?
+  \item \lv{Predict} \st{1} Which commands work, which fail? (a) \cmd|npm start| (b) \cmd|npm build| (c) \cmd|npm run build| (d) \cmd|npm test| (e) \cmd|npm lint| when the scripts \texttt{start build test lint} all exist.
+  \item \lv{Predict} \st{2} Given scripts \cmd|"prebuild":"echo A"|, \cmd|"build":"echo B"|, \cmd|"postbuild":"echo C"|, what order of letters does \cmd|npm run build| print?
+  \item \lv{Predict} \st{2} Which hooks run, in order, for \cmd|npm test| when \texttt{pretest}, \texttt{test} and \texttt{posttest} all exist? What if \texttt{test} exits with code 1?
+  \item \lv{Predict} \st{2} With \cmd|"hello":"echo hi"|, write the complete terminal output of \cmd|npm run hello|, and of \cmd|npm run hello --silent|.
+  \item \lv{Command} \st{2} Run the \texttt{build} script and pass the flag \cmd|--watch| to the underlying command.
+  \item \lv{Command} \st{2} Run a script named \texttt{docs} that may not exist, without failing if missing.
+  \item \lv{Predict} \st{2} Script: \cmd|"ci": "npm run lint && npm test"|. If \texttt{lint} exits with 2, does \texttt{test} run? What is the exit code of \cmd|npm run ci|?
+  \item \lv{Fix} \st{2} This works on your Mac but fails on a Windows teammate's machine; fix it: \cmd|"start:prod": "NODE_ENV=production node app.js"|.
+  \item \lv{Fix} \st{2} \cmd|"clean": "rm -rf dist"| must work on all operating systems. Rewrite it.
+  \item \lv{Scenario} \st{2} \texttt{eslint} is only in \texttt{devDependencies}, yet \cmd|npm run lint| (script \cmd|"lint":"eslint ."|) works while typing \cmd|eslint .| in the shell fails. Explain.
+  \item \lv{Scenario} \st{2} You want \texttt{dist/} wiped before every build automatically, without remembering a second command. Write the two scripts.
+  \item \lv{Scenario} \st{3} Your CI must run lint, then unit tests, then build, stopping at the first failure. Write one \texttt{ci} script and explain how failure propagates.
+  \item \lv{Recall} \st{2} What is the difference between \texttt{prepare} and \texttt{prepublishOnly}?
+  \item \lv{Command} \st{3} Write a script \texttt{greet} that prints the value of the lifecycle-event name using \cmd|node -e| and \texttt{npm\_lifecycle\_event}. (Hint: environment variables are available on \cmd|process.env|.)
+  \item \lv{Lab} \st{2} In a new project add scripts: \cmd|"a":"echo A"|, \cmd|"prea":"echo pre"|, \cmd|"posta":"echo post"|, \cmd|"fail":"node -e \"process.exit(3)\""|, \cmd|"chain":"npm run fail && npm run a"|. \\
+    \emph{Verify:} \cmd|npm run a| prints \texttt{pre}, \texttt{A}, \texttt{post}; \cmd|npm run chain| never prints \texttt{A} and exits non-zero (check with \cmd|echo $?| on bash or \cmd|$LASTEXITCODE| in PowerShell).
+\end{exlist}
+
+% =====================================================================
+\chapter{Executables: npx, bin and npm link}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Run package binaries with \texttt{npx} without a global install.
+  \item Expose your own command-line tool through the \texttt{bin} field.
+  \item Test a package locally with \cmd|npm link| and \cmd|npm pack|.
+\end{itemize}
+\end{goalbox}
+
+\section{npx}
+\begin{termbox}{npx / npm exec}
+\cmd|npx| executes a package's command. It looks in the local project's \texttt{node\_modules/.bin} first; if not found it can download the package to a cache and run it, then discard it. \cmd|npx| is essentially an alias for \cmd|npm exec|.
+\end{termbox}
+\begin{lstlisting}
+$ npx eslint .                       # uses local eslint if installed
+$ npx --yes cowsay "hello"           # --yes: do not ask permission to download
+$ npx create-vite@latest my-app      # scaffold tools ("generators")
+$ npm create vite@latest my-app      # same thing; 'npm create X' = 'npx create-X'
+$ npx -p typescript tsc --version    # -p: package providing the command
+$ npx semver@7 -r "^7.0.0" 7.1.0     # pin the tool version at call time
+\end{lstlisting}
+If a binary is not already available, recent npm versions prompt ``Need to install the following packages \ldots\ Ok to proceed?''; \cmd|--yes| answers it automatically (useful in CI).
+
+\begin{termbox}{Scaffolding / generator}
+A tool that creates a starter project from a template (\cmd|npm create vite|, \cmd|npm create next-app|). Because it is run once, \texttt{npx} is ideal: nothing stays installed globally.
+\end{termbox}
+
+\section{Making your own CLI with bin}
+\begin{lstlisting}
+// bin/hello.js
+#!/usr/bin/env node
+const name = process.argv[2] || "world";
+console.log(`Hello, ${name}!`);
+\end{lstlisting}
+\begin{lstlisting}
+// package.json (excerpt)
+{
+  "name": "hello-cli",
+  "version": "1.0.0",
+  "bin": { "hello": "bin/hello.js" }
+}
+\end{lstlisting}
+The first line is the \textbf{shebang}: it tells Unix systems which interpreter runs the file (npm creates \texttt{.cmd} wrappers on Windows). If \texttt{bin} is a string, the command name equals the package name.
+
+\section{Local testing: link and pack}
+\begin{lstlisting}
+$ npm link                  # in the package folder: creates a global symlink
+$ hello Ada                 # now available everywhere
+Hello, Ada!
+$ npm unlink -g hello-cli   # clean up
+
+$ npm link hello-cli        # in a consumer project: use the linked package
+$ npm pack                  # build the exact tarball that publishing would upload
+hello-cli-1.0.0.tgz
+$ npm install ../hello-cli/hello-cli-1.0.0.tgz   # test-install the tarball
+\end{lstlisting}
+\begin{termbox}{Symlink}
+A filesystem pointer to another location. \cmd|npm link| uses symlinks, so edits in the source are visible instantly --- convenient, but not identical to a real install. \cmd|npm pack| tests the \emph{real} artifact.
+\end{termbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} What does \texttt{npx} do that a normal \cmd|npm install -g| does not?
+  \item \lv{Command} \st{1} Run the locally installed \texttt{eslint} binary on the current folder through \texttt{npx}.
+  \item \lv{Command} \st{2} Run \texttt{cowsay} with the message ``npm'' without being prompted to confirm the download.
+  \item \lv{Command} \st{2} Use \texttt{npx} and the \texttt{semver} CLI to print which of \texttt{1.2.3 1.4.0 2.0.0} satisfy \texttt{\textasciicircum 1.3.0}.
+  \item \lv{Command} \st{2} Run \texttt{semver} version 7 specifically to check that \texttt{7.5.0} satisfies \texttt{\textasciitilde 7.5.0}.
+  \item \lv{Command} \st{2} Print the \texttt{tsc} version using \texttt{npx} when \texttt{tsc} is provided by the package \texttt{typescript} (the package name differs from the command name).
+  \item \lv{Recall} \st{1} What is the relationship between \cmd|npm create vite| and \cmd|npx create-vite|?
+  \item \lv{Predict} \st{2} A teammate runs \cmd|npx some-tool| in CI, a fresh environment with no cache and no local install, without \cmd|--yes|. What problem can occur?
+  \item \lv{Fix} \st{2} This CLI works with \cmd|node bin/hello.js| but \cmd|hello| says ``permission denied'' / opens in an editor on Linux: \cmd|bin/hello.js| lacks its first line. Which line, and what does it do?
+  \item \lv{Command} \st{2} Write the \texttt{bin} field that exposes a command \texttt{mytool} pointing to \texttt{cli/main.js}.
+  \item \lv{Recall} \st{2} What happens if \texttt{bin} is a plain string rather than an object?
+  \item \lv{Command} \st{2} Link your package globally, then undo it.
+  \item \lv{Command} \st{2} Produce the tarball of your package without publishing it, then install it into another folder.
+  \item \lv{Scenario} \st{3} Why might a package work perfectly through \cmd|npm link| but fail after publishing and installing from the registry? (Give two causes; hint: Chapter 10 \texttt{files}.)
+  \item \lv{Scenario} \st{2} Your team needs the same version of a code generator on every machine. Compare: global install, local devDependency with script, \texttt{npx tool@x.y.z}.
+  \item \lv{Recall} \st{2} What is a \emph{shebang} and why is it ignored on Windows?
+  \item \lv{Lab} \st{2} Build the \texttt{hello-cli} above. \\
+    \emph{Verify:} (1) \cmd|node bin/hello.js Ada| prints \texttt{Hello, Ada!}; (2) after \cmd|npm link|, \cmd|hello Ada| prints the same; (3) \cmd|npm pack --dry-run| lists \texttt{bin/hello.js}; (4) after \cmd|npm unlink -g hello-cli|, \cmd|hello| is ``not found''.
+\end{exlist}
+
+% =====================================================================
+\chapter{Maintaining Dependencies}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Read \cmd|npm outdated| (Current / Wanted / Latest) and decide how to update.
+  \item Diagnose why a package is installed with \cmd|npm ls| and \cmd|npm explain|.
+  \item Clean the tree with \cmd|prune| and \cmd|dedupe|; interpret \cmd|npm audit|.
+\end{itemize}
+\end{goalbox}
+
+\section{Seeing what is out of date}
+\begin{lstlisting}
+$ npm outdated
+Package   Current  Wanted  Latest  Location
+lodash     4.17.0  4.17.21 4.17.21 node_modules/lodash
+react      17.0.2  17.0.2  18.3.1  node_modules/react
+\end{lstlisting}
+\begin{termbox}{Current / Wanted / Latest}
+\textbf{Current}: installed now. \textbf{Wanted}: the highest version allowed by the \emph{range} in \texttt{package.json}. \textbf{Latest}: the version of the \texttt{latest} dist-tag, regardless of your range. \cmd|npm outdated| exits with code 1 if something is outdated (useful in CI checks).
+\end{termbox}
+
+\section{Updating}
+\begin{lstlisting}
+$ npm update                 # move every package up to its Wanted version
+$ npm update lodash          # just one
+$ npm install react@latest   # cross a major boundary deliberately
+$ npm install react@^18      # or pick the range yourself
+\end{lstlisting}
+\cmd|npm update| never crosses a range boundary: with \texttt{\textasciicircum 17.0.2} it will not install 18. It also may raise the minimum in \texttt{package.json} (e.g.\ \texttt{\textasciicircum 1.2.3} $\to$ \texttt{\textasciicircum 1.5.0}) and rewrites the lockfile.
+
+\begin{termbox}{Breaking change / major upgrade}
+A new MAJOR version may remove or change APIs. Upgrade one dependency at a time, read its \emph{changelog}/\emph{migration guide}, run the test suite, and commit separately so you can \emph{bisect} or \emph{revert}.
+\end{termbox}
+
+\section{Why is this here?}
+\begin{lstlisting}
+$ npm ls ms                  # paths from your project down to every 'ms'
+$ npm explain ms             # alias: npm why ms  -> the dependency chain(s)
+$ npm ls --all               # everything, deeply
+$ npm ls --omit=dev          # production-only tree
+\end{lstlisting}
+
+\section{Cleaning}
+\begin{lstlisting}
+$ npm prune        # remove packages not listed in package.json ("extraneous")
+$ npm dedupe       # collapse duplicate copies where ranges allow
+$ npm cache verify # check/garbage-collect the local download cache
+\end{lstlisting}
+
+\section{Vulnerabilities: npm audit}
+\begin{lstlisting}
+$ npm audit                      # report known vulnerabilities
+$ npm audit --omit=dev           # only those affecting production deps
+$ npm audit --audit-level=high   # non-zero exit only for high/critical
+$ npm audit fix                  # apply safe (in-range) upgrades
+$ npm audit fix --force          # may apply breaking major upgrades: review!
+\end{lstlisting}
+\begin{termbox}{CVE / advisory / severity}
+A \textbf{CVE} (Common Vulnerabilities and Exposures) is a public identifier for a known security flaw. An \textbf{advisory} is the registry/GitHub description of it with affected and patched version ranges. \textbf{Severity}: low, moderate, high, critical (based on CVSS).
+\end{termbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Command} \st{1} List outdated packages in the project.
+  \item \lv{Recall} \st{1} Define Current, Wanted and Latest in your own words.
+  \item \lv{Predict} \st{2} Range \texttt{\textasciicircum 1.2.0}; versions on the registry: \texttt{1.2.0, 1.4.5, 2.0.0, 2.1.0}; \texttt{latest} tag = \texttt{2.1.0}. What are Wanted and Latest? Which does \cmd|npm update| install?
+  \item \lv{Predict} \st{2} Range \texttt{\textasciitilde 1.2.0}; available: \texttt{1.2.0, 1.2.9, 1.3.0}; latest = \texttt{1.3.0}. What are Wanted and Latest?
+  \item \lv{Predict} \st{2} Range \texttt{\textasciicircum 0.4.1}; available: \texttt{0.4.1, 0.4.8, 0.5.0}; latest = \texttt{0.5.0}. What is Wanted?
+  \item \lv{Predict} \st{2} Pinned \texttt{"3.1.0"}; available \texttt{3.1.0, 3.1.1}. What is Wanted? What does \cmd|npm update| do?
+  \item \lv{Command} \st{2} Upgrade \texttt{react} to the newest published version even if it is a new major.
+  \item \lv{Command} \st{1} Update only \texttt{lodash} within its allowed range.
+  \item \lv{Command} \st{2} Show why \texttt{ms} is in your dependency tree.
+  \item \lv{Command} \st{2} Show the production-only dependency tree.
+  \item \lv{Command} \st{1} Remove extraneous packages from \texttt{node\_modules}.
+  \item \lv{Command} \st{2} Run an audit that only considers production dependencies and fails the build only for \emph{high} or worse.
+  \item \lv{Scenario} \st{2} \cmd|npm audit fix --force| claims it fixed 3 vulnerabilities, then your tests fail. What most likely happened and what do you do?
+  \item \lv{Scenario} \st{3} Audit reports a \emph{high} vulnerability in a transitive dependency \texttt{x} pulled by \texttt{a}, and \texttt{a} has no newer release. List three options in the order you would try them. (Hint: Chapter 11 \texttt{overrides}.)
+  \item \lv{Scenario} \st{2} Your manager asks for a weekly ``dependency health'' routine. Describe a lightweight process using only commands from this chapter, and name two tools that automate it (Chapter 12/13).
+  \item \lv{Recall} \st{2} Distinguish \cmd|npm prune|, \cmd|npm dedupe| and \cmd|npm uninstall|.
+  \item \lv{Predict} \st{2} A dependency is marked \texttt{extraneous} in \cmd|npm ls|. Where did it come from and how do you remove it?
+  \item \lv{Recall} \st{2} Why is it a good habit to upgrade dependencies in separate commits?
+  \item \lv{Lab} \st{2} Install \texttt{lodash@4.17.0} and \texttt{ms@2.0.0}. Run \cmd|npm outdated|, then \cmd|npm update|, then \cmd|npm outdated| again. \\
+    \emph{Verify:} after update, lodash is \texttt{4.17.21}; the second \cmd|npm outdated| prints nothing for lodash; \texttt{ms} may still show a newer Latest only if the registry's latest major differs from your range.
+\end{exlist}
+
+% =====================================================================
+\chapter{Lockfiles and Reproducible Installs}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Explain what \texttt{package-lock.json} records and why you commit it.
+  \item Choose between \cmd|npm install| and \cmd|npm ci|.
+  \item Resolve lockfile merge conflicts and integrity errors.
+\end{itemize}
+\end{goalbox}
+
+\section{The problem}
+\texttt{package.json} says \texttt{"lodash": "\textasciicircum 4.17.0"} --- a \emph{range}. Two developers installing on different days may receive different versions. Software that builds on Monday but breaks on Tuesday without any code change is the opposite of \emph{reproducible}.
+
+\begin{termbox}{Lockfile}
+A generated file that records the \emph{exact} resolved version, download URL and integrity hash of every package in the full tree. It turns ranges into a frozen snapshot. For npm it is \texttt{package-lock.json}.
+\end{termbox}
+\begin{termbox}{Reproducible build / deterministic install}
+Same inputs (source + lockfile) $\Rightarrow$ same dependency tree on any machine at any time.
+\end{termbox}
+
+\section{Anatomy}
+\begin{lstlisting}
+{
+  "name": "hello-npm",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": { "name": "hello-npm", "version": "1.0.0",
+          "dependencies": { "lodash": "^4.17.21" } },
+    "node_modules/lodash": {
+      "version": "4.17.21",
+      "resolved": "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz",
+      "integrity": "sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg=="
+    }
+  }
+}
+\end{lstlisting}
+\begin{termbox}{Integrity hash (SRI)}
+A cryptographic checksum (e.g.\ SHA-512) of the package tarball. npm compares it on install; a mismatch (error \texttt{EINTEGRITY}) means the file changed or was corrupted --- a protection against tampering.
+\end{termbox}
+Rules: \textbf{commit} the lockfile; \textbf{never edit it by hand}; do not mix several package managers' lockfiles in one project.
+
+\section{install vs.\ ci}
+\begin{center}
+\begin{tabular}{@{}p{4cm}p{5.4cm}p{5.4cm}@{}}
+\toprule
+ & \cmd|npm install| & \cmd|npm ci| \\ \midrule
+Reads & package.json (+ lock as hint) & package-lock.json (strict) \\
+Writes lockfile? & Yes, may update it & Never \\
+\texttt{node\_modules} & Reuses/updates existing & Deletes it, installs fresh \\
+If manifest and lock disagree & Fixes up the lock & \textbf{Fails} with an error \\
+Needs a lockfile? & No & Yes \\
+Typical use & Developer machine, adding/updating & CI, deployments, clean builds \\ \bottomrule
+\end{tabular}
+\end{center}
+\cmd|ci| = ``clean install''. It is also usually faster because it skips resolution.
+
+\begin{lstlisting}
+$ npm install --package-lock-only   # update the lockfile without touching node_modules
+$ npm ci --omit=dev                 # production install from the lock
+\end{lstlisting}
+
+\section{Merge conflicts}
+Lockfiles are generated, so do \emph{not} hand-merge them. Procedure: resolve \texttt{package.json} first; then take either side's lockfile (or delete it) and run \cmd|npm install| to regenerate it consistently; review the diff; commit.
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} What problem does a lockfile solve?
+  \item \lv{Recall} \st{1} Name three pieces of information recorded for each package in the lockfile.
+  \item \lv{Recall} \st{1} Should \texttt{package-lock.json} be committed? Should \texttt{node\_modules}?
+  \item \lv{Predict} \st{2} \texttt{package.json}: \texttt{\textasciicircum 1.2.0}; lock: \texttt{1.2.5}; registry has \texttt{1.9.0}. What do \cmd|npm install| and \cmd|npm ci| install?
+  \item \lv{Predict} \st{2} You edit \texttt{package.json} to \texttt{\textasciicircum 1.4.0} but the lock still says \texttt{1.2.5}; registry has \texttt{1.9.0}. What does each of \cmd|npm install| and \cmd|npm ci| do?
+  \item \lv{Predict} \st{2} You delete \texttt{package-lock.json} and run \cmd|npm install| on the project from exercise 8.4. Which version do you get, and why is that risky?
+  \item \lv{Command} \st{1} Which command is correct for a CI pipeline: install or ci? Write it with a flag that skips dev dependencies.
+  \item \lv{Command} \st{2} Regenerate only the lockfile without downloading into \texttt{node\_modules}.
+  \item \lv{Scenario} \st{2} Pull request shows 4,000 changed lines in \texttt{package-lock.json} after a one-line manifest change. Is that necessarily a problem? What should you check?
+  \item \lv{Scenario} \st{3} Git reports a merge conflict in \texttt{package-lock.json}. Describe the exact steps.
+  \item \lv{Scenario} \st{2} CI fails with \texttt{npm ci can only install packages when your package.json and package-lock.json are in sync}. What happened and how do you fix it?
+  \item \lv{Scenario} \st{3} CI fails with \texttt{EINTEGRITY}. Give two possible causes and how you would investigate.
+  \item \lv{Recall} \st{2} Why is ``it works on my machine'' less likely with a committed lockfile?
+  \item \lv{Fix} \st{2} A project has both \texttt{package-lock.json} and \texttt{yarn.lock}. Why is that problematic and what is the policy?
+  \item \lv{Recall} \st{2} Is the lockfile of a \emph{library} you publish installed by consumers? (Hint: Chapter 10; contrast with \texttt{npm-shrinkwrap.json}.)
+  \item \lv{Lab} \st{2} Create a project, install \texttt{lodash@4.17.20} then change the range by hand to \texttt{\textasciicircum 4.17.0} in \texttt{package.json}. Run \cmd|npm ci|, then \cmd|npm ls lodash|. Delete \texttt{node\_modules}, run \cmd|npm install|, then \cmd|npm ls lodash| again. \\
+    \emph{Verify:} \cmd|npm ci| installs the \emph{locked} \texttt{4.17.20} (it still satisfies the range); the lock is not modified (\cmd|git diff| or timestamp). After deleting the lock and installing, you get the latest \texttt{4.17.x}.
+\end{exlist}
+
+% =====================================================================
+\chapter{Configuration, Registries and Scopes}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Read and write npm configuration at the right level (\texttt{.npmrc}).
+  \item Route scopes to private registries and authenticate safely.
+  \item Understand the cache and common environment variables.
+\end{itemize}
+\end{goalbox}
+
+\section{Configuration layers}
+npm merges settings from several places. Highest priority wins:
+\begin{enumerate}
+  \item \textbf{Command-line flags} (\cmd|--registry=...|)
+  \item \textbf{Environment variables} (\texttt{npm\_config\_registry=...}, \texttt{NPM\_CONFIG\_LOGLEVEL=...})
+  \item \textbf{Project} \texttt{.npmrc} (next to \texttt{package.json})
+  \item \textbf{User} \texttt{.npmrc} (\texttt{\textasciitilde/.npmrc})
+  \item \textbf{Global} \texttt{.npmrc} (inside npm's prefix)
+  \item \textbf{Built-in} defaults shipped with npm
+\end{enumerate}
+\begin{lstlisting}
+$ npm config list                     # effective settings from non-default sources
+$ npm config list -l                  # including every default
+$ npm config get registry
+$ npm config set save-exact true      # writes to the user .npmrc
+$ npm config set loglevel warn --location=project   # to the project .npmrc
+$ npm config delete save-exact
+$ npm config edit                     # open the user .npmrc in your editor
+$ npm get cache ; npm prefix -g       # where things live
+\end{lstlisting}
+\texttt{.npmrc} is a plain \texttt{key=value} file:
+\begin{lstlisting}
+save-exact=true
+engine-strict=true
+fund=false
+\end{lstlisting}
+\begin{termbox}{Environment variable}
+A named value provided by the operating system/process to programs (e.g.\ \texttt{NODE\_ENV}, \texttt{NPM\_TOKEN}). It is the standard way to inject \emph{secrets} and environment-specific settings without writing them in files.
+\end{termbox}
+
+\section{Registries and scopes}
+\begin{termbox}{Private registry}
+A registry run by your organisation (or a vendor) holding internal packages and often \emph{proxying/caching} the public one. Examples: Verdaccio (self-hosted), GitHub Packages, GitLab, Azure Artifacts, JFrog Artifactory, Sonatype Nexus.
+\end{termbox}
+\begin{lstlisting}
+# project .npmrc: send only @acme packages to the company registry
+@acme:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+\end{lstlisting}
+Every package not in \texttt{@acme} still comes from the default registry. The second line authenticates; the value comes from the environment variable \texttt{NPM\_TOKEN} so the secret is \emph{never} committed.
+
+\begin{warnbox}
+Never commit a literal token. Treat auth tokens like passwords: store them in a secret manager or CI secret, give them the least privilege and shortest lifetime possible, and rotate on leaks.
+\end{warnbox}
+
+\begin{termbox}{Scope}
+A namespace owned by a user or organisation (\texttt{@acme}). Benefits: prevents name clashes, supports private packages, and provides the hook for per-scope registry routing.
+\end{termbox}
+
+\section{The cache}
+npm stores downloaded tarballs in a content-addressed cache (default \texttt{\textasciitilde/.npm} on Unix, a folder in \texttt{AppData} on Windows). Check it with \cmd|npm cache verify|; wipe with \cmd|npm cache clean --force| (rarely needed). Flags: \cmd|--prefer-offline| (use cache if possible), \cmd|--offline| (never touch the network).
+
+\section{Other useful settings}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{4cm}p{10cm}@{}}
+\toprule
+\textrm{Setting} & Effect \\ \midrule
+save-exact & Record exact versions instead of \texttt{\textasciicircum} ranges. \\
+save-prefix & Change \texttt{\textasciicircum} to \texttt{\textasciitilde} (or empty). \\
+engine-strict & Make \texttt{engines} violations an error. \\
+fund=false / audit=false & Silence funding messages / skip automatic audit. \\
+loglevel & silent, error, warn, notice, http, info, verbose, silly. \\
+proxy / https-proxy & Corporate proxy settings. \\
+ignore-scripts & Do not run lifecycle scripts of dependencies (Ch.\ 12). \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Command} \st{1} Print the current registry setting.
+  \item \lv{Command} \st{1} List the npm settings that were changed from their defaults.
+  \item \lv{Command} \st{1} Make npm always save exact versions for your user account.
+  \item \lv{Command} \st{2} Set \texttt{loglevel} to \texttt{warn} only for the current project.
+  \item \lv{Command} \st{2} Remove the \texttt{save-exact} setting again.
+  \item \lv{Command} \st{2} Print the location of npm's cache directory.
+  \item \lv{Recall} \st{2} Order these by priority, highest first: user \texttt{.npmrc}, \cmd|--flag|, environment variable, built-in default, project \texttt{.npmrc}.
+  \item \lv{Predict} \st{2} User \texttt{.npmrc} has \texttt{save-exact=true}; project \texttt{.npmrc} has \texttt{save-exact=false}; you run \cmd|npm i ms|. Which applies? What if you add \cmd|--save-exact| on the command line?
+  \item \lv{Command} \st{2} Write the \texttt{.npmrc} line that routes only the scope \texttt{@acme} to \texttt{https://npm.example.com/}.
+  \item \lv{Predict} \st{2} With that line, from which registry are \texttt{@acme/ui}, \texttt{lodash} and \texttt{@other/tool} fetched?
+  \item \lv{Fix} \st{2} A teammate pushed this line to a public repo: \texttt{//npm.example.com/:\_authToken=abc123}. List the correct reaction in order and the safe rewrite.
+  \item \lv{Scenario} \st{2} You are behind a corporate proxy and installs time out. Which settings do you check?
+  \item \lv{Scenario} \st{2} CI should install from an internal mirror but developers use the public registry. Give two ways to switch registries without changing \texttt{package.json}.
+  \item \lv{Scenario} \st{3} Explain \emph{dependency confusion} and how scoped packages plus registry routing mitigate it. (Hint: an attacker publishes a public package with the same name as your internal one.)
+  \item \lv{Recall} \st{2} When would you use \cmd|--prefer-offline| and when \cmd|--offline|?
+  \item \lv{Recall} \st{2} Why use an environment variable for a registry token instead of writing it in \texttt{.npmrc}?
+  \item \lv{Lab} \st{2} In a fresh folder create a project \texttt{.npmrc} containing \texttt{fund=false} and \texttt{save-exact=true}. Run \cmd|npm i ms|. \\
+    \emph{Verify:} \cmd|npm pkg get dependencies.ms| shows a version \emph{without} \texttt{\textasciicircum}; \cmd|npm config get save-exact| prints \texttt{true}; delete the \texttt{.npmrc} and it prints \texttt{false} again (unless set at user level).
+\end{exlist}
+
+% =====================================================================
+\chapter{Publishing Your Own Package}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Prepare, inspect, version and publish a package, including scoped and pre-release releases.
+  \item Control exactly which files ship and define clean entry points.
+  \item Maintain published versions: tags, deprecation, unpublish rules.
+\end{itemize}
+\end{goalbox}
+
+\section{Preparation checklist}
+\begin{enumerate}
+  \item A unique, available \texttt{name}; semver \texttt{version}; \texttt{license}; \texttt{description}; \texttt{repository}.
+  \item A \texttt{README.md} (shown on the registry page) and a \texttt{LICENSE} file.
+  \item A defined entry point (\texttt{main}/\texttt{exports}) and, if relevant, \texttt{types}.
+  \item An allow-list of files via \texttt{files}.
+  \item A tested build step wired to \texttt{prepublishOnly}.
+\end{enumerate}
+
+\section{What ships: files, .npmignore}
+\begin{itemize}
+  \item With a \texttt{files} array, only those paths (plus a few \emph{always included} ones) are published. \textbf{Allow-lists} are safer than deny-lists.
+  \item Always included: \texttt{package.json}, \texttt{README}, \texttt{LICENSE}, and the \texttt{main} file.
+  \item Always excluded: \texttt{.git}, \texttt{node\_modules}, \texttt{.npmrc}, \texttt{package-lock.json}.
+  \item Without \texttt{files}, npm uses \texttt{.npmignore}, or falls back to \texttt{.gitignore}.
+\end{itemize}
+\begin{lstlisting}
+$ npm pack --dry-run        # preview the file list and size, create nothing
+$ npm publish --dry-run     # simulate a publish
+\end{lstlisting}
+Always run a dry run: leaked \texttt{.env} files and secrets in published tarballs are a classic incident.
+
+\section{Entry points: main, exports, types}
+\begin{lstlisting}
+{
+  "name": "@acme/mathx",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"]
+}
+\end{lstlisting}
+\begin{termbox}{exports map / encapsulation}
+\texttt{exports} lists the \emph{only} paths consumers may import. Anything else (\cmd|@acme/mathx/dist/internal.js|) becomes unreachable, so you can refactor internals without breaking users. It also supports \textbf{conditional exports} (\texttt{import}/\texttt{require}/\texttt{types}/\texttt{browser}).
+\end{termbox}
+\begin{termbox}{CJS vs ESM}
+\textbf{CommonJS} uses \cmd|require()| and \cmd|module.exports|; \textbf{ES Modules} use \cmd|import|/\cmd|export|. A \emph{dual package} ships both.
+\end{termbox}
+
+\section{Versioning with npm version}
+\begin{lstlisting}
+$ npm version patch       # 1.0.0 -> 1.0.1
+$ npm version minor       # 1.0.1 -> 1.1.0
+$ npm version major       # 1.1.0 -> 2.0.0
+$ npm version prerelease --preid=beta   # 2.0.0 -> 2.0.1-beta.0
+$ npm version 3.2.1       # set explicitly
+\end{lstlisting}
+Inside a clean git repo, \cmd|npm version| also commits (``1.0.1'') and creates the tag \texttt{v1.0.1}. Use \cmd|--no-git-tag-version| to skip that.
+
+\section{Publishing}
+\begin{lstlisting}
+$ npm login                         # authenticate (use 2FA)
+$ npm whoami
+$ npm publish                       # unscoped: public by default
+$ npm publish --access public       # scoped packages are private by default: say public
+$ npm publish --tag beta            # publish under dist-tag 'beta', NOT 'latest'
+$ npm dist-tag add pkg@1.2.0 latest # move a tag
+$ npm deprecate pkg@"<1.2.0" "Upgrade: security fixes in 1.2.0"
+$ npm unpublish pkg@1.0.0           # tightly restricted (see below)
+\end{lstlisting}
+\begin{warnbox}
+A published version is \textbf{immutable}: you can never publish the same \texttt{name@version} again, even after unpublishing. Fix mistakes by releasing a new version and deprecating the bad one. \cmd|npm unpublish| is only allowed under strict conditions (roughly: very recent release, no dependents); otherwise npm support is needed. Breaking the ecosystem by removing popular versions is why such rules exist.
+\end{warnbox}
+
+\begin{termbox}{2FA, tokens, provenance, trusted publishing}
+\textbf{2FA} (two-factor authentication) protects the account. \textbf{Access tokens} authenticate machines; prefer granular, short-lived, least-privilege tokens. \textbf{Provenance} (\cmd|npm publish --provenance|) attaches a signed statement linking the package to the exact source commit and CI build. \textbf{Trusted publishing} lets a CI provider such as GitHub Actions publish via short-lived OpenID Connect (OIDC) credentials instead of stored secrets --- check the current npm documentation for setup details.
+\end{termbox}
+
+\section{Publish-time hooks}
+\texttt{prepublishOnly} runs only before \cmd|npm publish| (build, test, lint here). \texttt{prepare} also runs on a local \cmd|npm install| and before \cmd|npm pack|/\cmd|publish|. \texttt{postpublish} runs afterwards.
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} Which two fields must exist before you can publish?
+  \item \lv{Command} \st{1} Preview what would be included in the tarball without creating it.
+  \item \lv{Command} \st{1} Produce the actual tarball file locally.
+  \item \lv{Predict} \st{1} What is the filename of the tarball for \texttt{name=hello-cli}, \texttt{version=1.0.0}? And for \texttt{@acme/ui@2.1.0}?
+  \item \lv{Predict} \st{2} A package has \cmd|"files": ["dist"]| and also contains \texttt{src/}, \texttt{README.md}, \texttt{.env}, \texttt{LICENSE}, \texttt{package-lock.json}. Which of these ship?
+  \item \lv{Command} \st{1} Bump \texttt{1.4.2} to the next patch, minor and major version (three commands, three results).
+  \item \lv{Predict} \st{2} Starting from \texttt{1.5.0}: what does \cmd|npm version prerelease --preid=beta| give? Then \cmd|npm version prerelease| again? Then \cmd|npm version patch|?
+  \item \lv{Command} \st{2} Publish a scoped package publicly.
+  \item \lv{Command} \st{2} Publish a release candidate so that \cmd|npm install pkg| does \emph{not} pick it up, but \cmd|npm install pkg@next| does.
+  \item \lv{Predict} \st{2} You run \cmd|npm publish| for a version that already exists. What happens?
+  \item \lv{Fix} \st{2} You just published \texttt{2.0.1} with a critical bug. Describe the safe recovery steps, including a deprecation command.
+  \item \lv{Command} \st{3} Deprecate all versions below \texttt{2.0.1} with a helpful message.
+  \item \lv{Fix} \st{2} After publishing, importing \cmd|your-pkg/dist/util.js| fails with \texttt{ERR\_PACKAGE\_PATH\_NOT\_EXPORTED}. Explain why and give two ways to resolve it.
+  \item \lv{Scenario} \st{3} Your CI should publish automatically on tag push. List the security measures: token type, 2FA, provenance/trusted publishing, protected branches, dry-run.
+  \item \lv{Scenario} \st{2} A teammate's \texttt{.env} with API keys shipped in the tarball. How do you prevent a repeat (two mechanisms) and what must you do now?
+  \item \lv{Recall} \st{2} What is the difference between \texttt{.npmignore} and the \texttt{files} field, and which is safer?
+  \item \lv{Recall} \st{2} What does \cmd|private: true| do if you try \cmd|npm publish|?
+  \item \lv{Lab} \st{2} Make \texttt{@yourname/mathx} locally (don't publish): a \texttt{src/index.js} exporting \texttt{add}, a \texttt{files} array of \texttt{["src"]}, \texttt{main} set to \texttt{src/index.js}. Run \cmd|npm pack --dry-run|, then \cmd|npm pack|, then in a second folder \cmd|npm i ../mathx/<tarball>| and \cmd|node -e "console.log(require('@yourname/mathx').add(2,3))"|. \\
+    \emph{Verify:} dry-run lists only \texttt{package.json}, \texttt{README}/\texttt{LICENSE} if present and \texttt{src/index.js}; the node command prints \texttt{5}.
+\end{exlist}
+
+% =====================================================================
+\chapter{Advanced Dependencies and Workspaces}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Use peer, optional and override dependency mechanisms correctly.
+  \item Resolve \texttt{ERESOLVE} conflicts with understanding rather than \cmd|--force|.
+  \item Set up and operate an npm workspace (monorepo).
+\end{itemize}
+\end{goalbox}
+
+\section{Dependency fields in depth}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{3.6cm}p{11cm}@{}}
+\toprule
+\textrm{Field} & Meaning \\ \midrule
+dependencies & Installed for consumers and production. \\
+devDependencies & Installed only when working in this project. Not installed for consumers. \\
+peerDependencies & ``My package must be used \emph{alongside} this package, and the \emph{host} provides it.'' (e.g.\ a React component library declares \texttt{react} as a peer.) \\
+peerDependenciesMeta & Marks peers as \texttt{optional}. \\
+optionalDependencies & Try to install; if it fails, continue anyway (e.g.\ platform-specific native add-ons). \\
+bundleDependencies & Ship specific dependencies inside the tarball. Rare. \\
+overrides & Force the version of a package \emph{anywhere} in the tree. \\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{termbox}{Peer dependency}
+Used by plugins and frameworks to say ``I need a compatible \texttt{X}, but you (the app) own which copy of \texttt{X} exists.'' It avoids two copies of a singleton (e.g.\ two Reacts). npm 7+ installs peers automatically; if two requirements cannot be satisfied it raises \texttt{ERESOLVE}.
+\end{termbox}
+\begin{lstlisting}
+"peerDependencies": { "react": ">=17 <20" }
+\end{lstlisting}
+
+\section{overrides}
+Force a safe version of a nested dependency when the parent hasn't updated:
+\begin{lstlisting}
+"overrides": {
+  "minimist": "^1.2.8",
+  "foo": { "bar": "2.0.0" }       // only inside foo's subtree
+}
+\end{lstlisting}
+Use overrides as a \emph{temporary patch} and leave a ticket to remove them. (Yarn calls this \texttt{resolutions}.)
+
+\section{Resolving ERESOLVE}
+\begin{lstlisting}
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error Found: react@19.0.0
+npm error peer react@"^17 || ^18" from some-lib@2.1.0
+\end{lstlisting}
+Read it: your tree has \texttt{react@19} but \texttt{some-lib} supports only 17/18. Proper fixes in order: upgrade \texttt{some-lib}; downgrade \texttt{react}; use \texttt{overrides} if you have verified compatibility. Escape hatches \cmd|--legacy-peer-deps| (ignore peer deps) and \cmd|--force| (ignore conflicts) exist but hide real incompatibilities --- document why if you use them.
+
+\section{Workspaces (monorepos)}
+\begin{termbox}{Monorepo / workspace}
+A \textbf{monorepo} keeps several related packages in one repository. npm \textbf{workspaces} let one root \texttt{package.json} manage them, install everything once into a single hoisted \texttt{node\_modules}, and \emph{symlink} local packages to each other.
+\end{termbox}
+\begin{lstlisting}
+my-repo/
+  package.json          # { "private": true, "workspaces": ["packages/*"] }
+  packages/
+    core/package.json   # name: @acme/core
+    cli/package.json    # name: @acme/cli, depends on @acme/core
+\end{lstlisting}
+\begin{lstlisting}
+$ npm install                                 # at the root: installs all workspaces
+$ npm install lodash -w packages/core         # add a dependency to one workspace
+$ npm run test -w @acme/core                  # run a script in one workspace
+$ npm run build --workspaces                  # in every workspace (-ws)
+$ npm run build --workspaces --if-present     # skip those lacking the script
+$ npm ls @acme/core                           # shows the link ->packages/core
+\end{lstlisting}
+Within \texttt{cli}, depend on a sibling with a range that matches its version, e.g.\ \cmd|"@acme/core": "^1.0.0"| (or \cmd|"*"|); npm links it instead of downloading. The root is normally \texttt{"private": true}.
+
+\begin{termbox}{Task orchestration}
+Large monorepos add tools such as Turborepo or Nx on top of workspaces to run tasks in dependency order and cache results. Workspaces alone only provide linking and multi-package commands.
+\end{termbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} Explain in one sentence each: dependency, devDependency, peerDependency, optionalDependency.
+  \item \lv{Scenario} \st{1} You publish a React component library. Which field declares \texttt{react}, and why not \texttt{dependencies}?
+  \item \lv{Scenario} \st{2} \texttt{fsevents} only works on macOS and must not break installs on Linux/Windows. Which field?
+  \item \lv{Command} \st{2} Write the \texttt{package.json} snippet declaring that your plugin needs \texttt{webpack} 5.x as a peer.
+  \item \lv{Predict} \st{2} Your app has \texttt{react@19}; \texttt{some-lib} declares peer \texttt{react@"\textasciicircum 17 || \textasciicircum 18"}. What does npm 7+ do on install and what are your options?
+  \item \lv{Fix} \st{3} List the three escalating ways to unblock an ERESOLVE, from best practice to last resort.
+  \item \lv{Command} \st{2} Write an \texttt{overrides} block forcing every \texttt{minimist} in the tree to \texttt{\textasciicircum 1.2.8}.
+  \item \lv{Command} \st{3} Write an \texttt{overrides} block forcing \texttt{semver} to \texttt{7.6.0} \emph{only} inside \texttt{some-tool}.
+  \item \lv{Scenario} \st{2} An override is in place for a vulnerability. What should accompany it to keep the project healthy?
+  \item \lv{Command} \st{2} Write the root \texttt{package.json} fragment declaring every folder under \texttt{packages/} as a workspace.
+  \item \lv{Command} \st{2} Install \texttt{lodash} only into the workspace located at \texttt{packages/core}.
+  \item \lv{Command} \st{2} Run the \texttt{test} script in all workspaces, skipping those without it.
+  \item \lv{Command} \st{2} Run the \texttt{build} script only in the workspace named \texttt{@acme/cli}.
+  \item \lv{Predict} \st{2} In a workspace repo, what does \texttt{node\_modules/@acme/core} at the root look like and why?
+  \item \lv{Scenario} \st{3} Compare a single repo with workspaces vs.\ multiple repos for three related packages: atomic changes, versioning, CI time, permissions.
+  \item \lv{Recall} \st{2} Why should the root of a workspace repo be \cmd|"private": true|?
+  \item \lv{Lab} \st{3} Create \texttt{ws/} with root \texttt{package.json} (\texttt{private}, \texttt{workspaces:["packages/*"]}), \texttt{packages/core} (name \texttt{@lab/core}, exports \texttt{add}) and \texttt{packages/cli} (name \texttt{@lab/cli}, dependency \cmd|"@lab/core": "*"|, prints \texttt{add(2,3)}). Run \cmd|npm install| at the root. \\
+    \emph{Verify:} \cmd|npm ls @lab/core| shows \texttt{-> ./packages/core}; \cmd|node packages/cli/index.js| prints \texttt{5}; \cmd|npm run start -w @lab/cli| works if a \texttt{start} script exists; the repo has one \texttt{package-lock.json} at the root only.
+\end{exlist}
+
+% =====================================================================
+\chapter{Security and Supply-Chain Hygiene}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Describe the main npm attack classes and the defences against each.
+  \item Control lifecycle scripts, vet packages and automate updates.
+  \item Apply least privilege to publishing and tokens.
+\end{itemize}
+\end{goalbox}
+
+\section{Why npm security matters}
+A typical project has hundreds of transitive dependencies written by strangers, each able to run code on your machine. Attacks therefore target the \emph{supply chain}.
+
+\begin{termbox}{Software supply chain}
+Everything your software depends on to be built and shipped: libraries, build tools, registries, CI runners, maintainers' accounts. An attack on any link compromises all downstream consumers.
+\end{termbox}
+
+\section{Threat catalogue}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.3cm}p{5.6cm}p{5.6cm}@{}}
+\toprule
+Attack & What happens & Defence \\ \midrule
+Typosquatting & Malicious package named like a popular one (\texttt{lodahs}, \texttt{crossenv}). & Check spelling, downloads, repository, maintainers before install. \\
+Dependency confusion & Public package with the same name as your internal one wins resolution. & Scopes + scope registry routing; reserve your names publicly. \\
+Malicious install scripts & \texttt{postinstall} runs arbitrary code at install. & \cmd|--ignore-scripts|; review scripts; sandbox CI. \\
+Compromised maintainer & Account takeover publishes a bad release. & Lockfiles, delayed upgrades, 2FA, provenance, monitoring. \\
+Protestware / abandoned code & Maintainer sabotages or abandons. & Pin, vendor critical code, keep dependencies few. \\
+Vulnerable (honest) code & Known CVE in a dependency. & \cmd|npm audit|, automated PRs, prompt updates. \\
+Secret leakage & Tokens/\texttt{.env} committed or published. & \texttt{files} allow-list, secret scanning, env vars. \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Practical defences}
+\begin{enumerate}
+  \item \textbf{Lockfile + \cmd|npm ci|} for deterministic installs; review lockfile diffs in code review.
+  \item \textbf{Vet before installing}: \cmd|npm view pkg| (maintainers, repository, last publish), download counts, open issues, size, number of transitive dependencies.
+  \item \textbf{Fewer dependencies}: every one is attack surface. Ask ``can I write these 10 lines myself?''
+  \item \textbf{Control scripts}: \cmd|npm ci --ignore-scripts| in CI and then run only the scripts you need explicitly (\cmd|npm rebuild| for native modules).
+  \item \textbf{Audit regularly}: \cmd|npm audit|, plus \cmd|npm audit signatures| to verify registry signatures and provenance attestations.
+  \item \textbf{Automate updates}: Dependabot or Renovate open small PRs that run your tests.
+  \item \textbf{SBOM}: \cmd|npm sbom --sbom-format cyclonedx| produces a \emph{software bill of materials} listing all components.
+  \item \textbf{Publisher hygiene}: 2FA on, granular least-privilege tokens, trusted publishing/provenance, protected release branches.
+\end{enumerate}
+
+\begin{termbox}{Least privilege}
+Give every person, token and process only the access it needs, for only as long as needed. A CI token that can read packages should not be able to publish.
+\end{termbox}
+\begin{termbox}{SBOM}
+Software Bill of Materials: a machine-readable inventory (e.g.\ CycloneDX or SPDX formats) of every component and version in an application, used for compliance and for answering ``are we affected by CVE-X?'' quickly.
+\end{termbox}
+
+\begin{warnbox}
+\cmd|npm audit| only knows \emph{publicly reported} vulnerabilities in package versions. A clean audit does not mean the code is trustworthy; it also does not detect fresh malware. Audit noise (e.g.\ vulnerabilities in dev-only tooling that never runs in production) should be triaged with \cmd|--omit=dev| and a written exception, not ignored blindly.
+\end{warnbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} Define ``software supply chain''.
+  \item \lv{Recall} \st{1} Name four distinct attack types against npm users.
+  \item \lv{Scenario} \st{1} You are about to install \texttt{expresss} (three s's) because a tutorial had a typo. What kind of risk is this and what do you do first?
+  \item \lv{Command} \st{2} Which command shows a package's maintainers, repository and latest publish date \emph{before} installing it?
+  \item \lv{Command} \st{2} Install dependencies from the lockfile in CI \emph{without} running any dependency lifecycle scripts.
+  \item \lv{Command} \st{2} Verify registry signatures and provenance of installed packages.
+  \item \lv{Command} \st{2} Produce a CycloneDX SBOM of the project.
+  \item \lv{Scenario} \st{3} Your internal package \texttt{acme-utils} is unscoped; an attacker publishes \texttt{acme-utils@99.0.0} publicly. Why might your build install it and how do you fix this properly?
+  \item \lv{Scenario} \st{2} A package you depend on suddenly releases \texttt{postinstall: "node steal.js"}. Name two controls that would have limited or caught the damage.
+  \item \lv{Scenario} \st{3} A trusted maintainer account is hijacked and a malicious patch version is published at 10:00. Your CI runs \cmd|npm ci| from a committed lockfile at 11:00. Are you affected? Explain, and describe what would change if you had run \cmd|npm install| with a caret range and no lockfile.
+  \item \lv{Scenario} \st{2} \cmd|npm audit| shows 12 ``high'' findings, all in \texttt{devDependencies} of a build tool. How do you decide urgency?
+  \item \lv{Recall} \st{2} What is the benefit of provenance attestations compared with only trusting the package name?
+  \item \lv{Recall} \st{2} Why is \cmd|npm audit fix --force| considered risky?
+  \item \lv{Scenario} \st{2} Compare Dependabot/Renovate PRs with a quarterly ``big bang'' update.
+  \item \lv{Fix} \st{2} Rewrite this unsafe CI step to be safer: \cmd|npm install && npm publish| using a stored classic all-powers token.
+  \item \lv{Scenario} \st{3} Write a 6-point security checklist for adding a \emph{new} dependency to a production service.
+  \item \lv{Lab} \st{2} In a scratch project: install \texttt{lodash@4.17.20}. Run \cmd|npm audit|, read the severity and advisory link, run \cmd|npm audit fix|, then \cmd|npm audit| again. Finally run \cmd|npm view lodash maintainers repository.url time.modified|. \\
+    \emph{Verify:} after the fix lodash is \texttt{4.17.21}, audit reports \texttt{found 0 vulnerabilities} (for this package), and you can state who maintains lodash and where its source lives.
+\end{exlist}
+
+% =====================================================================
+\chapter{CI/CD, Containers and Performance}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Build reliable, fast npm steps in a CI pipeline and a Docker image.
+  \item Use caching correctly and know what to cache.
+  \item Compare npm with yarn, pnpm and bun.
+\end{itemize}
+\end{goalbox}
+
+\begin{termbox}{CI/CD}
+\textbf{Continuous Integration}: every change is automatically built and tested on a clean machine. \textbf{Continuous Delivery/Deployment}: passing builds are automatically released. A \textbf{pipeline} is the ordered set of such steps; a \textbf{runner} is the machine executing them.
+\end{termbox}
+
+\section{The standard npm pipeline}
+\begin{lstlisting}
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build --if-present
+\end{lstlisting}
+Key ideas: a \textbf{matrix} tests several Node versions; \cmd|npm ci| gives clean deterministic installs; \texttt{cache: npm} caches npm's \emph{download cache} (\texttt{\textasciitilde/.npm}), keyed by the lockfile hash. Cache the download cache, \textbf{not} \texttt{node\_modules}: \cmd|npm ci| deletes it anyway and platform-specific binaries break across runners.
+
+\section{Docker}
+\begin{lstlisting}
+FROM node:22-slim AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+FROM node:22-slim
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+USER node
+CMD ["node", "server.js"]
+\end{lstlisting}
+\begin{termbox}{Layer caching}
+Docker caches each instruction's result. Copying only the manifest + lockfile first means the slow \cmd|npm ci| layer is reused until dependencies change, even when source files change. Copying everything first would invalidate it on every edit. A \texttt{.dockerignore} containing \texttt{node\_modules} keeps the local folder out of the image.
+\end{termbox}
+\begin{termbox}{Multi-stage build}
+Several \texttt{FROM} stages in one Dockerfile; only the final stage ships, keeping dev tools and build caches out of production images.
+\end{termbox}
+
+\section{Speed and flags}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{4.4cm}p{10cm}@{}}
+\toprule
+\textrm{Flag} & Use \\ \midrule
+--omit=dev & Skip devDependencies (production images). Replaces old \texttt{--production}. \\
+--prefer-offline & Use cache without revalidation where possible. \\
+--no-audit --no-fund & Skip network calls for audit/funding messages. \\
+--ignore-scripts & Skip lifecycle scripts (security, speed). \\
+--workspaces / -w & Operate on workspaces. \\
+--loglevel verbose & Debug installs. \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Release automation}
+Common pattern: merge to main $\to$ CI runs tests $\to$ a release tool (\texttt{semantic-release}, \texttt{changesets}) decides the next semver from commit messages or changeset files, runs \cmd|npm version|, publishes (with provenance via trusted publishing) and writes the changelog.
+\begin{termbox}{Conventional Commits}
+A commit message convention (\texttt{feat:}, \texttt{fix:}, \texttt{feat!:} or a \texttt{BREAKING CHANGE:} footer) that tools translate into MINOR, PATCH and MAJOR bumps automatically.
+\end{termbox}
+
+\section{Other package managers}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2cm}p{4.2cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+ & npm & pnpm & Yarn (Berry) \\ \midrule
+Lockfile & package-lock.json & pnpm-lock.yaml & yarn.lock \\
+Layout & Flat hoisted \texttt{node\_modules} & Global content-addressed store + symlinks (strict, saves disk) & Classic or Plug'n'Play (no \texttt{node\_modules}) \\
+Clean install & \cmd|npm ci| & \cmd|pnpm install --frozen-lockfile| & \cmd|yarn install --immutable| \\
+Ships with Node & Yes & No (\texttt{corepack}) & No (\texttt{corepack}) \\ \bottomrule
+\end{tabular}
+\end{center}
+The concepts in this course (manifest, semver, lockfile, scripts, workspaces, audit) transfer directly. Bun is a runtime with its own fast package manager (\texttt{bun install}). Pick one per project and enforce it (the \texttt{packageManager} field and \texttt{corepack}).
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} Define CI, CD, pipeline and runner.
+  \item \lv{Command} \st{1} Write the command a CI job should use to install dependencies.
+  \item \lv{Command} \st{2} Install only production dependencies from the lockfile.
+  \item \lv{Recall} \st{2} What should a CI cache store: \texttt{node\_modules} or npm's download cache? Why?
+  \item \lv{Predict} \st{2} A GitHub Actions cache key is derived from \texttt{package-lock.json}'s hash. After you change one dependency, is the cache reused? What gets reused?
+  \item \lv{Fix} \st{2} This Dockerfile reinstalls all dependencies on every source edit; fix it.
+  \begin{lstlisting}
+FROM node:22
+WORKDIR /app
+COPY . .
+RUN npm install
+CMD ["node", "server.js"]
+  \end{lstlisting}
+  \item \lv{Fix} \st{2} Why is \cmd|RUN npm install| usually the wrong choice in a Dockerfile, and what replaces it?
+  \item \lv{Scenario} \st{2} Your production image is 1.2 GB. List four npm/Docker techniques to shrink it.
+  \item \lv{Command} \st{2} Write the \texttt{.dockerignore} entries to avoid copying the host's \texttt{node\_modules} and git data.
+  \item \lv{Scenario} \st{2} Tests pass on Node 22 locally but your library claims Node 20 support. What CI feature verifies that?
+  \item \lv{Scenario} \st{3} CI is slow: 4 minutes of install per run. Give four ordered improvements.
+  \item \lv{Scenario} \st{3} The CI job passes but the deployed app is missing a module. Which flag combination might cause this and how do you detect it?
+  \item \lv{Recall} \st{2} What is a multi-stage Docker build and why use it for Node apps?
+  \item \lv{Recall} \st{2} Map a feature: where in pnpm and Yarn is the equivalent of \cmd|npm ci|?
+  \item \lv{Scenario} \st{3} Explain how Conventional Commits and a release tool decide that \texttt{feat:} produces 1.4.0 $\to$ 1.5.0 and \texttt{fix!:} produces 1.5.0 $\to$ 2.0.0.
+  \item \lv{Lab} \st{3} Write a \texttt{Dockerfile} (or just the workflow file if you lack Docker) for the \texttt{hello-npm} project with a manifest-first copy and \cmd|npm ci --omit=dev|. \\
+    \emph{Verify:} first line after \texttt{WORKDIR} copies only \texttt{package*.json}; \texttt{npm ci} comes before \cmd|COPY . .|; \cmd|docker build .| twice with a changed source file reuses the \texttt{npm ci} layer (``CACHED'').
+\end{exlist}
+
+% =====================================================================
+\chapter{Troubleshooting}
+
+\begin{goalbox}
+\begin{itemize}
+  \item Read npm errors systematically and match error codes to causes.
+  \item Apply a safe escalation ladder from light to nuclear fixes.
+\end{itemize}
+\end{goalbox}
+
+\section{Method}
+\begin{enumerate}
+  \item Read the \textbf{first} error, not the last; the code (\texttt{E404}, \texttt{ERESOLVE}) is the key.
+  \item Re-run with \cmd|--loglevel verbose|. npm also writes a debug log (path shown at the end, in the \texttt{\_logs} folder of the cache).
+  \item Check basics: \cmd|node -v|, \cmd|npm -v|, \cmd|npm config get registry|, network/proxy, correct folder (\cmd|pwd|), \cmd|npm doctor|.
+  \item Escalate: \\
+   (1) \cmd|npm cache verify| \quad (2) delete \texttt{node\_modules} and run \cmd|npm ci| \quad (3) delete lockfile too and \cmd|npm install| (only if you accept new versions) \quad (4) \cmd|npm cache clean --force|.
+\end{enumerate}
+
+\section{Error code table}
+\begin{center}
+\small
+\begin{tabular}{@{}>{\ttfamily}p{2.6cm}p{5.4cm}p{6.6cm}@{}}
+\toprule
+\textrm{Code} & Typical cause & Fix \\ \midrule
+ENOENT & File not found; usually no \texttt{package.json} in this folder. & \cmd|cd| to the project or \cmd|npm init|. \\
+E404 & Package/version not in the registry; typo; missing scope registry or auth. & Check name, \cmd|npm view|, \texttt{.npmrc}. \\
+ETARGET / notarget & No version matches the requested range. & \cmd|npm view pkg versions|; adjust range. \\
+ERESOLVE & Peer/version conflict. & Ch.\ 11 ladder. \\
+EACCES & Permission denied writing global dirs. & Don't use \texttt{sudo}; change the prefix or use a Node version manager. \\
+EINTEGRITY & Checksum mismatch. & Clean cache, reinstall; investigate tampering. \\
+ELIFECYCLE & A script exited non-zero. & Read the lines \emph{above} it: the script's own error. \\
+EAI\_AGAIN / ETIMEDOUT / ECONNRESET & Network/DNS/proxy. & Proxy settings, retry, check registry URL. \\
+EBADENGINE & \texttt{engines} mismatch (warning, or error with \texttt{engine-strict}). & Switch Node version. \\
+E401 / E403 & Not authenticated / forbidden. & \cmd|npm whoami|, token, scope access; for publish: version already exists. \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{termbox}{Node version manager}
+A tool (\texttt{nvm}, \texttt{fnm}, \texttt{Volta}) that installs several Node versions side by side and switches per project (often via a \texttt{.nvmrc} file). It also avoids \texttt{sudo} global-install problems.
+\end{termbox}
+
+\begin{tipbox}
+``Delete \texttt{node\_modules} and reinstall'' fixes a surprising share of problems, but treat it as a diagnostic: if it helps, ask \emph{why} the tree was corrupt (interrupted install, switched Node version, mixed package managers).
+\end{tipbox}
+
+\section{Exercises}
+\begin{exlist}
+  \item \lv{Recall} \st{1} State the four-step method for approaching an npm error.
+  \item \lv{Scenario} \st{1} \texttt{npm ERR! code ENOENT ... open '/home/me/package.json'}. Cause and fix?
+  \item \lv{Scenario} \st{1} \texttt{E404 '@acme/ui@1.0.0' is not in this registry}. Give three things to check.
+  \item \lv{Scenario} \st{2} \texttt{ETARGET No matching version found for lodash@99}. What command shows valid versions?
+  \item \lv{Scenario} \st{2} \texttt{EACCES permission denied, mkdir '/usr/local/lib/node\_modules'} after \cmd|npm i -g|. Why is \cmd|sudo| a bad answer and what are better ones?
+  \item \lv{Scenario} \st{2} \texttt{ELIFECYCLE} appears after your \texttt{build} script. Where is the real error?
+  \item \lv{Scenario} \st{3} \texttt{EINTEGRITY sha512 ... integrity checksum failed} only on CI. Describe diagnosis steps.
+  \item \lv{Scenario} \st{2} \texttt{EBADENGINE Unsupported engine: required node >=22, current 18}. Fix?
+  \item \lv{Scenario} \st{3} After switching Node major versions, native modules crash with ``was compiled against a different Node.js version''. What do you run?
+  \item \lv{Scenario} \st{3} Installs hang then fail with \texttt{ETIMEDOUT}. Give a checklist.
+  \item \lv{Scenario} \st{2} \texttt{npm publish} returns \texttt{E403 You cannot publish over the previously published versions}. Meaning and fix?
+  \item \lv{Scenario} \st{2} \texttt{npm publish} on a scoped package returns a 402 payment-required message. What option did you forget?
+  \item \lv{Command} \st{2} Order the escalation ladder: (a) clean cache (b) delete lockfile and install (c) verify cache (d) delete \texttt{node\_modules} and \cmd|npm ci|.
+  \item \lv{Command} \st{1} Run an install with maximum diagnostic output.
+  \item \lv{Command} \st{1} Run npm's built-in health check.
+  \item \lv{Fix} \st{3} A project works for you but \cmd|npm ci| fails for a teammate because the lock is out of sync. Give the root cause and the team rule that prevents it.
+  \item \lv{Lab} \st{2} Deliberately create three errors: (1) \cmd|npm run build| in an empty folder with no manifest; (2) \cmd|npm view this-package-does-not-exist-xyz-123|; (3) \cmd|npm install lodash@99.99.99|. \\
+    \emph{Verify:} you see \texttt{ENOENT} (or the equivalent for the first), \texttt{E404}, and \texttt{ETARGET} respectively; explain each in one sentence.
+\end{exlist}
+
+% =====================================================================
+\chapter{Capstone Project}
+
+\begin{goalbox}
+Combine everything: build, test, secure, package and (locally) release a small CLI package, then prove it with a verification checklist.
+\end{goalbox}
+
+\section{Specification}
+Create \texttt{@yourname/wordstat}, a CLI that prints word, line and character counts of a text file and optionally the most frequent words.
+\begin{enumerate}
+  \item \textbf{Manifest (Ch.\ 2)}: name, version \texttt{0.1.0}, description, license MIT, \texttt{type: module}, \texttt{engines.node >=20}, \texttt{files: ["bin","src"]}.
+  \item \textbf{Dependency (Ch.\ 3--4)}: install \texttt{chalk} (or any small package) with a caret range. Install \texttt{vitest} (or \texttt{jest}) as a dev dependency.
+  \item \textbf{Code}: \texttt{src/count.js} exports \texttt{count(text)}; \texttt{bin/wordstat.js} (with shebang) reads a file path argument.
+  \item \textbf{Scripts (Ch.\ 5)}: \texttt{test}, \texttt{lint} (optional), \texttt{ci} (\cmd|npm run lint && npm test|), \texttt{prepublishOnly} (\cmd|npm test|).
+  \item \textbf{Executable (Ch.\ 6)}: \texttt{bin} field exposing \texttt{wordstat}; \cmd|npm link| and test it.
+  \item \textbf{Maintenance (Ch.\ 7--8)}: \cmd|npm outdated|, \cmd|npm audit|, commit the lockfile, verify \cmd|npm ci| works from scratch.
+  \item \textbf{Config (Ch.\ 9)}: a project \texttt{.npmrc} with \texttt{save-exact=true}; confirm no secrets are in it.
+  \item \textbf{Release (Ch.\ 10)}: \cmd|npm pack --dry-run| shows only intended files; \cmd|npm version minor| gives \texttt{0.2.0}; install the tarball in a second folder and run the CLI there.
+  \item \textbf{Security (Ch.\ 12)}: run \cmd|npm audit|, \cmd|npm sbom --sbom-format cyclonedx|, and \cmd|npm ci --ignore-scripts| to confirm the project does not depend on install scripts.
+  \item \textbf{CI (Ch.\ 13)}: write \texttt{.github/workflows/ci.yml} using \cmd|npm ci|, a Node matrix, and npm caching.
+\end{enumerate}
+
+\section{Verification checklist}
+\begin{center}
+\begin{tabular}{@{}cp{9cm}p{4.2cm}@{}}
+\toprule
+$\square$ & Check & Command \\ \midrule
+$\square$ & Tests pass & \cmd|npm test| \\
+$\square$ & CLI works from the linked install & \cmd|wordstat sample.txt| \\
+$\square$ & Clean install reproduces & delete \texttt{node\_modules}; \cmd|npm ci| \\
+$\square$ & Tarball contents correct & \cmd|npm pack --dry-run| \\
+$\square$ & Version bumped properly & \cmd|npm pkg get version| \\
+$\square$ & No vulnerabilities (prod) & \cmd|npm audit --omit=dev| \\
+$\square$ & Works with scripts disabled & \cmd|npm ci --ignore-scripts && npm test| \\
+$\square$ & Works installed from the tarball elsewhere & \cmd|npx wordstat| in a fresh folder \\
+$\square$ & Lockfile committed, \texttt{node\_modules} ignored & \cmd|git status| \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Stretch goals}
+\begin{itemize}
+  \item Convert it to a workspace with \texttt{@yourname/wordstat-core} (library) and \texttt{@yourname/wordstat} (CLI).
+  \item Add an \texttt{exports} map and a \texttt{--json} output mode with tests.
+  \item Add Dependabot/Renovate config and a release workflow with provenance.
+\end{itemize}
+
+\section{Final self-test (closed book, 15 minutes)}
+\begin{exlist}
+  \item \lv{Recall} \st{2} What are the three meanings of npm?
+  \item \lv{Predict} \st{2} Expand \texttt{\textasciicircum 0.3.4} and \texttt{\textasciitilde 2.1}.
+  \item \lv{Command} \st{2} Install \texttt{vitest} as a dev dependency with an exact version.
+  \item \lv{Predict} \st{2} Lock says \texttt{1.2.5}, range \texttt{\textasciicircum 1.2.0}, registry has \texttt{1.8.0}: what does \cmd|npm ci| install?
+  \item \lv{Command} \st{2} Run all workspace tests that exist.
+  \item \lv{Scenario} \st{3} Explain how a lockfile, \cmd|npm ci|, \cmd|--ignore-scripts| and provenance together reduce supply-chain risk.
+  \item \lv{Command} \st{2} Route \texttt{@acme} to a private registry using an environment variable token.
+  \item \lv{Scenario} \st{3} A package you published has a bug. Walk through recovery.
+\end{exlist}
+
+% =====================================================================
+\appendix
+\chapter{Solutions and Verification}
+Try every exercise first. Command answers have alternatives; what matters is the \emph{effect}. When a verification step differs from yours, find out why --- that is where the learning is. Version numbers in outputs will vary with time.
+
+\solchap{1}{Foundations}
+\begin{sollist}
+  \item The CLI program, the public registry, and the website/company.
+  \item Node.js is the JavaScript runtime that executes code; npm is the package manager that fetches and manages packages. The official Node.js installer bundles npm.
+  \item \cmd|node -v|
+  \item \cmd|npm --version|
+  \item \cmd|npm help install|
+  \item \cmd|npm config get registry|
+  \item \cmd|where.exe npm| (Windows) or \cmd|which npm| (macOS/Linux/Git Bash).
+  \item (a) False: Node runs code, npm manages packages. (b) False: private/alternative registries are supported. (c) True. (d) False: transitive means \emph{indirect}.
+  \item 1-e, 2-b, 3-d, 4-a, 5-c.
+  \item \cmd|npm view express version|
+  \item \cmd|npm view express dist-tags|
+  \item \cmd|npm view express dependencies|
+  \item Node.js is not installed (or not on \texttt{PATH}); npm alone is not a runtime. Install the Node LTS from \texttt{nodejs.org} (or a version manager) and open a \emph{new} terminal so \texttt{PATH} refreshes.
+  \item A package is a distributable unit with a manifest; a module is one loadable file. Example: \texttt{lodash} is one package containing hundreds of modules (e.g.\ \texttt{lodash/map.js}).
+  \item Offline it fails with a network error (the command asks the registry). Online, the answer can differ if a newer version was published meanwhile.
+  \item Typical results: versions change over time; \texttt{left-pad} is a famous, deprecated package (use \cmd|String.prototype.padStart|) and npm may show a deprecation notice; \texttt{lodash} has well over 100 published versions.
+\end{sollist}
+
+\solchap{2}{package.json}
+\begin{sollist}
+  \item \cmd|mkdir demo1 && cd demo1 && npm init -y|
+  \item \texttt{name} and \texttt{version}.
+  \item Valid: (a), (c), (e). Invalid: (b) uppercase, (d) leading dot, (f) space, (g) leading underscore.
+  \item (1) Single-quoted key \texttt{'name'}; (2) the \texttt{//} comment; (3) the trailing comma after \texttt{"start"}.
+  \item \cmd|npm pkg set description="Learning npm"|
+  \item \cmd|npm pkg get version|
+  \item \cmd|npm pkg set scripts.start="node index.js"|
+  \item \cmd|npm pkg delete keywords|
+  \item It makes \cmd|npm publish| refuse, preventing accidental publication of apps, monorepo roots and internal code.
+  \item \texttt{main} says which file is loaded by \cmd|require("pkg")|; \texttt{type} says whether \texttt{.js} files are ES modules or CommonJS.
+  \item A \texttt{ReferenceError: require is not defined in ES module scope}; use \cmd|import| or rename to \texttt{.cjs}.
+  \item \cmd|"engines": { "node": ">=20" }|. It is advisory (a warning) unless \texttt{engine-strict=true} is configured.
+  \item 1-d, 2-c, 3-e, 4-b, 5-a.
+  \item \cmd|{ "name": "demo", "version": "1.0.0" }|
+  \item JSON forbids comments so parsing fails (\texttt{EJSONPARSE}). Workarounds: document in the README, use a dedicated key such as \texttt{"//": "..."} or \texttt{"\_comment"} (tolerated but hacky), or move logic into a script file.
+  \item Verify as stated; \cmd|npm pkg get license type private| returns an object with those three keys.
+\end{sollist}
+
+\solchap{3}{Installing and Removing}
+\begin{sollist}
+  \item \cmd|npm install lodash|
+  \item \cmd|npm i -D eslint|
+  \item \cmd|npm install lodash@4.17.20|
+  \item \cmd|npm install -E express|
+  \item \cmd|npm uninstall lodash|
+  \item \cmd|npm install| (or \cmd|npm ci| if a lockfile exists and you want an exact copy).
+  \item \cmd|npm install -g typescript| then \cmd|npm ls -g --depth=0|
+  \item \cmd|npm ls --depth=0|
+  \item \cmd|npm ls ms| (or \cmd|npm explain ms|)
+  \item (a) dep (b) dev (c) dev (d) dev (e) dep by convention (runtime library; bundlers often treat either way) (f) dev.
+  \item \cmd|"^4.17.21"|; with \cmd|-E|: \cmd|"4.17.21"|.
+  \item \cmd|"my-lib": "file:../my-lib"|; \texttt{node\_modules/my-lib} is a symlink to the folder.
+  \item One copy is hoisted to the top (e.g.\ \texttt{node\_modules/ms} v2) and the other is nested in the consumer: \texttt{node\_modules/B/node\_modules/ms} (v1).
+  \item Huge repo; platform-specific binaries break on other OSes; noisy diffs; unreviewable; can be recreated from manifest + lockfile.
+  \item (1) Not installed yet / forgot \cmd|npm install|; (2) wrong working directory; (3) package missing from \texttt{package.json}, only globally installed, or in \texttt{devDependencies} while production skipped them; (also typos).
+  \item Version drift between machines, not recorded in the project, needs privileges and manual setup; local installs are pinned by the lockfile.
+  \item A transitive dependency is a dependency of your dependency (\texttt{express} depends on \texttt{qs}, so \texttt{qs} is transitive for you). Hoisting means npm places shared packages high in the tree to avoid duplicates.
+  \item \texttt{express} is a runtime dependency but sits in \texttt{devDependencies}. Fix: \cmd|npm install express| (moves it to \texttt{dependencies}) or edit the manifest and reinstall.
+  \item \cmd|npm install lo@npm:lodash@4|
+  \item Verification as stated (\cmd|jest| uninstall leaves empty/absent \texttt{devDependencies}).
+\end{sollist}
+
+\solchap{4}{Semantic Versioning}
+\begin{sollist}
+  \item MAJOR = breaking changes, MINOR = new backward-compatible features, PATCH = backward-compatible fixes.
+  \item (a) 2.4.8 (b) 2.5.0 (c) 3.0.0.
+  \item (a) >=1.2.3 <2.0.0 (b) >=1.2.3 <1.3.0 (c) >=0.2.3 <0.3.0 (d) >=0.0.3 <0.0.4 (e) >=1.2.0 <1.3.0 (f) >=1.0.0 <2.0.0.
+  \item Yes, no, no.
+  \item Yes, no.
+  \item Yes, no.
+  \item No.
+  \item \texttt{1.9.9} no, \texttt{2.0.0} yes, \texttt{3.9.9} yes, \texttt{4.0.0} no.
+  \item \texttt{0.9.0} yes, \texttt{1.5.0} no, \texttt{2.0.0} yes.
+  \item \texttt{>=1.2.0 <2.0.0}; \texttt{>=1.0.0 <2.0.0}; \texttt{>=0.0.0 <1.0.0}; \texttt{>=0.0.0 <0.1.0}.
+  \item \texttt{>=1.2.3 <=2.3.4}; yes, the upper bound is inclusive.
+  \item \texttt{1.0.0-alpha} < \texttt{1.0.0-alpha.1} < \texttt{1.0.0-beta.2} < \texttt{1.0.0-beta.11} < \texttt{1.0.0-rc.1} < \texttt{1.0.0}.
+  \item No (pre-release on a different \texttt{major.minor.patch}); yes (same tuple, \texttt{beta.4} $\geq$ \texttt{beta.2}); yes (\texttt{1.2.5} is a normal release within \texttt{>=1.2.3-beta.2 <2.0.0}).
+  \item \cmd|npx --yes semver -r "^2" 1.0.0 1.4.0 2.0.0 2.1.5| prints \texttt{2.0.0} and \texttt{2.1.5}.
+  \item \cmd|npm view "lodash@^3" version|
+  \item It accepts any version including future breaking majors, so builds become non-deterministic and can break any day.
+  \item Exact: maximum stability, manual effort, misses security fixes. Tilde: automatic patches only. Caret: also minors (more fixes/features, slightly more risk). With a lockfile and \cmd|npm ci| all three become controlled upgrades.
+  \item Rule violated: PATCH must be backward compatible. Defences: committed lockfile with \cmd|npm ci| (changes only when you update) and a test suite run on every dependency update PR.
+  \item \cmd|"^4"|, \cmd|"4.x"|, \cmd|">=4 <5"| (also \cmd|"~4"|).
+  \item Semver says 0.y.z is initial development: anything may change at any time, so the caret treats the left-most non-zero digit as the compatibility boundary.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{5}{npm Scripts}
+\begin{sollist}
+  \item \cmd|npm pkg set scripts.start="node index.js"|
+  \item \cmd|npm t| (or \cmd|npm test|)
+  \item \cmd|npm run|
+  \item \texttt{start}, \texttt{stop}, \texttt{restart}, \texttt{test}.
+  \item (a) works; (b) \emph{does not run your script} --- \cmd|npm build| is an unrelated internal command; (c) works; (d) works; (e) fails: unknown command (needs \cmd|npm run lint|).
+  \item \texttt{A B C} (prebuild, build, postbuild).
+  \item \texttt{pretest}, \texttt{test}, \texttt{posttest}. If \texttt{test} exits non-zero, \texttt{posttest} does not run and npm exits non-zero.
+  \item Normal: a blank line, \texttt{> pkg@1.0.0 hello}, \texttt{> echo hi}, a blank line, then \texttt{hi}. With \cmd|--silent|: just \texttt{hi}.
+  \item \cmd|npm run build -- --watch|
+  \item \cmd|npm run docs --if-present|
+  \item No, \texttt{\&\&} short-circuits. \texttt{npm run ci} exits non-zero (failure propagates).
+  \item \cmd|"start:prod": "cross-env NODE_ENV=production node app.js"| with \texttt{cross-env} installed as a devDependency.
+  \item \cmd|"clean": "rimraf dist"| (devDependency \texttt{rimraf}), or a Node one-liner using \cmd|fs.rmSync|.
+  \item npm adds \texttt{node\_modules/.bin} to \texttt{PATH} while running scripts; your interactive shell does not have it.
+  \item \cmd|"prebuild": "rimraf dist"| and \cmd|"build": "tsc"|.
+  \item \cmd|"ci": "npm run lint && npm test && npm run build"|. Each \texttt{\&\&} proceeds only after exit code 0; the first failure stops the chain and npm returns non-zero, so the CI step fails.
+  \item \texttt{prepare} runs after a plain local \cmd|npm install| and before pack/publish; \texttt{prepublishOnly} runs only before \cmd|npm publish|.
+  \item \cmd|"greet": "node -e \"console.log(process.env.npm_lifecycle_event)\""| prints \texttt{greet}.
+  \item Verify as stated. The exit code check is \cmd|echo $?| (bash) or \cmd|$LASTEXITCODE| (PowerShell).
+\end{sollist}
+
+\solchap{6}{Executables}
+\begin{sollist}
+  \item \texttt{npx} runs a package's binary without a global install, preferring the local version, and can fetch and discard a package on demand.
+  \item \cmd|npx eslint .|
+  \item \cmd|npx --yes cowsay "npm"|
+  \item \cmd|npx --yes semver -r "^1.3.0" 1.2.3 1.4.0 2.0.0| prints only \texttt{1.4.0}.
+  \item \cmd|npx --yes semver@7 -r "~7.5.0" 7.5.0| prints \texttt{7.5.0}.
+  \item \cmd|npx -p typescript tsc --version|
+  \item \cmd|npm create vite| is shorthand for \cmd|npx create-vite|.
+  \item The confirmation prompt cannot be answered in non-interactive CI, so the job hangs or fails; also an unpinned tool fetched on every run is a reproducibility and security risk. Use \cmd|--yes| plus a pinned version, or better a devDependency.
+  \item The shebang \cmd|#!/usr/bin/env node|: it tells Unix which interpreter to launch (and the file must be executable; npm sets this when linking/installing).
+  \item \cmd|"bin": { "mytool": "cli/main.js" }|
+  \item The command name equals the package name.
+  \item \cmd|npm link|; undo with \cmd|npm unlink -g <name>|.
+  \item \cmd|npm pack|, then in another folder \cmd|npm install ../pkg/pkg-1.0.0.tgz|.
+  \item (1) \texttt{files} omits something needed (works from the source folder, missing in the tarball); (2) a needed package is only in \texttt{devDependencies}/globally installed; (3) \texttt{exports} hides a path you were importing in development.
+  \item Global: drift between machines. Local devDependency + script: pinned by the lockfile (recommended). \cmd|npx tool@x.y.z|: pinned but fetched on demand; fine for one-off scaffolding.
+  \item A shebang is the first line \texttt{\#!/path/to/interpreter}; Windows ignores it because it uses file associations, so npm creates \texttt{.cmd}/\texttt{.ps1} shims instead.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{7}{Maintaining Dependencies}
+\begin{sollist}
+  \item \cmd|npm outdated|
+  \item Current = installed; Wanted = highest version allowed by your range; Latest = what the \texttt{latest} dist-tag points to.
+  \item Wanted \texttt{1.4.5}, Latest \texttt{2.1.0}; \cmd|npm update| installs \texttt{1.4.5}.
+  \item Wanted \texttt{1.2.9}, Latest \texttt{1.3.0}.
+  \item Wanted \texttt{0.4.8} (the caret on \texttt{0.4.x} stops before \texttt{0.5.0}).
+  \item Wanted \texttt{3.1.0} (pinned); \cmd|npm update| changes nothing; Latest is \texttt{3.1.1}.
+  \item \cmd|npm install react@latest|
+  \item \cmd|npm update lodash|
+  \item \cmd|npm explain ms| (or \cmd|npm why ms|)
+  \item \cmd|npm ls --omit=dev|
+  \item \cmd|npm prune|
+  \item \cmd|npm audit --omit=dev --audit-level=high|
+  \item A forced fix probably jumped a MAJOR version with breaking API changes. Restore \texttt{package.json} and the lockfile from git, run \cmd|npm ci|, and upgrade the offending dependency deliberately, reading its migration guide.
+  \item (1) Update the parent (\texttt{a}) or look for a version that pulls a fixed \texttt{x}; (2) add an \cmd|overrides| entry to a patched \texttt{x} after testing, with a reminder to remove it; (3) replace or drop \texttt{a}, or document a risk acceptance if the vulnerable code path is unreachable.
+  \item Weekly: \cmd|npm outdated|, \cmd|npm audit --omit=dev|, \cmd|npm update|, run tests, commit. Automate with Dependabot or Renovate.
+  \item \texttt{prune} removes unlisted packages; \texttt{dedupe} merges duplicate copies; \texttt{uninstall} removes a named package and edits the manifest.
+  \item It is in \texttt{node\_modules} but not listed in \texttt{package.json} (installed with \cmd|--no-save| or removed from the manifest). \cmd|npm prune| removes it.
+  \item It isolates failures, makes review easier and allows a clean \texttt{git revert}/\texttt{bisect}.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{8}{Lockfiles}
+\begin{sollist}
+  \item Reproducibility: the same exact tree on every machine and every day, despite version ranges.
+  \item Any three of: exact version, \texttt{resolved} URL, \texttt{integrity} hash, dependency requirements, dev/optional/peer flags.
+  \item Commit the lockfile; never commit \texttt{node\_modules}.
+  \item Both install \texttt{1.2.5} (the lock already satisfies the range).
+  \item \cmd|npm install| notices the lock violates the new range, resolves \texttt{1.9.0}, and updates the lockfile. \cmd|npm ci| fails because manifest and lock are out of sync.
+  \item You get \texttt{1.9.0} (highest in range). Risky: unreviewed changes enter without a tested lockfile update.
+  \item \cmd|npm ci --omit=dev|
+  \item \cmd|npm install --package-lock-only|
+  \item Not necessarily: a different npm version, a \texttt{lockfileVersion} change, or regenerating the tree can churn the file. Compare which package versions actually changed and standardise the npm version in the team.
+  \item Resolve \texttt{package.json} first; take either side's lockfile (or delete it); run \cmd|npm install| to regenerate consistently; review the version diff; \texttt{git add} and continue the merge.
+  \item The manifest was edited without updating the lock. Run \cmd|npm install| locally, commit the updated lock.
+  \item Causes: corrupted cache; a proxy/mirror served different bytes; a hand-edited lock; (rarely) tampering. Diagnose: \cmd|npm cache verify|, retry, compare the hash with \cmd|npm view pkg@ver dist.integrity|, check the mirror. Treat unexplained mismatches seriously.
+  \item Everyone resolves to exactly the versions recorded, not whatever is newest today.
+  \item Two lockfiles from two tools drift and disagree. Choose one package manager, delete the other lock, and enforce it (\texttt{packageManager} field, CI check).
+  \item No. Consumers ignore the lock of a dependency (only \texttt{npm-shrinkwrap.json} is published and honoured), so they resolve ranges themselves; test your library against newer in-range versions.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{9}{Configuration and Registries}
+\begin{sollist}
+  \item \cmd|npm config get registry|
+  \item \cmd|npm config list|
+  \item \cmd|npm config set save-exact true|
+  \item \cmd|npm config set loglevel warn --location=project|
+  \item \cmd|npm config delete save-exact|
+  \item \cmd|npm config get cache|
+  \item Command-line flag $>$ environment variable $>$ project \texttt{.npmrc} $>$ user \texttt{.npmrc} $>$ built-in default.
+  \item The project file wins, so \texttt{save-exact=false} (a caret range is written). With \cmd|--save-exact| on the command line, the flag wins and the version is exact.
+  \item \cmd|@acme:registry=https://npm.example.com/|
+  \item \texttt{@acme/ui} from \texttt{npm.example.com}; \texttt{lodash} and \texttt{@other/tool} from the default registry.
+  \item Revoke/rotate the token immediately (it is compromised even after deletion, because git history keeps it); remove it from the repo and history; review registry logs for misuse; rewrite as \cmd|//npm.example.com/:_authToken=${NPM_TOKEN}| and keep the secret in the CI/secret manager.
+  \item Check \texttt{proxy}/\texttt{https-proxy}, the registry URL, TLS certificate settings (\texttt{cafile}, \texttt{strict-ssl}), VPN/DNS, \cmd|npm ping|, and \cmd|npm config list| for stray settings.
+  \item Write a CI-only user \texttt{.npmrc} from a secret, set \texttt{npm\_config\_registry} as an environment variable, or pass \cmd|--registry=...|.
+  \item If an internal name exists only privately, an attacker can publish that name publicly at a higher version; a resolver that consults the public registry may choose it. Using a scope you own (\texttt{@acme/...}) with that scope pinned to the private registry, and claiming names publicly, prevents it.
+  \item \texttt{--prefer-offline}: speed when the cache is probably fresh. \texttt{--offline}: no network (air-gapped); fails if something is not cached.
+  \item Secrets stay out of files and version control, differ per environment and rotate easily.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{10}{Publishing}
+\begin{sollist}
+  \item \texttt{name} and \texttt{version}.
+  \item \cmd|npm pack --dry-run|
+  \item \cmd|npm pack|
+  \item \texttt{hello-cli-1.0.0.tgz}; \texttt{acme-ui-2.1.0.tgz}.
+  \item Shipped: contents of \texttt{dist/}, \texttt{package.json}, \texttt{README.md}, \texttt{LICENSE}. Not shipped: \texttt{src/}, \texttt{.env}, \texttt{package-lock.json}.
+  \item From 1.4.2: \cmd|npm version patch| $\to$ 1.4.3; \cmd|npm version minor| $\to$ 1.5.0; \cmd|npm version major| $\to$ 2.0.0.
+  \item \texttt{1.5.1-beta.0}; then \texttt{1.5.1-beta.1}; then \cmd|npm version patch| $\to$ \texttt{1.5.1}.
+  \item \cmd|npm publish --access public|
+  \item \cmd|npm publish --tag next| (or \texttt{beta}); \texttt{latest} is untouched.
+  \item It fails (\texttt{E403}: cannot publish over a previously published version).
+  \item Fix the bug and publish \texttt{2.0.2}; run \cmd|npm deprecate pkg@2.0.1 "critical bug, use 2.0.2"|; make sure \texttt{latest} points to the good version; do not rely on unpublish.
+  \item \cmd|npm deprecate pkg@"<2.0.1" "Upgrade to 2.0.1 or later"|
+  \item The \texttt{exports} map encapsulates internals. Fix: import only public entry points, or intentionally expose the path, e.g.\ \cmd|"./util": "./dist/util.js"|.
+  \item Trusted publishing (OIDC) or a granular short-lived publish-only token; 2FA for maintainers; provenance; publish only from protected tags/branches with reviews; \cmd|--dry-run| and tests (\texttt{prepublishOnly}) first.
+  \item Prevent: a \texttt{files} allow-list and \texttt{.env} in \texttt{.gitignore}/\texttt{.npmignore}, plus secret scanning. Now: revoke and rotate the keys, publish a clean version, deprecate the leaking one (and unpublish only if policy allows).
+  \item \texttt{.npmignore} is a deny-list; \texttt{files} is an allow-list. The allow-list is safer because new files are excluded by default.
+  \item \cmd|npm publish| refuses to run (an \texttt{EPRIVATE} error).
+  \item Verify as stated; \texttt{5} is printed.
+\end{sollist}
+
+\solchap{11}{Advanced Dependencies and Workspaces}
+\begin{sollist}
+  \item dependency: needed at runtime; devDependency: needed to develop/test; peerDependency: must be provided by the host app, compatible version required; optionalDependency: installed if possible, failure tolerated.
+  \item \texttt{peerDependencies} (plus a devDependency for your own tests). Otherwise consumers could end up with two copies of React.
+  \item \texttt{optionalDependencies}.
+  \item \cmd|"peerDependencies": { "webpack": "^5.0.0" }|
+  \item npm reports \texttt{ERESOLVE}. Options: upgrade the library, downgrade React, \texttt{overrides} after testing, or (last resort) \texttt{--legacy-peer-deps}.
+  \item (1) Upgrade/replace the conflicting package or adjust your own version; (2) \texttt{overrides} once compatibility is verified; (3) \texttt{--legacy-peer-deps} / \texttt{--force}, documented.
+  \item \cmd|"overrides": { "minimist": "^1.2.8" }|
+  \item \cmd|"overrides": { "some-tool": { "semver": "7.6.0" } }|
+  \item A comment/ticket explaining the reason, a note to remove it once the parent updates, and tests covering the affected area.
+  \item \cmd|"workspaces": ["packages/*"]|
+  \item \cmd|npm install lodash -w packages/core|
+  \item \cmd|npm run test --workspaces --if-present|
+  \item \cmd|npm run build -w @acme/cli|
+  \item A symbolic link to \texttt{packages/core}: workspaces are linked, not copied, so edits are visible immediately.
+  \item Monorepo: atomic cross-package commits, shared tooling, one lockfile, but coarse permissions and slower CI without caching. Multi-repo: independent versions and access, but cross-package changes need coordinated releases.
+  \item To prevent accidental publishing of a root that is not a real package.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{12}{Security}
+\begin{sollist}
+  \item Everything software depends on to be built and shipped: libraries, tools, registries, CI, maintainer accounts.
+  \item Any four of: typosquatting, dependency confusion, malicious install scripts, compromised maintainer, protestware, known vulnerabilities, secret leakage.
+  \item Typosquatting risk. Stop; check the correct spelling (\texttt{express}), compare downloads/repository with \cmd|npm view|.
+  \item \cmd|npm view <pkg>|
+  \item \cmd|npm ci --ignore-scripts|
+  \item \cmd|npm audit signatures|
+  \item \cmd|npm sbom --sbom-format cyclonedx|
+  \item An unscoped internal name can be shadowed by a public package with a higher version, and the resolver may pick it. Fix: move to a scope you own, route the scope to the private registry, claim the name publicly, and/or use a registry proxy that blocks public versions of internal names.
+  \item Any two of: lockfile + \cmd|npm ci| (new versions are not auto-adopted), \cmd|--ignore-scripts|, CI without secrets/sandboxed, code review of lock diffs.
+  \item With the committed lockfile you still install the old, safe version at 11:00, so you are not affected (until you deliberately update). Without a lockfile and with a caret range, a fresh install could resolve the malicious patch and run its scripts.
+  \item Reachability and exposure: dev tooling runs on developer/CI machines that hold secrets, but may never process untrusted input. Check whether the vulnerable code path is used, prioritise by severity/exploitability, schedule fixes and document any exception.
+  \item Provenance cryptographically links a package to the source commit and build pipeline, helping detect packages published from outside the expected pipeline.
+  \item It can apply semver-major upgrades that break your code without review.
+  \item Small automated PRs are tested, reviewable and easy to revert, and shorten exposure; a quarterly big-bang update is hard to debug and leaves long vulnerability windows.
+  \item \cmd|npm ci && npm test|, then \cmd|npm publish --provenance| using trusted publishing (OIDC) or a granular publish-only short-lived token, only from tags on a protected branch.
+  \item Example: is it really needed; who maintains it and how active; licence compatible; size and transitive count; advisories/\cmd|npm audit|; install scripts present; repository matches the package; name checked for typosquats; lockfile reviewed.
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{13}{CI/CD and Containers}
+\begin{sollist}
+  \item CI: automatic build/test of every change; CD: automatic delivery/deployment of passing builds; pipeline: the ordered steps; runner: the machine executing them.
+  \item \cmd|npm ci|
+  \item \cmd|npm ci --omit=dev|
+  \item npm's download cache (\texttt{\textasciitilde/.npm}): \cmd|npm ci| deletes \texttt{node\_modules} anyway and native binaries are platform-specific.
+  \item The exact key misses (the lock changed), so a new cache is built; with a restore-key fallback most tarballs are still reused and only the changed package is downloaded.
+  \item \begin{lstlisting}
+FROM node:22
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+CMD ["node", "server.js"]
+  \end{lstlisting}
+  \item \cmd|npm install| may modify the lockfile and is not strictly reproducible; \cmd|npm ci| is strict, faster and reproducible.
+  \item Slim base image, \cmd|--omit=dev|, multi-stage build, \texttt{.dockerignore}, fewer/lighter dependencies, no leftover caches.
+  \item \texttt{node\_modules}, \texttt{.git} (and optionally \texttt{npm-debug.log}, \texttt{.env}).
+  \item A CI matrix across Node versions (20 and 22).
+  \item (1) Cache \texttt{\textasciitilde/.npm} keyed by the lockfile; (2) \cmd|npm ci --prefer-offline --no-audit --no-fund|; (3) run jobs in parallel and skip scripts you do not need; (4) reduce dependencies or use a registry mirror/pnpm.
+  \item \cmd|--omit=dev| in production while a runtime module is wrongly in \texttt{devDependencies} (or only globally on the runner). Detect by installing with \cmd|npm ci --omit=dev| in a clean container and running a smoke test.
+  \item Several \texttt{FROM} stages where only the last ships, so build tools and caches stay out of the final image: smaller and safer.
+  \item pnpm: \cmd|pnpm install --frozen-lockfile|; Yarn: \cmd|yarn install --immutable|.
+  \item The release tool reads commits since the last tag and takes the highest bump: \texttt{feat:} $\to$ MINOR (1.5.0), a breaking marker (\texttt{fix!:} or a \texttt{BREAKING CHANGE:} footer) $\to$ MAJOR (2.0.0).
+  \item Verify as stated.
+\end{sollist}
+
+\solchap{14}{Troubleshooting}
+\begin{sollist}
+  \item Read the first error and its code; re-run verbose and read the log; check the basics (versions, registry, network, folder, \cmd|npm doctor|); escalate from light to heavy fixes.
+  \item No \texttt{package.json} in the current folder. \cmd|cd| to the project or run \cmd|npm init|.
+  \item Spelling of name/version, the scope's registry/authentication in \texttt{.npmrc}, and whether the package exists (\cmd|npm view|).
+  \item \cmd|npm view lodash versions --json|
+  \item \texttt{sudo} makes root-owned files and security risks. Use a Node version manager, or set a user-owned global prefix.
+  \item In the output \emph{above} the \texttt{ELIFECYCLE} line: that is the build tool's own error.
+  \item Clean/verify the cache and retry; compare against \cmd|npm view pkg@ver dist.integrity|; check any proxy/mirror; check for a hand-edited lock; treat unexplained mismatches as possible tampering.
+  \item Switch to a Node version that satisfies \texttt{engines} (version manager, \texttt{.nvmrc}).
+  \item \cmd|npm rebuild| (or delete \texttt{node\_modules} and \cmd|npm ci|) under the new Node version.
+  \item Check registry URL, proxy settings, VPN/DNS, TLS certificate config, \cmd|npm ping|, retry.
+  \item That version already exists and versions are immutable. Bump with \cmd|npm version| and publish again.
+  \item \cmd|--access public| for a scoped package.
+  \item (c) $\to$ (d) $\to$ (b) $\to$ (a).
+  \item \cmd|npm install --loglevel verbose|
+  \item \cmd|npm doctor|
+  \item The manifest changed without committing the matching lock (or different npm versions). Rule: commit lock and manifest together, run \cmd|npm ci| in CI, and align Node/npm versions.
+  \item Expected: (1) \texttt{ENOENT} (no \texttt{package.json}); (2) \texttt{E404}; (3) \texttt{ETARGET}.
+\end{sollist}
+
+\solchap{15}{Capstone and Self-Test}
+Reference \texttt{package.json} for the capstone (adjust names/versions):
+\begin{lstlisting}
+{
+  "name": "@yourname/wordstat",
+  "version": "0.1.0",
+  "description": "Count words, lines and characters",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "wordstat": "bin/wordstat.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "vitest run",
+    "ci": "npm test",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": { "chalk": "5.3.0" },
+  "devDependencies": { "vitest": "2.1.0" }
+}
+\end{lstlisting}
+Self-test answers:
+\begin{sollist}
+  \item CLI, registry, website/company.
+  \item \texttt{>=0.3.4 <0.4.0}; \texttt{>=2.1.0 <2.2.0}.
+  \item \cmd|npm i -D -E vitest|
+  \item \texttt{1.2.5} (the lock is honoured).
+  \item \cmd|npm run test --workspaces --if-present|
+  \item The lockfile fixes exact, hash-verified versions; \cmd|npm ci| installs only what is locked; \cmd|--ignore-scripts| blocks install-time code; provenance verifies where packages came from; audit and reviewed update PRs keep versions current.
+  \item In \texttt{.npmrc}: \cmd|@acme:registry=https://npm.example.com/| and \cmd|//npm.example.com/:_authToken=${NPM_TOKEN}|, with \texttt{NPM\_TOKEN} provided by the environment.
+  \item Publish a fixed patch, deprecate the bad version, ensure \texttt{latest} is correct, communicate; unpublish only where policy permits.
+\end{sollist}
+
+% =====================================================================
+\chapter{Glossary}
+\begin{center}
+\small
+\begin{longtable}{@{}>{\bfseries}p{3.6cm}p{11.2cm}@{}}
+\toprule
+Term & Definition \\ \midrule
+\endhead
+Advisory & Published description of a vulnerability with affected and fixed versions. \\
+Caret range & \texttt{\textasciicircum x.y.z}: allows changes that keep the left-most non-zero digit. \\
+CI/CD & Continuous integration / continuous delivery or deployment. \\
+CVE & Public identifier for a known vulnerability. \\
+CJS / ESM & CommonJS (\cmd|require|) versus ECMAScript modules (\cmd|import|). \\
+Dependency confusion & Attack exploiting a public package that shadows an internal name. \\
+Dependency tree & All direct and transitive dependencies. \\
+Dist-tag & Named label pointing to a version (\texttt{latest}, \texttt{next}). \\
+Exit code & Number returned by a process; 0 means success. \\
+Hoisting & Placing shared packages high in \texttt{node\_modules}. \\
+Integrity hash & Checksum verifying a tarball is unaltered. \\
+Lockfile & Exact, hash-verified snapshot of the resolved dependency tree. \\
+Manifest & \texttt{package.json}. \\
+Monorepo / workspace & Several packages in one repository / npm's mechanism to manage them. \\
+Override & Forced version of a nested dependency. \\
+Peer dependency & A package the host application must provide, in a compatible version. \\
+Pinning & Using an exact version instead of a range. \\
+Provenance & Signed link between a published package and its source and build. \\
+Registry & Server hosting packages. \\
+Runtime & Environment that executes code (Node.js). \\
+SBOM & Software bill of materials. \\
+Scope & Namespace prefix like \texttt{@acme}. \\
+Semver & \texttt{MAJOR.MINOR.PATCH} versioning contract. \\
+Shebang & First line \texttt{\#!} naming the interpreter of a script. \\
+Supply chain & All upstream components and processes your software relies on. \\
+Symlink & Filesystem pointer to another path. \\
+Tarball & Compressed \texttt{.tgz} archive used to distribute packages. \\
+Tilde range & \texttt{\textasciitilde x.y.z}: allows patch-level changes. \\
+Transitive dependency & A dependency of a dependency. \\
+Typosquatting & Malicious package with a name resembling a popular one. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\chapter{Command Cheat Sheet}
+\begin{center}
+\small
+\begin{longtable}{@{}>{\ttfamily}p{6.6cm}p{8.2cm}@{}}
+\toprule
+\textrm{Command} & Purpose \\ \midrule
+\endhead
+npm init -y & Create \texttt{package.json} with defaults. \\
+npm pkg get/set/delete & Read/write manifest fields. \\
+npm install & Install everything in the manifest. \\
+npm i pkg / -D pkg / -E pkg / -g pkg & Add dependency / dev / exact / global. \\
+npm i pkg@version-or-range-or-tag & Choose a version. \\
+npm uninstall pkg & Remove a package. \\
+npm ls --depth=0 / npm explain pkg & List direct deps / why installed. \\
+npm outdated / npm update & Show / apply in-range updates. \\
+npm audit / audit fix & Check / fix vulnerabilities. \\
+npm prune / npm dedupe & Remove extraneous / merge duplicates. \\
+npm ci [--omit=dev] & Clean, lockfile-exact install (CI). \\
+npm run name [-- args] & Run a script (\texttt{start}, \texttt{test} need no \texttt{run}). \\
+npx tool / npm exec & Run a package binary. \\
+npm create x & Run generator \texttt{create-x}. \\
+npm link / unlink & Symlink a package for local testing. \\
+npm pack [--dry-run] & Build / preview the tarball. \\
+npm version patch|minor|major & Bump version (+git tag). \\
+npm publish [--access public] [--tag t] & Publish. \\
+npm deprecate / dist-tag & Mark deprecated / manage tags. \\
+npm view pkg [field] & Inspect registry data. \\
+npm config get/set/list & Configuration. \\
+npm cache verify & Check the cache. \\
+npm doctor & Environment health check. \\
+npm audit signatures & Verify signatures/provenance. \\
+npm sbom & Produce a bill of materials. \\
+npm run x -w name / --workspaces & Workspace operations. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\end{document}

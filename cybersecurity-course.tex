@@ -1,0 +1,40 @@
+\input{preamble}
+\title{\Huge\bfseries\color{accent} Cybersecurity\\[4pt]\Large From First Principles to Professional Practice\\[10pt]\large A step-by-step course with exercises and corrections}
+\author{}
+\date{}
+\begin{document}
+\frontmatter
+\maketitle
+\chapter*{How to use this course}
+\addcontentsline{toc}{chapter}{How to use this course}
+This course takes you from the core ideas of security to advanced, specialised topics. Chapters build on each other:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Part & Chapters & Theme\\\midrule
+I. Core & 1--2 & Concepts, vocabulary, risk, threats\\
+II. Technical foundations & 3--6 & Networks, cryptography, identity, operating systems\\
+III. Applied defence and attack & 7--9 & Web security, vulnerability management and ethical hacking, SOC, incident response and forensics\\
+IV. Modern environments & 10--11 & Cloud, containers, DevSecOps\\
+V. Organisation & 12 & Governance, risk, compliance, privacy\\
+VI. Advanced & 13--14 & Emerging topics, labs, careers, capstone\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Method.} For each chapter: (1) read the theory; (2) note the \emph{Nuance} and \emph{Pros/Cons} boxes; they contain the judgement that separates memorisation from understanding; (3) do the exercises \emph{without looking}; (4) check the corrections at the end of the chapter and write down why your mistakes happened; (5) repeat the failed exercise types after a week.
+
+\textbf{Exercise types} you will meet: definitions, multiple choice, true/false with justification, classification and matching, calculations (subnetting, entropy, modular arithmetic, risk), code review, scenarios, design tasks, comparisons, short essays, and hands-on labs.
+
+\textbf{Conventions.} Boxes: blue = definitions and key ideas; orange = nuance or pitfalls; red = legal and ethical notes; green = exercises; grey = corrections. Open-ended answers in the corrections give a model answer or a checklist; yours may differ and still be right.
+
+\begin{legal}
+Security knowledge is dual-use. Use it only on systems you own or are explicitly authorised in writing to test. Laws differ by country; ignorance is no defence.
+\end{legal}
+\tableofcontents
+\mainmatter
+\input{ch01}\input{ch02}\input{ch03}\input{ch04}\input{ch05}\input{ch06}\input{ch07}
+\input{ch08}\input{ch09}\input{ch10}\input{ch11}\input{ch12}\input{ch13}\input{ch14}
+\input{appendix}
+\end{document}

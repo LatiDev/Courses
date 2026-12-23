@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[-]{family=tt*}
+\usepackage{textcomp}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=3pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=4em
+
+% ---------- IDE-style code (light "VS Code"-like theme) ----------
+\definecolor{idebg}{HTML}{FAFAFA}
+\definecolor{idebar}{HTML}{E4E7EB}
+\definecolor{idekw}{HTML}{0000C0}
+\definecolor{idecom}{HTML}{2E7D32}
+\definecolor{idestr}{HTML}{B03A00}
+\definecolor{idenum}{HTML}{7B1FA2}
+\definecolor{idegut}{HTML}{8A8F98}
+
+\lstdefinestyle{ide}{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{idekw}\bfseries,
+  commentstyle=\color{idecom}\itshape,
+  stringstyle=\color{idestr},
+  numbers=left, numberstyle=\tiny\color{idegut}, numbersep=7pt,
+  showstringspaces=false, upquote=true, columns=fullflexible,
+  keepspaces=true, breaklines=true, breakatwhitespace=false,
+  tabsize=4, literate={->}{{->}}2
+}
+\lstset{style=ide}
+\lstdefinelanguage{JS}{keywords={function,return,if,else,for,while,do,break,continue,class,new,this,throw,try,catch,finally,switch,case,default,typeof,instanceof,in,delete,import,export,from,extends,super,static,get,set},
+  morecomment=[l]{//}, morecomment=[s]{/*}{*/}, morestring=[b]", morestring=[b]', morestring=[b]`, sensitive=true}
+\lstdefinestyle{inl}{basicstyle=\ttfamily\small, upquote=true}
+\newcommand{\cmd}{\lstinline[style=inl]}
+
+\tcbset{idebox/.style={breakable, enhanced, listing only, colback=idebg,
+  colframe=idebar, coltitle=black, fonttitle=\sffamily\scriptsize\bfseries,
+  boxrule=0.6pt, arc=2pt, left=3pt, right=3pt, top=2pt, bottom=2pt,
+  attach boxed title to top left={yshift=-1mm,xshift=2mm},
+  boxed title style={colback=idebar,colframe=idebar,arc=1pt,
+  top=0.5pt,bottom=0.5pt}, before skip=7pt, after skip=7pt}}
+
+\newtcblisting{pycode}[1][main.py]{idebox, title={\detokenize{#1}}, listing options={language=Python,
+  morekeywords={True,False,None,self,print,match,case,async,await,yield,with,as,lambda,nonlocal}}}
+\newtcblisting{ccode}[1][main.c]{idebox, title={\detokenize{#1}}, listing options={language=C,
+  morekeywords={bool,uint8_t,size_t,true,false,NULL}}}
+\newtcblisting{javacode}[1][Main.java]{idebox, title={\detokenize{#1}}, listing options={language=Java,
+  morekeywords={record,var,sealed,permits,interface}}}
+\newtcblisting{jscode}[1][main.js]{idebox, title={\detokenize{#1}}, listing options={language=JS,
+  morekeywords={let,const,async,await,of,true,false,null,undefined,Promise}}}
+\newtcblisting{shcode}[1][terminal]{idebox, title={\detokenize{#1}}, listing options={language=bash,}}
+\newtcblisting{sqlcode}[1][query.sql]{idebox, title={\detokenize{#1}}, listing options={language=SQL,
+  morekeywords={RETURNING,LIMIT,OFFSET,INDEX,PRIMARY,KEY,REFERENCES,FOREIGN,JOIN,LEFT,INNER,ON,GROUP,BY,HAVING,ORDER},
+  sensitive=false}}
+\newtcblisting{outbox}{enhanced, breakable, listing only, colback=black!85, colframe=black!85,
+  coltitle=white, title={output}, fonttitle=\sffamily\scriptsize\bfseries,
+  listing options={basicstyle=\ttfamily\footnotesize\color{white}, columns=fullflexible,
+  keepspaces=true, upquote=true, numbers=none},
+  boxrule=0.4pt, arc=2pt, left=3pt,right=3pt,top=1pt,bottom=1pt,
+  attach boxed title to top left={yshift=-1mm,xshift=2mm},
+  boxed title style={colback=black!60,colframe=black!60,arc=1pt,top=0.5pt,bottom=0.5pt},
+  before skip=0pt, after skip=8pt}
+
+% ---------- coloured boxes (one colour per purpose) ----------
+\newtcolorbox{goalbox}{breakable,colback=blue!4,colframe=blue!60!black,
+  title={Learning objectives},fonttitle=\bfseries}
+\newtcolorbox{termbox}[1]{breakable,colback=green!4,colframe=green!40!black,
+  title={Industry term: #1},fonttitle=\bfseries}
+\newtcolorbox{keybox}[1]{breakable,colback=violet!5,colframe=violet!60!black,
+  title={Key idea: #1},fonttitle=\bfseries}
+\newtcolorbox{tipbox}{breakable,colback=yellow!8,colframe=orange!70!black,
+  title={Pro tip},fonttitle=\bfseries}
+\newtcolorbox{warnbox}{breakable,colback=red!5,colframe=red!60!black,
+  title={Warning},fonttitle=\bfseries}
+\newtcolorbox{nuancebox}{breakable,colback=teal!5,colframe=teal!60!black,
+  title={Nuance},fonttitle=\bfseries}
+\newtcolorbox{comparebox}[1]{breakable,colback=cyan!4,colframe=cyan!50!black,
+  title={Compare: #1},fonttitle=\bfseries}
+\newtcolorbox{checkbox}{breakable,colback=gray!8,colframe=gray!60!black,
+  title={Verify it worked},fonttitle=\bfseries}
+
+% ---------- exercises: list items, numbered chapter.n ----------
+\newenvironment{exlist}
+  {\begin{enumerate}[label=\textbf{\thechapter.\arabic*},leftmargin=3.4em,itemsep=6pt]}
+  {\end{enumerate}}
+\newenvironment{sollist}
+  {\begin{enumerate}[label=\textbf{\thechapter.\arabic*},leftmargin=3.4em,itemsep=6pt]}
+  {\end{enumerate}}
+\newcommand{\lv}[1]{\textsc{[#1]}}
+\newcommand{\st}[1]{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}
+\newcommand{\drill}{\section*{Exercises}\addcontentsline{toc}{section}{Exercises}}
+\newcommand{\solutions}{\clearpage\section*{Solutions and verification}%
+  \addcontentsline{toc}{section}{Solutions and verification}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Programming\\[6pt] from Zero to Professional\par}
+\vspace{1cm}
+{\Large A step-by-step, drill-based course on how software is written, reasoned about and shipped\par}
+\vspace{2cm}
+{\large Concepts in Python, C, Java, JavaScript and SQL\par}
+\vfill
+{\large Self-study course --- 16 chapters, 300+ exercises with solutions\par}
+\end{titlepage}
+\thispagestyle{empty}\null\newpage
+\tableofcontents
+
+\input{programming/ch00}
+\input{programming/ch01}
+\input{programming/ch02}
+\input{programming/ch03}
+\input{programming/ch04}
+\input{programming/ch05}
+\input{programming/ch06}
+\input{programming/ch07}
+\input{programming/ch08}
+\input{programming/ch09}
+\input{programming/ch10}
+\input{programming/ch11}
+\input{programming/ch12}
+\input{programming/ch13}
+\input{programming/ch14}
+\input{programming/ch15}
+\input{programming/ch16}
+\end{document}
