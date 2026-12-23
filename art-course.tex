@@ -1,0 +1,2066 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=3pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=4em
+
+\newtcolorbox{goalbox}{breakable,colback=blue!4,colframe=blue!60!black,
+  title={Learning objectives},fonttitle=\bfseries}
+\newtcolorbox{termbox}[1]{breakable,colback=green!4,colframe=green!40!black,
+  title={Industry term: #1},fonttitle=\bfseries}
+\newtcolorbox{tipbox}{breakable,colback=yellow!8,colframe=orange!70!black,
+  title={Pro tip},fonttitle=\bfseries}
+\newtcolorbox{warnbox}{breakable,colback=red!5,colframe=red!60!black,
+  title={Warning / common mistake},fonttitle=\bfseries}
+\newtcolorbox{checkbox}{breakable,colback=gray!8,colframe=gray!60!black,
+  title={Verify it},fonttitle=\bfseries}
+\newtcolorbox{defbox}[1]{breakable,colback=purple!4,colframe=purple!50!black,
+  title={Definition: #1},fonttitle=\bfseries}
+\newtcolorbox{compbox}[1]{breakable,colback=cyan!4,colframe=cyan!50!black,
+  title={Compare: #1},fonttitle=\bfseries}
+\newtcolorbox{exbox}[1]{breakable,colback=white,colframe=black!45,
+  title={Worked example: #1},fonttitle=\bfseries}
+
+\newenvironment{exlist}
+  {\begin{enumerate}[label=\textbf{\thechapter.\arabic*},leftmargin=3.4em,itemsep=5pt]}
+  {\end{enumerate}}
+\newcounter{solc}
+\newenvironment{sollist}
+  {\begin{enumerate}[label=\textbf{\thesolc.\arabic*},leftmargin=3.4em,itemsep=4pt]}
+  {\end{enumerate}}
+\newcommand{\solchap}[2]{\setcounter{solc}{#1}\section*{Chapter #1 --- #2}%
+  \addcontentsline{toc}{section}{Chapter #1 --- #2}}
+\newcommand{\lv}[1]{\textsc{[#1]}}
+% exercise type tags
+\newcommand{\tQ}{\lv{recall}}
+\newcommand{\tC}{\lv{calc}}
+\newcommand{\tD}{\lv{drill}}
+\newcommand{\tA}{\lv{analysis}}
+\newcommand{\tM}{\lv{choice}}
+\newcommand{\tX}{\lv{compare}}
+
+\title{\Huge\bfseries Art from Zero to Professional\\[6pt]
+\Large A step-by-step, drill-based course on seeing, making, and understanding visual art}
+\author{Self-study course --- 14 chapters, 250+ exercises with solutions and checks}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter*{How to Use This Course}
+\addcontentsline{toc}{chapter}{How to Use This Course}
+
+\textbf{Scope.} ``Art'' is enormous. This course covers \emph{visual art}: drawing, painting, printmaking, sculpture, digital art, and the history and criticism that surround them. It treats art as a \emph{craft} (skills you can train), a \emph{language} (vocabulary and structure you can analyse), and a \emph{culture} (history, meaning, ethics, economy). Music, dance, literature and film are out of scope, though the principles of composition, rhythm and critique transfer.
+
+\textbf{The loop (repeat for every chapter).}
+\begin{enumerate}
+  \item \textbf{Read} the chapter. Boxes labelled \emph{Industry term} define professional jargon; \emph{Definition} boxes give precise meanings; \emph{Compare} boxes set similar concepts side by side with pros and cons; \emph{Warning} boxes list classic mistakes.
+  \item \textbf{Work the examples} with pencil in hand. Art is learned by doing, not only reading.
+  \item \textbf{Drill}: do the exercises \emph{before} opening the solutions. Hands-on drills have a \emph{verification checklist} so you can judge your own work objectively.
+  \item \textbf{Verify}: calculation and recall exercises have exact answers; drills and analyses have model answers and criteria.
+  \item \textbf{Repeat} missed exercises a day or a week later (spaced repetition).
+\end{enumerate}
+
+\textbf{Exercise types.} Each exercise carries a tag:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Tag & Meaning \\ \midrule
+\tQ & Recall a term, fact or definition \\
+\tC & Compute something (ratios, angles, color values, sizes) \\
+\tD & Hands-on practice with a checklist \\
+\tA & Analyse a described image, situation or case \\
+\tM & True/false or multiple choice, with reasons \\
+\tX & Compare and choose between similar options \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Materials for the drills.} Start cheap: copy paper or a sketchbook, an HB and a 4B/6B pencil, a kneaded eraser, a ruler, a black fineliner, a small set of gouache or acrylic (white, black, red, yellow, blue), two or three brushes, a tablet or phone for photos. Specialised materials are introduced when needed.
+
+\textbf{Pacing.} A chapter takes 1--2 weeks at 4--5 hours per week. Daily 20-minute sketching beats a weekly three-hour session.
+
+\begin{warnbox}
+Talent is mostly accumulated, deliberate practice plus good feedback. Do not compare your day-30 work to a professional's year-15 work. Compare your work to your own work from last month. Keep dated pages.
+\end{warnbox}
+\chapter{What Art Is: Seeing and the Visual Vocabulary}
+
+\begin{goalbox}
+\begin{itemize}
+\item Define art and distinguish fine art, applied art, craft and design.
+\item Name and recognise the seven \emph{elements of art}.
+\item Understand the difference between \emph{looking} and \emph{seeing}, and the role of the symbol system in the brain.
+\item Describe the major genres, subject matter and the representation--abstraction spectrum.
+\item Set up a sketchbook habit and a feedback loop.
+\end{itemize}
+\end{goalbox}
+
+\section{Defining art, and why definitions disagree}
+No single definition of art satisfies everyone, but working definitions are useful. Three classic families:
+\begin{itemize}
+\item \textbf{Imitation} (Plato, Aristotle): art represents the world. Fails for abstraction and music.
+\item \textbf{Expression} (Tolstoy, Romanticism): art communicates feeling from maker to viewer. Fails when the maker feels nothing, or the work is conceptual.
+\item \textbf{Form} (Clive Bell, Formalism): art is ``significant form'', the arrangement of lines and colors. Fails to explain meaning, context and politics.
+\end{itemize}
+Modern theory adds the \textbf{institutional} view (Danto, Dickie): something is art when the \emph{art world} (artists, museums, critics, collectors) treats it as art. Duchamp's \emph{Fountain} (1917), a signed urinal, forced this question.
+
+\begin{compbox}{fine art, applied art, craft, design}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.2cm}p{3.6cm}p{3.6cm}p{4cm}@{}}
+\toprule
+ & Primary purpose & Typical output & Evaluated by \\ \midrule
+Fine art & Expression, ideas, aesthetics & Painting, sculpture, installation & Concept, originality, execution \\
+Applied art / design & Solve a problem for a client & Posters, products, UI, packaging & Function, clarity, brief fit \\
+Craft & Skilled making of useful or decorative objects & Ceramics, textiles, woodwork & Mastery of material and technique \\
+Illustration & Visually explain or narrate text & Book art, editorial, concept art & Communication, storytelling \\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Pros/cons of strict categories:} they help with careers, pricing and teaching, but they hide the overlap (a Morris tapestry is craft, design and fine art at once). Treat the labels as a spectrum, not walls.
+\end{compbox}
+
+\section{Looking versus seeing}
+The brain is a prediction machine. When you draw an eye you ``know'' it looks like an almond with a circle in it, and you draw that \textbf{symbol} instead of the eye in front of you. Most beginner errors are \emph{perception errors}, not hand errors.
+
+\begin{termbox}{observational drawing}
+Drawing from direct observation of a real subject (as opposed to from imagination or memory). It trains perception and is the foundation of most representational work.
+\end{termbox}
+
+Techniques that bypass symbols:
+\begin{enumerate}
+\item \textbf{Draw upside down} (Betty Edwards): a flipped photo is not recognised as a face, so you draw shapes and edges.
+\item \textbf{Negative space}: draw the shapes \emph{between} and around objects.
+\item \textbf{Blind contour}: draw an edge while looking only at the subject, never the page.
+\item \textbf{Squint}: blur detail to see only major value masses.
+\item \textbf{Compare and measure}: relate every part to another (``the eye is one eye-width from the next eye'').
+\end{enumerate}
+
+\section{The elements of art}
+The \textbf{elements of art} are the basic ingredients every visual work is made from.
+\begin{center}
+\small
+\begin{tabular}{@{}p{2cm}p{6.5cm}p{5.2cm}@{}}
+\toprule
+Element & What it is & Example vocabulary \\ \midrule
+Line & A mark with length, path and direction; the edge between areas & thick, thin, implied, contour, hatching \\
+Shape & A flat enclosed area (2D) & geometric, organic, positive, negative \\
+Form & A 3D object, or the illusion of one & volume, mass, sphere, cube \\
+Value & Lightness or darkness & high-key, low-key, tonal range, contrast \\
+Color & Hue, value and saturation & warm, cool, complementary \\
+Texture & Surface quality, actual or implied & rough, smooth, tactile, visual \\
+Space & Area around, between and within things & positive/negative, depth, overlap \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{defbox}{shape vs form}
+A \emph{shape} is two-dimensional (height and width). A \emph{form} adds depth: it occupies volume. A circle is a shape; a sphere is a form. In drawing you create the illusion of form on a flat surface using value, perspective and overlap.
+\end{defbox}
+
+\begin{defbox}{implied vs actual texture}
+\textbf{Actual (tactile) texture} can be felt (impasto paint, paper tooth). \textbf{Implied (visual) texture} is an illusion of texture made with marks (a flat drawing of fur or bark).
+\end{defbox}
+
+\section{Principles of design (preview)}
+If elements are ingredients, \textbf{principles of design} are the recipe: balance, contrast, emphasis, movement, pattern, rhythm, unity and variety, proportion. Chapter~6 covers them in depth.
+
+\section{Subject, genre and the representation spectrum}
+\textbf{Subject} is what a work depicts. \textbf{Genre} is the traditional category of subject. The French Academy ranked genres from highest to lowest: history painting, portraiture, genre scenes, landscape, still life.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{9cm}@{}}
+\toprule
+Genre & Notes \\ \midrule
+Portrait / self-portrait & Likeness and character of a person \\
+Figure & The human body as form, not necessarily an individual \\
+Landscape / seascape / cityscape & Place; plein air tradition \\
+Still life & Arranged inanimate objects; ideal for study of light and color \\
+History / narrative & Stories, myth, events \\
+Genre scene & Everyday life \\
+Abstract & No recognisable subject \\ \bottomrule
+\end{tabular}
+\end{center}
+
+The \textbf{representation spectrum} runs from \emph{photorealism} (looks like a photograph) through \emph{naturalism}, \emph{stylisation} and \emph{simplification} to \emph{non-objective} art (no reference to the visible world at all). \textbf{Abstraction} is not the absence of skill; it is a decision about what to keep.
+
+\begin{compbox}{realism, naturalism, idealism, abstraction}
+\begin{itemize}
+\item \textbf{Realism/naturalism:} depicts things as observed. Pros: communicates quickly, trains the eye. Cons: can become mechanical copying.
+\item \textbf{Idealism:} improves reality toward a perfect type (Greek sculpture, Raphael). Pros: harmony and beauty. Cons: can feel cold or unattainable.
+\item \textbf{Stylisation:} simplified, exaggerated forms in a consistent system (anime, Art Deco). Pros: identity, efficient to produce. Cons: hard to do well without understanding the real thing first.
+\item \textbf{Abstraction:} reduces or removes recognisable subject. Pros: pure formal and emotional power. Cons: audience needs more context; easy to do badly, hard to do well.
+\end{itemize}
+\end{compbox}
+
+\section{The practice setup}
+\begin{enumerate}
+\item \textbf{Sketchbook}: any size you will carry. Date every page.
+\item \textbf{Warm-up}: 5 minutes of lines, ellipses and gesture before each session.
+\item \textbf{Time boxing}: 30-second, 2-minute, 10-minute poses train different skills (structure vs observation vs finish).
+\item \textbf{Feedback}: compare work against the reference by flipping the image in a mirror, or overlaying it on a photo of the subject. The mirror shows errors your eye has adapted to.
+\item \textbf{Study log}: note what you tried, what failed, what to try next.
+\end{enumerate}
+
+\begin{tipbox}
+Fill pages, do not guard them. A ruined page in a cheap sketchbook costs nothing; a fear of ruining pages costs years.
+\end{tipbox}
+
+\begin{warnbox}
+Common beginner traps: (1) drawing symbols instead of observing; (2) starting with details before the large shapes; (3) erasing constantly; (4) refusing to show work to anyone; (5) buying expensive materials in place of drawing hours.
+\end{warnbox}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ List the seven elements of art from memory, with a one-line definition each.
+\item \tQ\ Define \emph{negative space} and give an example in a chair drawing.
+\item \tM\ True or false, with a reason: ``A cube drawn as a square with a shadow is a form.''
+\item \tM\ True or false: ``Abstract art means the artist could not draw realistically.'' Explain.
+\item \tX\ Compare \emph{imitation}, \emph{expression} and \emph{formalism} theories. Which best explains Rothko's color fields? Which best explains a Dutch still life?
+\item \tD\ Blind contour: draw your non-drawing hand for 3 minutes without looking at the page or lifting the pencil.
+\item \tD\ Upside-down drawing: copy a printed portrait photo turned 180\textdegree\ for 20 minutes. Do not turn it back until done.
+\item \tD\ Negative-space chair: draw only the spaces between the legs and rungs of a chair, then fill them dark.
+\item \tD\ Make a page of nine 30-second sketches of one object from nine angles.
+\item \tD\ Draw a 6$\times$6 cm square five times and fill each with a different texture (rough, smooth, soft, metallic, wet), using only line and dot.
+\item \tA\ A poster uses only black triangles on white, tightly packed at the top and sparse at the bottom. Which elements are in play, and what effect do they create?
+\item \tA\ Classify: (a) a ceramic teapot by a master potter; (b) a bank logo; (c) Picasso's \emph{Guernica}; (d) a children's book illustration. Use fine art / design / craft / illustration and justify.
+\item \tM\ Which is an \emph{actual} texture: (a) a painted brick wall in a trompe-l'\oe il, (b) thick palette-knife paint, (c) a drawn tree bark, (d) a photo of sand? Why?
+\item \tX\ Compare realism and stylisation for a video-game character. List two pros and two cons each.
+\item \tA\ After 3 minutes you notice your blind contour has an eye at the wrong place. Is this a hand problem or a perception problem? What should you do?
+\item \tQ\ Rank the academic genres from highest to lowest in the French Academy hierarchy.
+\item \tD\ Write a six-line study log entry for the upside-down drawing exercise: what you saw, what surprised you, what to improve.
+\end{exlist}
+
+\chapter{Line, Shape and Drawing Fundamentals}
+
+\begin{goalbox}
+\begin{itemize}
+\item Control line quality: weight, speed, pressure, and hatching families.
+\item Build drawings from simple shapes and the \emph{big-to-small} workflow.
+\item Use measuring tools: sight-size, comparative measurement, plumb and level lines.
+\item Distinguish gesture, contour, construction and tonal drawing.
+\end{itemize}
+\end{goalbox}
+
+\section{Tools and grades}
+Graphite pencils are graded on the \textbf{H/B scale}: H = hard (light, precise), B = black (soft, dark, smudgy), HB/F in the middle. Typical range 6H to 9B.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tool & Strengths & Weaknesses \\ \midrule
+Graphite (HB--6B) & Controlled, erasable, huge tonal range & Shiny at heavy density, smudges \\
+Charcoal (vine/compressed) & Deep darks, fast massing, easy to lift & Messy, needs fixative \\
+Ink (fineliner, dip pen) & Permanent, crisp, great for reproduction & Unforgiving; no erasing \\
+Conté / pastel pencil & Warm earth tones, strong darks & Harder to correct \\
+Digital stylus & Undo, layers, infinite variation & Can encourage endless fiddling \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{termbox}{tooth}
+The surface texture of paper. High tooth grabs more graphite or charcoal (good for tone), low tooth (smooth, hot-pressed) suits fine detail and ink.
+\end{termbox}
+
+\section{Line: the basic mark}
+\textbf{Line quality} describes a mark's character: weight (thick/thin), edge (hard/soft), speed (confident/hesitant), and variation. A single, thin, uniform line looks mechanical; \textbf{line weight variation} makes a drawing feel alive and conveys depth (heavier lines for near, shaded or overlapping edges; lighter for far).
+
+\begin{termbox}{lost and found edges}
+Painters and draughtsmen deliberately let some edges disappear (\emph{lost}) into a similar value and keep others crisp (\emph{found}). Lost edges suggest atmosphere and let the viewer complete the form; found edges draw attention to the focal point.
+\end{termbox}
+
+\subsection{Shading by line}
+\begin{itemize}
+\item \textbf{Hatching}: parallel lines. Denser = darker.
+\item \textbf{Cross-hatching}: layers of hatching at different angles.
+\item \textbf{Contour hatching}: lines that follow the curvature of the form.
+\item \textbf{Stippling}: dots; slow but very controlled and reproduces well.
+\item \textbf{Scribble/scumble}: loose circular marks, fast and organic.
+\end{itemize}
+
+\begin{compbox}{hatching vs smooth blending}
+Hatching: pros, clean look, easy to reproduce, shows process, hard to muddy; cons, slow, can look graphic or stiff. Smooth blending (stump, tissue, finger): pros, photographic softness; cons, loses edges, can look flat or smeared, smudges graphite's oils on the page. A skilled drawer mixes both.
+\end{compbox}
+
+\section{Four modes of drawing}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{3.5cm}p{3.6cm}@{}}
+\toprule
+Mode & What you capture & Typical time & Used for \\ \midrule
+Gesture & Movement, rhythm, weight, pose & 30 s -- 2 min & Warm-up, figure, animation \\
+Contour & Outer and inner edges & 2 -- 15 min & Training eye--hand link \\
+Construction & Underlying 3D structure (boxes, cylinders) & 5 -- 30 min & Design, perspective, anatomy \\
+Tonal (rendering) & Light and shadow mass & 30 min -- hours & Finished realism \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Shape first: the big-to-small workflow}
+\begin{enumerate}
+\item \textbf{Block in}: find the \emph{overall} shape and the placement on the page (leave margins; check the picture plane).
+\item \textbf{Subdivide}: break into 3--6 major shapes. Compare angles and lengths.
+\item \textbf{Refine}: contours, secondary shapes.
+\item \textbf{Detail}: last 10\% of the time. A face with no detail but correct shapes beats the reverse.
+\end{enumerate}
+Reduce anything to \textbf{primitives}: sphere, cube, cylinder, cone. This is the heart of \emph{construction drawing}.
+
+\section{Measuring and checking}
+\subsection{Comparative measurement}
+Hold a pencil at arm's length, lock the elbow, close one eye. Mark a unit on the pencil with your thumb (for example the head height) and compare other lengths in units of it. Always lock the arm to keep distance constant.
+
+\subsection{Angles, plumb lines, level lines}
+Hold the pencil vertical (plumb) or horizontal (level) and see what lies directly above/below or left/right. Estimate an angle by comparing it with the pencil held at the same angle in front of the subject, then transferring it to the page.
+
+\subsection{Sight-size}
+Place the drawing next to the subject at the same apparent size, stand back, and compare directly. Used in atelier training (Charles Bargue, classical academies).
+
+\begin{compbox}{sight-size vs comparative measurement}
+Sight-size: pros, very accurate, immediate error spotting; cons, requires standing setup, fixed viewing point, drawing size locked to subject. Comparative measurement: pros, flexible scale and any viewing position; cons, depends on a locked arm and mental arithmetic, more error-prone.
+\end{compbox}
+
+\section{Ellipses and cylinders}
+Circles seen at an angle become \textbf{ellipses}. Facts that save many drawings:
+\begin{itemize}
+\item An ellipse has a \textbf{major axis} (long) and \textbf{minor axis} (short), perpendicular, crossing at the centre.
+\item For a cylinder with an axis, the minor axis of each end ellipse lies \emph{along} the cylinder's axis.
+\item The far end ellipse is slightly \emph{rounder} than the near one (it is closer to the eye level in a view from above, so less foreshortened). Never draw ellipses with pointed ends.
+\item The \textbf{ratio} minor/major measures the viewing angle: $\sin\theta = \text{minor}/\text{major}$ where $\theta$ is the angle between the line of sight and the plane of the circle.
+\end{itemize}
+
+\begin{exbox}{ellipse ratio}
+A coin is viewed so that the ellipse is 6 cm wide and 3 cm tall. Then $\sin\theta = 3/6 = 0.5$, so $\theta = 30^\circ$: you look at the coin 30\textdegree\ above its plane (a fairly shallow view).
+\end{exbox}
+
+\begin{warnbox}
+Do not outline everything in one pressured line. Do not draw the drawing's details in one corner while the rest is empty. Do not press hard at the start; you will leave grooves you cannot erase.
+\end{warnbox}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define hatching, cross-hatching and stippling. Which is slowest?
+\item \tQ\ Explain the difference between H and B pencils. Which would you use for a light construction line?
+\item \tC\ An ellipse of a plate measures 24 cm $\times$ 8 cm. Find the viewing angle $\theta$.
+\item \tC\ A mug at arm's length matches 4 thumb-units in height and 3 in width. If the true mug is 12 cm tall, how wide is it?
+\item \tC\ A pencil held at arm's length (60 cm) shows a head measuring 4.5 cm on the pencil. The model is 3 m from you. What is the real head height? (Use similar triangles.)
+\item \tM\ True or false: ``The minor axis of the end ellipse of a cylinder lies perpendicular to the cylinder's axis.'' Explain.
+\item \tM\ Which edge treatment would best draw attention to the focal point: lost edges or found edges? Why?
+\item \tX\ Compare contour drawing and gesture drawing: purpose, speed, risks.
+\item \tD\ Draw 20 straight lines each 10 cm long freehand, then 20 curves. Verify with a ruler: how many deviate more than 3 mm?
+\item \tD\ Fill a page with a value strip of 8 squares from white to black using only hatching. Verify that adjacent squares are distinguishable but evenly spaced.
+\item \tD\ Draw a cube, a cylinder, and a sphere with a light source on the left. Block each in with a light line first.
+\item \tD\ Draw five ellipses with ratios 1:1, 1:2, 1:3, 1:5, 1:10, in a single stroke each. Measure afterwards.
+\item \tD\ Spend 10 minutes drawing a coffee cup using comparative measurement. Overlay a photo to check proportions.
+\item \tD\ Do ten 1-minute gesture drawings from a photo of a moving figure. Capture the line of action only.
+\item \tA\ A drawing has uniform thin lines and everything looks flat. List three fixes using line weight.
+\item \tA\ Your drawing's head is 20\% too small relative to the body. Which step in the big-to-small workflow was skipped?
+\item \tM\ You want a drawing to look hand-made and expressive. Which technique fits better: stippling or gestural hatching? Explain the trade-off.
+\item \tX\ Compare sight-size and the grid method (copying via a square grid) for accuracy, learning value, and speed.
+\end{exlist}
+
+\chapter{Value, Light and Form}
+
+\begin{goalbox}
+\begin{itemize}
+\item Understand value scales and use a limited value structure.
+\item Name the parts of light and shadow on a form.
+\item Render sphere, cube, cylinder and cast shadows.
+\item Use chiaroscuro, tenebrism, high-key and low-key lighting intentionally.
+\end{itemize}
+\end{goalbox}
+
+\section{Value}
+\textbf{Value} is how light or dark a tone is, independent of hue. A black-and-white copy of a picture shows its values. Value does more work than color: a drawing with correct values and no color reads as real, while correct color with wrong values reads as flat.
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \i in {0,...,8}{
+  \pgfmathsetmacro{\g}{100-\i*12.5}
+  \fill[black!\g] (\i*1.2,0) rectangle (\i*1.2+1.2,1);
+  \node[font=\footnotesize] at (\i*1.2+0.6,-0.3) {\i};
+}
+\node[font=\footnotesize,anchor=east] at (-0.1,0.5) {white};
+\node[font=\footnotesize,anchor=west] at (10.9,0.5) {black};
+\end{tikzpicture}
+\end{center}
+\textit{A 9-step value scale (0 = white, 8 = black).} Beginners typically use 3 to 5 steps; masters often use a simplified 3-value or 5-value structure (light, mid, dark) with controlled accents.
+
+\begin{termbox}{value structure / notan}
+The arrangement of light and dark masses in a picture. \emph{Notan} (Japanese, ``dark-light'') is the simplest version: two values only. Plan values first with small thumbnail sketches; if the thumbnail works in 2--3 values, the final image will read.
+\end{termbox}
+
+\begin{termbox}{tonal range, contrast, key}
+\textbf{Tonal range}: spread between lightest and darkest. \textbf{Contrast}: difference between adjacent values. \textbf{High key}: mostly light values (airy, gentle). \textbf{Low key}: mostly dark values (moody, dramatic). \textbf{Middle key}: concentrated in the middle.
+\end{termbox}
+
+\section{Anatomy of light on a form}
+Light a sphere from one direction and you will see:
+\begin{enumerate}
+\item \textbf{Highlight}: the brightest spot where light reflects directly (specular, strongest on shiny surfaces).
+\item \textbf{Light} (or \emph{halftone, light side}): the lit area.
+\item \textbf{Terminator} (\emph{core shadow}): the darkest band at the edge where form turns away from light. It is \emph{not} at the very edge.
+\item \textbf{Reflected light}: soft light bouncing from surroundings into the shadow side. It is never as bright as the light side.
+\item \textbf{Cast shadow}: the shadow thrown on the ground or neighbouring objects. It is darkest closest to the object (\textbf{occlusion shadow}) and softens farther away.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}
+\shade[ball color=gray!20] (0,0) circle (1.3);
+\fill[black!55,opacity=.8] (0.6,-1.2) ellipse (1.8 and 0.3);
+\node[font=\footnotesize] at (-1.2,1.4) {highlight};
+\draw[->] (-0.7,1.25) -- (-0.45,0.7);
+\node[font=\footnotesize] at (2.6,0.9) {terminator};
+\draw[->] (2,0.8) -- (0.9,0.0);
+\node[font=\footnotesize] at (3.1,-1.2) {cast shadow};
+\end{tikzpicture}
+\end{center}
+
+\begin{warnbox}
+\textbf{Edge trap}: making the shadow side darkest at the outline flattens the object. Put the darkest dark at the terminator and add reflected light between it and the edge so the form turns.
+\end{warnbox}
+
+\section{Form from value: the logic of modelling}
+A curved surface changes value gradually; a flat plane has uniform value; an abrupt change in surface direction (a corner) gives an abrupt value change. Therefore:
+\begin{itemize}
+\item \textbf{Sphere}: smooth gradient, curved terminator, elliptical cast shadow.
+\item \textbf{Cube}: three flat planes: top (lightest if light is above), the lit side, the shadow side. Value steps, no gradient.
+\item \textbf{Cylinder}: gradient across its width, constant along its length.
+\item \textbf{Cone}: gradient across, tapering shadow.
+\end{itemize}
+Complex objects are combinations of these. Always ask: ``Which primitive am I looking at?''
+
+\section{Lighting setups}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.8cm}p{5cm}p{5.5cm}@{}}
+\toprule
+Setup & Look & Use \\ \midrule
+Front light & Flat, little modelling & Documentation, graphic look \\
+45\textdegree\ side/top (``Rembrandt'') & Balanced modelling, triangle of light on the cheek & Portraits \\
+Side light (90\textdegree) & Half lit, strong drama & Texture, mood \\
+Back light / rim light & Silhouette, glowing edge & Separation of subject from background \\
+Top light & Deep eye sockets, harsh & Horror, mystery \\
+Under light & Unnatural, eerie & Villains, stage effects \\
+Overcast / diffuse & Soft, low contrast & Gentle realism, plein air landscapes \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{compbox}{chiaroscuro vs tenebrism}
+\textbf{Chiaroscuro} (Italian ``light-dark''): strong value contrast used to model form and drama (Leonardo, Rembrandt). \textbf{Tenebrism}: an extreme chiaroscuro in which darkness dominates most of the picture, and figures emerge from black with a spotlight effect (Caravaggio, Ribera). Chiaroscuro pros: depth, drama, flexibility. Tenebrism pros: intense focus, theatricality; cons: overwhelms subtlety, hides detail, can look melodramatic. \textbf{Sfumato} (Leonardo): the opposite approach, soft smoky transitions with no hard outlines.
+\end{compbox}
+
+\section{Cast shadows and shadow geometry}
+For a point light source (lamp), shadow rays diverge: shadows are larger and softer with distance. For the sun, rays are parallel: shadows have equal angles and lengths proportional to object heights.
+
+\begin{exbox}{shadow length}
+A 2 m pole casts a 3 m shadow. A building casts a 45 m shadow at the same moment. By similar triangles, building height $= 45 \times 2/3 = 30$ m.
+\end{exbox}
+
+Soft vs hard shadows: a small, distant source (sun at noon in clear sky) gives \textbf{hard} edges; a large, near, or diffused source (cloud) gives \textbf{soft} edges with a wide \emph{penumbra}.
+
+\section{Rendering workflow}
+\begin{enumerate}
+\item Light block-in of overall shape.
+\item Map the shadow shapes: outline the cast and form shadows as flat shapes and fill them with one mid-dark tone.
+\item Add halftones: the transition between light and shadow.
+\item Deepen darks at the terminator and under objects.
+\item Lift highlights (with a kneaded eraser) and reinforce accents.
+\item Squint test, then check with a phone's grayscale filter or mirror.
+\end{enumerate}
+
+\begin{tipbox}
+\textbf{Squint test}: squinting removes detail and shows if the major value masses work. If the focal area is not the area of highest contrast, fix that first.
+\end{tipbox}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define value, key, tonal range and notan.
+\item \tQ\ List five parts of the light on a sphere, from brightest to darkest where possible.
+\item \tM\ True or false: ``The darkest part of a lit sphere is its outer edge on the shadow side.'' Explain.
+\item \tM\ Which lighting setup best conveys a calm morning scene in a soft landscape: side light, overcast, or under light? Why?
+\item \tC\ A 9-step scale has steps 0 to 8. An area is value 6 and its neighbour 3. How many steps of contrast? If a drawing uses only steps 3--5, is it high contrast?
+\item \tC\ A 1.5 m person casts a 2.4 m shadow. A tree casts 14.4 m. Find its height.
+\item \tC\ The sun is at 30\textdegree\ above the horizon. Find the shadow length of a 3 m wall: $L = h/\tan\alpha$.
+\item \tC\ A lamp 1 m above the table casts the shadow of a 10 cm cube. Qualitatively, how does the shadow change as the lamp moves lower?
+\item \tD\ Draw a 9-step value scale with a pencil, then check it by photographing and desaturating it. Steps should be evenly spaced.
+\item \tD\ Draw a sphere with an elliptical cast shadow, light at upper left. Label highlight, terminator, reflected light, cast shadow, occlusion shadow.
+\item \tD\ Draw a cube, a cylinder and a cone in the same scene, lit from the right, with consistent cast shadows.
+\item \tD\ Make three notan thumbnails (2 values) of a window view, each 5 cm wide. Choose the best composition.
+\item \tD\ Draw an egg lit from three different angles; one page, three eggs.
+\item \tD\ Make a charcoal drawing of a white cup on a dark cloth. Use a kneaded eraser to pull out lights.
+\item \tD\ Re-render one earlier drawing in low key (dark background) and high key. Compare the mood.
+\item \tA\ Describe the lighting of a portrait where a triangle of light sits on the shadow-side cheek. Who is it named after, and in what situation do you use it?
+\item \tA\ A painter's apples look like cut-out stickers. List four probable value mistakes.
+\item \tX\ Compare chiaroscuro, tenebrism and sfumato: effect, use case, one risk each.
+\item \tX\ Compare hard and soft shadow: physical cause and emotional effect.
+\end{exlist}
+
+\chapter{Proportion, Anatomy and the Figure}
+
+\begin{goalbox}
+\begin{itemize}
+\item Use head-height canon and landmarks to proportion the figure and face.
+\item Construct heads with the Loomis method and place features.
+\item Understand gesture, line of action, weight, contrapposto.
+\item Know when to follow and when to break proportional canons.
+\end{itemize}
+\end{goalbox}
+
+\section{Why proportion matters}
+\textbf{Proportion} is the size relationship of parts to each other and to the whole. Viewers forgive imperfect rendering but not wrong proportion: an eye drawn slightly too high changes identity. Proportion is learned by measurement, not by feeling.
+
+\section{The figure canon}
+Artists measure the body in \textbf{head heights} (the chin-to-crown distance).
+\begin{center}
+\small
+\begin{tabular}{@{}lcp{7cm}@{}}
+\toprule
+Canon & Heads tall & Use \\ \midrule
+Real adult (average) & 7--7.5 & Observational drawing \\
+Classical/idealised (Greek) & 8 & Heroic, ``ideal'' look (Polykleitos' \emph{Canon}) \\
+Fashion illustration & 9--10 & Elongation for elegance \\
+Child (age 5) & about 5 & Large head, short legs \\
+Toddler & 4 & Head one quarter of height \\
+Chibi / cartoon & 2--3 & Cute stylisation \\
+Superhero & 8--9 & Larger chest, longer legs: grandeur \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw (0,0) rectangle (2,16);
+\foreach \y in {0,2,...,16} \draw (-0.3,\y) -- (2.3,\y);
+\foreach \i in {1,...,8} \node[font=\footnotesize] at (3,16-\i*2+1) {\i};
+\node[font=\footnotesize,anchor=west] at (3.8,15) {chin of head 1 / neck};
+\node[font=\footnotesize,anchor=west] at (3.8,13) {nipples (head 2)};
+\node[font=\footnotesize,anchor=west] at (3.8,11) {navel (head 3)};
+\node[font=\footnotesize,anchor=west] at (3.8,8) {crotch (about head 4)};
+\node[font=\footnotesize,anchor=west] at (3.8,3) {knee (head 6)};
+\end{tikzpicture}
+\end{center}
+\textit{Eight-head canon, with landmarks.} Midpoint of the body is at the crotch (about head 4); arms hang to mid-thigh; wrist is at the crotch level; the elbow is at the waist; width of shoulders is about 2 heads for men, 1.5--1.75 for women.
+
+\begin{compbox}{observed proportions vs canon}
+Canons give fast, consistent starting points and are excellent for design and animation. But real people vary widely, so observed measurement catches individual character. Using a canon exclusively gives generic figures; ignoring all canon makes beginners wander. Recommendation: start from the canon, then adjust to the model.
+\end{compbox}
+
+\section{Gesture, weight and balance}
+\textbf{Line of action} is the main curve through the body that captures the pose's energy. \textbf{Contrapposto} (Italian ``counterpose'') is a stance where weight rests on one leg, so the hips and shoulders tilt in opposite directions: the shoulder line rises on the side where the hip drops. Ancient Greek sculpture (\emph{Doryphoros}) introduced it, and Renaissance art (Michelangelo's \emph{David}) refined it.
+
+\begin{termbox}{centre of gravity / plumb line}
+A standing figure is balanced when a vertical line from the pit of the neck falls through the supporting foot. If it falls outside, the figure looks about to fall (useful on purpose in action poses).
+\end{termbox}
+
+\section{The head}
+\subsection{The Loomis method}
+Andrew Loomis taught heads as a \textbf{sphere with sides sliced off}, with cross lines for the brow, nose and chin.
+\begin{enumerate}
+\item Draw a circle (the cranium).
+\item Slice off the sides to form a narrower oval (the face plane).
+\item Draw the center line and the \textbf{brow line} (horizontal at the circle's equator).
+\item Divide from brow to chin into halves: hairline-to-brow, brow-to-nose-base, nose-base-to-chin, each about one third of the face.
+\item The \textbf{jaw} drops from the sides of the sphere to the chin.
+\end{enumerate}
+
+\subsection{Frontal proportions}
+\begin{itemize}
+\item The eyes are at the \emph{midpoint} of the head (not near the top). Beginners place them too high.
+\item The width of the face is about five eye-widths; one eye-width between the eyes.
+\item The nose base is about halfway between the eyes and chin; the mouth about one third from nose to chin.
+\item The top of the ears aligns with the brows, the bottom with the nose base.
+\item In profile, the head is as deep as it is tall (roughly), and the ear sits just behind the mid-line.
+\end{itemize}
+
+\begin{exbox}{vertical proportions of a head}
+Head 24 cm from chin to crown. Eyes at 12 cm above the chin. The nose base is halfway between eyes and chin: 6 cm above the chin. The mouth sits one third of the way from nose base to chin, so 2 cm below the nose base: $6-2=4$ cm above the chin. Check: the mouth lies between nose (6 cm) and chin (0 cm), closer to the nose.
+\end{exbox}
+
+\section{Anatomy for artists}
+Knowing what lies beneath the surface explains the shapes you see.
+\begin{itemize}
+\item \textbf{Skeleton}: fixed lengths and joints. Bony landmarks (collarbone, elbow, pelvis crest, kneecap) show through the skin and are reliable measuring points.
+\item \textbf{Muscle}: groups (deltoids, pectorals, biceps, quadriceps) define surface masses. Think in simplified \emph{masses}, not every muscle.
+\item \textbf{Fat and skin}: soften forms; differ with age and sex.
+\item \textbf{Joints}: hinge (elbow, knee), ball-and-socket (shoulder, hip), gliding (wrist).
+\end{itemize}
+\textbf{Foreshortening} is the shortening of a form seen along its length toward you (a pointing arm); build it with overlapping cylinders and compare the near end with the far end.
+
+\begin{termbox}{life drawing / figure drawing}
+Drawing from a live nude or clothed model, usually in timed poses. The standard training for figure work. \textbf{Croquis} refers to a quick sketch (about 1--5 minutes).
+\end{termbox}
+
+\begin{warnbox}
+Typical errors: eyes placed too high, tiny necks and heads on large bodies, hands too small (a hand covers the face from chin to hairline), straight-on symmetrical poses with no tilt, ignoring the spine's curve.
+\end{warnbox}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define proportion, canon, contrapposto, foreshortening, croquis.
+\item \tQ\ Where are a head's eyes located vertically?
+\item \tC\ A figure is 7.5 heads tall and 180 cm. Find the head height. Where is the navel (head 3 boundary from top)?
+\item \tC\ A fashion figure is 9 heads tall. If the head is 3 cm, how tall is the figure? Where is the crotch if it is at the midpoint?
+\item \tC\ Using the five-eye-width rule, the face is 15 cm wide. How wide is one eye? What is the distance between the eyes?
+\item \tC\ A cartoon character is 3 heads tall and 12 cm. What is the head height, and how would a 7-head figure of the same total height compare?
+\item \tM\ True or false: ``The nose is at the vertical middle of the head.'' Correct it.
+\item \tM\ In contrapposto, if the weight is on the right leg, which hip is higher? Which shoulder is lower?
+\item \tX\ Compare the 7.5-head real canon with the 8-head ideal canon: advantages, disadvantages, when to use.
+\item \tX\ Compare life drawing from a live model with drawing from photos: pros and cons each.
+\item \tD\ Do ten 2-minute poses, capturing only the line of action and the head-shoulder-hip tilt.
+\item \tD\ Draw an eight-head figure on a grid of equal boxes. Check the landmarks against the canon table.
+\item \tD\ Draw a Loomis head three times: front, three-quarter, profile. Check eye line and ear alignment in each.
+\item \tD\ Draw your own hand in five different positions. Compare finger length with palm length (middle finger about the length of the palm).
+\item \tD\ Draw a pointing arm with foreshortening. Build it from cylinders, overlapping near forms over far ones.
+\item \tA\ A figure with weight on one leg looks stiff and symmetrical. Name two corrections.
+\item \tA\ A portrait's eyes are drawn near the top third of the head. What is the most likely cause and how do you verify it?
+\item \tA\ Why do many heroic comic figures use 8--9 heads, and what is the trade-off?
+\end{exlist}
+
+\chapter{Perspective and Depth}
+
+\begin{goalbox}
+\begin{itemize}
+\item Explain the eye level (horizon line), vanishing points and orthogonals.
+\item Construct one-, two- and three-point perspective boxes.
+\item Use non-linear depth cues: overlap, size, atmospheric perspective, texture gradient.
+\item Compare perspective systems: linear, isometric, oblique, reverse perspective.
+\end{itemize}
+\end{goalbox}
+
+\section{Depth cues}
+A flat surface can suggest depth with \textbf{pictorial depth cues}:
+\begin{enumerate}
+\item \textbf{Overlap}: near objects hide far ones. The strongest and simplest cue.
+\item \textbf{Size}: distant objects look smaller.
+\item \textbf{Vertical position}: things higher on the page (below the horizon) read as farther.
+\item \textbf{Atmospheric (aerial) perspective}: distant objects have lower contrast, lighter value, cooler and less saturated color, softer edges.
+\item \textbf{Texture gradient}: texture gets finer and denser with distance.
+\item \textbf{Linear perspective}: parallel lines converge toward vanishing points.
+\end{enumerate}
+
+\section{Linear perspective vocabulary}
+\begin{termbox}{picture plane, eye level, vanishing point}
+\textbf{Picture plane}: the imaginary window you look through. \textbf{Eye level / horizon line (HL)}: the horizontal line at the height of your eye, always, even if hidden behind hills. \textbf{Vanishing point (VP)}: the point on the horizon where parallel lines receding from the viewer appear to meet. \textbf{Orthogonals}: the receding lines that converge on a VP. \textbf{Transversals}: lines parallel to the picture plane (they stay parallel to the horizon in 1-point).
+\end{termbox}
+
+Key facts:
+\begin{itemize}
+\item Everything above the horizon is seen from below; everything below from above. Objects at eye level are cut by the horizon at exactly that height.
+\item The horizon moves when you move: low horizon = worm's-eye view (monumental), high horizon = bird's-eye view (overview, map-like).
+\item Verticals stay vertical in 1- and 2-point perspective; they converge only in 3-point.
+\end{itemize}
+
+\section{One-point perspective}
+Used when a face of the object is \emph{parallel} to the picture plane. All receding lines meet at one VP. Corridors, roads, railway tracks, interiors.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[dashed] (-4,2) -- (4,2) node[right,font=\footnotesize] {horizon};
+\fill (0,2) circle (2pt) node[above,font=\footnotesize] {VP};
+\draw[thick] (-1.5,0.3) rectangle (-0.2,1.3);
+\foreach \x/\y in {-1.5/0.3,-0.2/0.3,-1.5/1.3,-0.2/1.3}{\draw[gray] (\x,\y) -- (0,2);}
+\draw[thick] (-0.85,0.78) rectangle (-0.37,1.18);
+\end{tikzpicture}
+\end{center}
+\textit{A box below the horizon in one-point perspective: front face is a true rectangle, edges converge on the VP.}
+
+\textbf{Steps:} draw the horizon; mark the VP; draw the front rectangle; draw orthogonals from its corners to the VP; choose a depth and draw the back face as a parallel rectangle.
+
+\section{Two-point perspective}
+Used when an object is turned so that no face is parallel to the picture plane (a building seen at a corner). Two VPs on the horizon, far apart for less distortion. Vertical edges stay vertical.
+
+\begin{itemize}
+\item Start with the \textbf{leading vertical edge} (nearest corner).
+\item Draw orthogonals from its top and bottom to both VPs.
+\item Choose the width of each face and draw the far verticals.
+\item Complete the top face with lines from the far corners to the opposite VPs.
+\end{itemize}
+\begin{warnbox}
+Placing the VPs too close together gives severe distortion (fisheye-like boxes). In practice the VPs often fall outside the paper; use a long ruler or extend the board.
+\end{warnbox}
+
+\section{Three-point perspective}
+Adds a third VP above (looking up) or below (looking down) so that verticals converge. Used for skyscrapers and dramatic angles. Bigger convergence = steeper view.
+
+\section{Measuring depth: the diagonal trick}
+In 1-point perspective, to find the middle of a receding rectangle (like a wall), draw diagonals; their intersection locates the centre, and a line from the VP through it divides the surface in half. Repeating diagonals creates equal, receding repetitions (fence posts, windows).
+
+\section{Circles and curved forms}
+A circle in perspective is an ellipse (chapter 2). Construct it inside a perspective square: draw the square, find its diagonals and centre, and draw an ellipse touching the midpoints of the sides. Cylinders, bowls, wheels, arches are drawn this way.
+
+\section{Perspective systems compared}
+\begin{compbox}{linear, isometric, oblique, reverse perspective}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.4cm}p{3.5cm}p{3.5cm}p{3.6cm}@{}}
+\toprule
+System & How it works & Pros & Cons \\ \midrule
+Linear (1/2/3-point) & Lines converge at VPs & Natural, convincing & Needs construction; distortion at edges \\
+Isometric & Parallels remain parallel, axes at 120\textdegree\ & Easy, scale-true, great for games, technical drawing & Looks artificial; no size falloff \\
+Oblique (cavalier) & Front face true, depth lines at 45\textdegree & Quick technical sketch & Looks distorted \\
+Reverse (Byzantine) & Lines diverge toward the viewer & Spiritual, includes viewer's space & Unrealistic to modern eyes \\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Rule of thumb:} linear for realism, isometric for diagrams/games/level design, oblique for quick technical sketches, reverse for historical or symbolic effect.
+\end{compbox}
+
+\section{Atmospheric perspective and color}
+Layers of hills in a landscape look lighter, bluer, and lower in contrast with distance because air scatters light. Use \textbf{three planes}: foreground (dark, warm, detailed), middle ground (mid values), background (light, cool, soft). Leonardo called it \emph{aerial perspective}.
+
+\section{Fisheye, camera lenses and drawing from photos}
+Short (wide-angle) lenses exaggerate perspective; long (telephoto) lenses compress it. When working from photos, remember the camera has already applied its own perspective: a portrait shot with a phone at 30 cm distorts the nose. Prefer references taken from far away with a zoom.
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define horizon line, vanishing point, orthogonal and transversal.
+\item \tQ\ List six pictorial depth cues, strongest first, in your own judgement.
+\item \tM\ True or false: ``The horizon line is always at the artist's eye level, even if mountains hide it.''
+\item \tM\ Which perspective type fits a view down a railway track? A view of a skyscraper's corner seen from the street? A game's strategy map?
+\item \tC\ A fence of 10 posts equally spaced, at distances from the eye of 5, 10, 15, \dots m. Their apparent heights are proportional to $1/d$. If the first post appears 20 cm tall on the page, find the apparent height of the 2nd, 5th and 10th post.
+\item \tC\ A rectangle 4 units wide, 3 units tall in 1-point perspective: where is the centre? Describe the diagonal method.
+\item \tC\ Two VPs are 120 cm apart. How far apart should they be in an A4 drawing, and where would you need to put them? (Think: too close gives distortion.)
+\item \tC\ In an isometric drawing, a cube has an edge of 5 cm. What are the angles of its edges to the horizontal, and the length of each edge on paper?
+\item \tD\ Draw a one-point perspective room with a window, a door and a floor tile pattern (tile columns must converge).
+\item \tD\ Draw three boxes in two-point perspective at different heights above and below the horizon.
+\item \tD\ Draw a street scene in three-point perspective looking up at skyscrapers.
+\item \tD\ Draw a bowl in perspective using a square, its diagonals and an inscribed ellipse.
+\item \tD\ Landscape with three planes. Verify that each plane is lighter and cooler than the one in front (use a grayscale photo).
+\item \tD\ Draw an isometric stack of five cubes on a grid, and then the same stack in 2-point.
+\item \tA\ A student's tabletop ellipses are pointed at the ends and the table looks tilted. What are the corrections?
+\item \tA\ An illustration has verticals converging but the horizon in the middle: what is wrong? (Hint: 2-point vs 3-point.)
+\item \tX\ Compare linear and isometric perspective for a board-game illustration: pros, cons, recommendation.
+\item \tX\ Compare wide-angle and telephoto references for portrait drawing.
+\end{exlist}
+
+\chapter{Composition and the Principles of Design}
+
+\begin{goalbox}
+\begin{itemize}
+\item Apply balance, contrast, emphasis, movement, pattern, rhythm, unity, variety and proportion.
+\item Use thirds, golden ratio, diagonals, framing and leading lines intelligently.
+\item Understand Gestalt grouping laws and the visual hierarchy.
+\item Plan with thumbnails, and critique composition quickly.
+\end{itemize}
+\end{goalbox}
+
+\section{What composition is}
+\textbf{Composition} is the organisation of elements within the picture frame so that the eye is guided and the message is clear. \textbf{Format} is the frame shape: landscape (horizontal, calm, expansive), portrait (vertical, intimate, tall), square (stable, neutral), panoramic.
+
+\section{The principles}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.3cm}p{5.2cm}p{5.8cm}@{}}
+\toprule
+Principle & Meaning & Tools \\ \midrule
+Balance & Visual weight distributed so the image feels stable & Symmetry, asymmetry, radial \\
+Contrast & Difference between elements & Value, color, size, texture, shape \\
+Emphasis / focal point & The place the eye goes first & Highest contrast, saturation, isolation, detail \\
+Movement & Path the eye follows & Lines, edges, gestures, gaze \\
+Pattern & Repetition of an element & Motifs, tiles \\
+Rhythm & Pattern with intervals & Regular, alternating, progressive \\
+Unity & Parts belong together & Repetition, proximity, limited palette \\
+Variety & Differences that keep interest & Scale, color, shape changes \\
+Proportion / scale & Size relationships & Hierarchy, golden ratio \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Balance types}
+\begin{compbox}{symmetrical, asymmetrical, radial balance}
+\textbf{Symmetrical}: mirror halves. Pros: formal, stable, calm. Cons: static, predictable. \textbf{Asymmetrical}: different elements balanced by weight (a big pale shape vs a small dark one). Pros: dynamic, natural, flexible. Cons: harder to judge. \textbf{Radial}: elements radiate from a centre (mandala, rose window). Pros: strong focus. Cons: little narrative.
+\end{compbox}
+Visual weight increases with: darkness, size, saturated color, warm color, complexity, isolation, position far from the centre (leverage, like a seesaw).
+
+\section{Proportions in the frame}
+\subsection{Rule of thirds}
+Divide the frame into a 3$\times$3 grid. Place focal points near the four intersections or along the lines. It avoids the dead centre.
+
+\subsection{Golden ratio}
+The \textbf{golden ratio} $\varphi = \frac{1+\sqrt5}{2}\approx 1.618$. Two quantities $a>b$ are in golden ratio if $\frac{a+b}{a}=\frac{a}{b}$. A canvas of 1:1.618 is a \textbf{golden rectangle}; cut off a square and the remainder is another golden rectangle, which can be repeated to form the golden spiral. The \textbf{phi grid} divides the frame at 0.382 and 0.618 of each side.
+
+\begin{exbox}{golden division}
+A 100 cm wide canvas: the golden division points are at $100/1.618 = 61.8$ cm and $100-61.8 = 38.2$ cm. A golden rectangle with a 50 cm short side has a long side of $50\times1.618=80.9$ cm.
+\end{exbox}
+
+\begin{compbox}{rule of thirds vs golden ratio vs centred composition}
+Thirds ($0.333$ lines): easy, reliable, over-used. Golden ratio ($0.382/0.618$): very close to thirds (differ by only $\approx 5$\% of the frame), feels organic; cons, art history claims about its use are often exaggerated. Centred: powerful, iconic, confrontational, can be static. Use thirds as a start, break it intentionally.
+\end{compbox}
+
+\subsection{Other schemes}
+\begin{itemize}
+\item \textbf{Diagonals and triangles}: dynamic; triangle compositions are stable (Renaissance Madonnas).
+\item \textbf{S-curve}: leads the eye through depth (winding rivers).
+\item \textbf{Framing} (window, arch, foliage) and \textbf{leading lines}.
+\item \textbf{Golden triangle / Baroque diagonal}, \textbf{Dynamic symmetry}.
+\item \textbf{Negative space}: empty space that gives breathing room and emphasises the subject.
+\end{itemize}
+
+\section{Gestalt principles}
+The viewer's brain groups elements automatically:
+\begin{itemize}
+\item \textbf{Proximity}: near things are grouped.
+\item \textbf{Similarity}: similar things (color, shape) are grouped.
+\item \textbf{Continuity}: the eye follows smooth paths.
+\item \textbf{Closure}: the mind completes open shapes.
+\item \textbf{Figure/ground}: we separate a figure from its background (Rubin's vase).
+\item \textbf{Common fate}: things moving or aligned together are grouped.
+\end{itemize}
+
+\section{Visual hierarchy}
+Decide: \emph{what should be seen first, second, third?} Primary focal point gets the strongest contrast; secondary has less; tertiary background gets the least. If everything shouts, nothing is heard. \textbf{Tangents} (edges touching accidentally) confuse hierarchy: overlap clearly or separate. \textbf{Kissing} edges and corners at the frame's edge are typical issues.
+
+\begin{tipbox}
+Use \textbf{thumbnails}: 6--12 tiny (3 $\times$ 5 cm) sketches in 3 values. Choose the strongest, then enlarge. Time spent here repays itself ten-fold.
+\end{tipbox}
+
+\section{Cropping and format}
+Crop to remove what does not support the idea. Put the subject's gaze direction toward the open space (``lead room'') so the figure does not look out of the frame. Avoid slicing through joints (ankles, wrists, knees).
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ List nine principles of design and one tool for each.
+\item \tQ\ Define golden ratio, rule of thirds, tangent, negative space, lead room.
+\item \tC\ A 60 cm $\times$ 90 cm canvas: where are the rule-of-thirds lines? And the golden-ratio lines for the width?
+\item \tC\ Check if 90 and 55.6 are in the golden ratio. Compute $90/55.6$.
+\item \tC\ A golden rectangle's short side is 34 cm. Compute the long side. Remove a square: what is the new rectangle?
+\item \tC\ Fibonacci check: show that the ratios of consecutive Fibonacci numbers 55/34, 89/55 approach $\varphi$.
+\item \tM\ True or false: ``Symmetrical balance is the best choice for all compositions.''
+\item \tM\ Which has more visual weight: a small, saturated red square or a large pale grey square? Why?
+\item \tX\ Compare asymmetrical balance and symmetrical balance for an advertisement for a luxury watch.
+\item \tX\ Compare the rule of thirds and a centred composition for a portrait.
+\item \tD\ Make 12 thumbnails of one scene (a tree and a house) in three values, each with a different composition scheme (thirds, diagonal, S-curve, centred, frame, triangle, \dots).
+\item \tD\ Draw a Rubin's-vase style figure/ground design.
+\item \tD\ Take 10 photos of one object with different crops; choose the best by hierarchy and explain.
+\item \tD\ Create a radial composition on a circular format using only 3 shapes repeated.
+\item \tD\ Create an asymmetrical composition in which a single small red element balances a large dark mass.
+\item \tA\ An image has the subject at the exact centre, equal sky and ground, a horizon cutting through the middle, and everything at the same contrast. List four improvements.
+\item \tA\ Two edges of objects touch at a point (a tangent). Describe the effect and two ways to fix it.
+\item \tA\ Identify the dominant composition scheme in Leonardo's \emph{Virgin of the Rocks} (pyramid), Hokusai's \emph{Great Wave} (diagonal/arc), and Rothko's colour fields (stacked rectangles, centred symmetrical).
+\end{exlist}
+
+\chapter{Color Theory}
+
+\begin{goalbox}
+\begin{itemize}
+\item Describe color with hue, value and saturation (chroma).
+\item Compare color models: RYB, RGB, CMYK, HSV/HSL, Munsell.
+\item Build harmonies, control temperature, and mix paint reliably.
+\item Understand simultaneous contrast, color constancy and color symbolism.
+\end{itemize}
+\end{goalbox}
+
+\section{Describing color}
+\begin{defbox}{hue, value, saturation}
+\textbf{Hue}: the family of the color (red, yellow, green\dots). \textbf{Value}: lightness. \textbf{Saturation} (\emph{chroma}, \emph{intensity}): purity versus greyness. A \textbf{tint} is hue + white, a \textbf{shade} is hue + black, a \textbf{tone} is hue + grey (or the complement). \textbf{Local color} is the object's colour in neutral light.
+\end{defbox}
+
+\section{Color models}
+\begin{compbox}{RYB, RGB, CMYK, HSV}
+\begin{center}
+\small
+\begin{tabular}{@{}p{1.6cm}p{2.8cm}p{3.2cm}p{3.5cm}p{2.6cm}@{}}
+\toprule
+Model & Primaries & Mixing type & Used for & Limits \\ \midrule
+RYB & red, yellow, blue & Traditional subtractive (paint) & Teaching, art school & Cannot make bright cyan or magenta \\
+RGB & red, green, blue & Additive light & Screens, digital art & Out of gamut for print \\
+CMYK & cyan, magenta, yellow, key (black) & Subtractive inks & Printing & Smaller gamut than RGB \\
+HSV/HSL & hue angle, saturation, value/lightness & Perceptual dial for RGB & Color pickers & Not perceptually uniform \\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Additive}: mixing lights adds energy (R+G+B = white). \textbf{Subtractive}: mixing pigments absorbs more light (all pigments = dark muddy). RYB is a useful heuristic, but a modern painter's palette uses a \emph{warm and cool version of each primary} (e.g. cadmium yellow and lemon yellow; ultramarine and phthalo blue; cadmium red and alizarin crimson) so that clean secondaries exist.
+\end{compbox}
+
+\begin{center}
+\begin{tikzpicture}
+\foreach \i in {0,...,11}{
+  \pgfmathsetmacro{\h}{\i/12}
+  \definecolor{wc}{hsb}{\h,0.9,0.95}
+  \fill[wc] ({\i*30}:2.3) arc ({\i*30}:{\i*30+30}:2.3) -- ({\i*30+30}:1.2) arc ({\i*30+30}:{\i*30}:1.2) -- cycle;
+}
+\node[font=\footnotesize] at (0,0) {12-hue wheel};
+\end{tikzpicture}
+\end{center}
+\textit{An RGB-style 12-hue wheel (hue angle $=30^\circ\times$ index; opposite segments are complements in this model).}
+
+\section{Color wheel vocabulary}
+\begin{itemize}
+\item \textbf{Primary}: cannot be made from others (in RYB: red, yellow, blue).
+\item \textbf{Secondary}: mix of two primaries (orange, green, violet).
+\item \textbf{Tertiary}: primary + adjacent secondary (red-orange, yellow-green\dots).
+\item \textbf{Complementary}: opposite on the wheel; mixed they neutralise to grey/brown.
+\item \textbf{Analogous}: neighbours (3--4 adjacent hues).
+\item \textbf{Warm/cool}: red-orange-yellow side is warm (advances); blue-green-violet cool (recedes). Temperature is \emph{relative}: a green-leaning blue is warmer than a violet-leaning blue.
+\end{itemize}
+
+\section{Color harmonies}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3cm}p{5.8cm}p{4.8cm}@{}}
+\toprule
+Scheme & Construction & Feel \\ \midrule
+Monochromatic & One hue, varied value and saturation & Calm, unified, elegant \\
+Analogous & 2--4 adjacent hues & Harmonious, natural \\
+Complementary & Two opposite hues & Vibrant, high contrast \\
+Split-complementary & One hue + the two neighbours of its complement & Contrast with less tension \\
+Triadic & Three hues 120\textdegree\ apart & Playful, balanced \\
+Tetradic / double-complementary & Two complementary pairs & Rich, hard to balance \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}
+Use the \textbf{60--30--10 rule}: 60\% dominant colour, 30\% secondary, 10\% accent. Equal amounts of everything is the usual mistake of beginners.
+\end{tipbox}
+
+\section{Color interaction}
+\begin{itemize}
+\item \textbf{Simultaneous contrast} (Chevreul, Albers): a color changes appearance depending on its neighbours. Grey on a red ground looks greenish.
+\item \textbf{Color constancy}: the brain keeps an object's colour constant under changing light, so painters must \emph{unlearn} local color and paint what the light does.
+\item \textbf{Optical mixing}: tiny adjacent dots of colour blend in the eye (Seurat's pointillism, and printed halftones). The mix is brighter than a pigment mix.
+\item \textbf{Vibration}: complementary hues of equal value placed side by side shimmer at the border.
+\item \textbf{Warm light, cool shadow} (and the reverse): a classic way to model form with color.
+\end{itemize}
+
+\section{Mixing paint}
+\begin{enumerate}
+\item \textbf{Start with the dominant}: add the darker/stronger pigment to the lighter in tiny amounts.
+\item \textbf{To darken}: add a darker hue or the complement, not just black (black deadens colour).
+\item \textbf{To desaturate}: add the complement or a neutral grey of the same value.
+\item \textbf{To lighten}: add white (cools and chalks), or in watercolour, water.
+\item \textbf{Limited palette}: a small set (e.g.\ zorn palette: yellow ochre, vermilion, ivory black, white) forces harmony.
+\end{enumerate}
+
+\begin{exbox}{a color calculation: tint of a hue}
+In RGB 0--255, red is $(255,0,0)$. A 40\% tint mixes with white: each channel $c' = c + 0.4(255-c)$. Green: $0+0.4\times255=102$, blue: 102, red: $255$. Result $(255,102,102)$, a soft pink.
+\end{exbox}
+
+\begin{exbox}{complement in RGB}
+The RGB complement of $(r,g,b)$ is $(255-r,255-g,255-b)$. Of orange $(255,128,0)$: $(0,127,255)$, an azure blue. In RYB, orange's complement is blue as well, so the two models agree here but disagree for red (RGB: cyan, RYB: green).
+\end{exbox}
+
+\section{Pigments and permanence}
+\begin{termbox}{lightfastness, opacity, tinting strength}
+\textbf{Lightfastness}: resistance to fading (ASTM I--II is archival). \textbf{Opacity}: how well a colour covers (cadmiums opaque, quinacridones transparent). \textbf{Tinting strength}: how strongly a colour shifts a mix (phthalo blue is very strong; use a tiny amount). \textbf{Pigment code}: the standard name on the tube, e.g.\ PB29 (ultramarine blue), PR108 (cadmium red). Always read the code, not the marketing name.
+\end{termbox}
+
+\section{Color symbolism and context}
+Colors carry cultural meaning: white is purity in the West and mourning in parts of East Asia; red signals luck in China, danger in traffic signs. Treat symbolism as context, not law. Accessibility: roughly 8\% of men have a red--green colour deficiency, so never convey information by colour alone; keep value contrast too.
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define hue, value, saturation, tint, shade and tone.
+\item \tQ\ Name the RYB secondaries and their mixtures. Give three tertiary colours.
+\item \tC\ In RGB, compute a 25\% tint of blue $(0,0,255)$ with white.
+\item \tC\ In RGB, compute the complement of $(30,200,90)$.
+\item \tC\ On a 12-hue wheel with hue angle $30^\circ\cdot i$ ($i=0$ red), find the triadic partners of $i=1$ (orange), and the complement of $i=9$.
+\item \tC\ A painting is 4000 cm$^2$. By the 60-30-10 rule, how many cm$^2$ for each portion?
+\item \tC\ A mix needs 12 parts total in ratio 3:1 of yellow ochre to white. How many parts of each?
+\item \tM\ True or false: ``Mixing all colors of paint gives black.'' Explain.
+\item \tM\ Which is more vibrant: blue next to orange, or blue next to green? Why?
+\item \tX\ Compare RGB and CMYK gamuts: why do bright digital colors print duller?
+\item \tX\ Compare mixing with black vs mixing with a complement for a darker shade of green.
+\item \tX\ Compare complementary and analogous schemes for a calm bedroom poster.
+\item \tD\ Paint a 12-hue color wheel from three primaries (warm and cool versions if available) and white. Label the primary, secondary and tertiary.
+\item \tD\ Make a 9-step value scale of one hue (add white or black), and a 9-step saturation scale (add the complement).
+\item \tD\ Paint the same still life (three fruits) twice: in an analogous palette and a complementary palette.
+\item \tD\ Reproduce the Albers simultaneous-contrast effect: same grey square on a red and on a blue field. Photograph and check with an eyedropper that the grey is identical.
+\item \tD\ Paint a landscape with warm light/cool shadows; then reverse.
+\item \tA\ An orange object is painted next to a bright blue; the artist complains that it ``glows.'' Explain.
+\item \tA\ A painter's shadows look muddy and dead. List three probable causes.
+\item \tA\ Why is a ``color'' for a deficient-vision viewer lost when only hue differs but values are equal? Suggest a fix.
+\end{exlist}
+
+\chapter{Media, Materials and Surfaces}
+
+\begin{goalbox}
+\begin{itemize}
+\item Know the main drawing and painting media, their binders, and their behaviours.
+\item Choose supports (paper, canvas, panel) and grounds correctly.
+\item Compare watercolour, gouache, acrylic, oil and tempera in detail.
+\item Handle studio health, safety and conservation basics.
+\end{itemize}
+\end{goalbox}
+
+\section{Anatomy of a paint}
+All paint has the same three parts: \textbf{pigment} (the colourant), a \textbf{binder} (the glue that holds pigment to the surface), and a \textbf{vehicle/solvent} (what makes it fluid, evaporates). The binder defines the medium.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Medium & Binder & Thinned with \\ \midrule
+Watercolour & Gum arabic & Water \\
+Gouache & Gum arabic (more pigment, opaque) & Water \\
+Acrylic & Acrylic polymer emulsion & Water (dries insoluble) \\
+Oil & Linseed (or other drying) oil & Turpentine, odourless mineral spirits \\
+Egg tempera & Egg yolk & Water \\
+Encaustic & Beeswax & Heat \\
+Fresco & Lime plaster & Water \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Comparing the main paint media}
+\begin{compbox}{watercolour, gouache, acrylic, oil}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.2cm}p{2.9cm}p{2.9cm}p{2.9cm}p{2.9cm}@{}}
+\toprule
+ & Watercolour & Gouache & Acrylic & Oil \\ \midrule
+Opacity & Transparent & Opaque & Both & Both \\
+Drying time & Minutes & Minutes & Minutes--hour & Days--weeks \\
+Reworkable? & Lifts partly & Reactivates with water & No (once dry) & Yes (while wet) \\
+Colour shift on drying & Lighter & Lighter, matte & Darker slightly & Almost none \\
+Blending & Wet-in-wet & Difficult once dry & Fast, hard & Very easy \\
+Cleanup & Water & Water & Water (before dry) & Solvent/soap \\
+Cost to start & Low & Low & Low & Medium--high \\
+Portability & Excellent & Good & Good & Moderate \\
+Key skill & Planning, no white paint (save the whites) & Layering light over dark & Fast decisions & Patience, fat over lean \\
+Biggest pro & Luminosity, spontaneity & Flat graphic colour & Versatile, quick, cheap & Rich blending, depth \\
+Biggest con & Unforgiving, paper needs stretching & Cracks if thick; reactivates & Dries fast; shift in value & Slow drying, fumes, cost \\ \bottomrule
+\end{tabular}
+\end{center}
+\end{compbox}
+
+\subsection{Oil painting rules}
+\begin{termbox}{fat over lean}
+Each upper layer should have more oil (\emph{fat}) than the layer beneath (\emph{lean}). Slower-drying upper layers over faster-drying lower ones avoid cracking. Begin thin with solvent, finish with oil-rich paint.
+\end{termbox}
+\begin{termbox}{alla prima / wet-on-wet}
+Painting in a single session with no drying time between layers. Opposite: \textbf{indirect painting}, built in dried layers (underpainting, glazes).
+\end{termbox}
+\textbf{Mediums}: linseed oil (slow, yellows), walnut oil (less yellowing), stand oil (glossy), alkyd mediums (speed drying). \textbf{Varnish}: protective final layer, applied after 6--12 months of drying for oil; removable.
+
+\subsection{Acrylic specifics}
+Acrylic's wide family of \textbf{mediums and gels} change gloss, thickness, flow; \textbf{retarders} slow drying; \textbf{heavy body} vs \textbf{fluid} refers to viscosity. Acrylic dries to a flexible plastic film. Golden rule of mixing media: \emph{oil may go over a dry, non-slick acrylic layer, but acrylic must never go over oil}, because the water-based film cannot grip an oily surface.
+
+\subsection{Watercolour specifics}
+Paper weight: 300 gsm (140 lb) handles washes without buckling; 190 gsm needs stretching. Finishes: \emph{hot-pressed} (smooth), \emph{cold-pressed} (NOT, medium tooth, most popular), \emph{rough}. Techniques: flat wash, graded wash, wet-in-wet, dry brush, lifting, masking fluid, salt.
+
+\section{Dry media}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3cm}p{4.6cm}p{5.6cm}@{}}
+\toprule
+Medium & Character & Notes \\ \midrule
+Soft pastel & Pure pigment, velvety & Needs toothy paper, fixatives dull colours, dust hazard \\
+Oil pastel & Waxy, blendable with solvent & Never fully dries \\
+Coloured pencil & Layered, precise & Wax vs oil-based; burnishing \\
+Charcoal & Fast, deep & Fixative needed \\
+Marker (alcohol / water) & Flat saturated colour & Bleed; limited lightfastness \\
+Ink (Indian, sumi) & Deep black, line and wash & Waterproof vs not \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Supports and grounds}
+\begin{termbox}{support and ground}
+The \textbf{support} is what you paint on (paper, canvas, wood panel, wall). The \textbf{ground} is the preparation applied to it. \textbf{Gesso} (traditionally chalk/gypsum + glue; modern acrylic gesso) seals and gives tooth. Never paint oil directly on raw canvas: the oil rots the fibres (the \emph{support-induced discoloration} and decay).
+\end{termbox}
+\begin{compbox}{canvas vs panel vs paper}
+Canvas: light, flexible, classic; can sag, dent. Panel (wood/MDF): rigid, smooth, durable; heavier, can warp. Paper: cheap, portable; needs mounting/framing under glass, acid-free to avoid yellowing.
+\end{compbox}
+
+\section{Brushes and tools}
+Shapes: round, flat, filbert, bright, fan, rigger (long thin line), mop. Hair: natural (sable, hog bristle) vs synthetic. Hog bristle is stiff and holds heavy oil; soft sable carries watercolour; synthetics suit acrylic, which can ruin natural hair as it dries in the ferrule. Palette knife for mixing and impasto. Care: clean immediately, reshape, store bristles-up.
+
+\section{Safety and archival practice}
+\begin{itemize}
+\item Ventilate when using solvents; never pour solvent down the drain; oily rags can \textbf{spontaneously combust}: store in a closed metal container with water.
+\item Toxic pigments: cadmium, cobalt, lead white, manganese, vermilion (mercury). Do not eat, drink or lick brushes; wash hands.
+\item Wear a mask for pastel dust and sanding gesso.
+\item Archival: acid-free paper/mats, UV-protective glass, avoid direct sun and humidity.
+\end{itemize}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Name the three components of a paint and the binder for watercolour, acrylic and oil.
+\item \tQ\ Define support, ground, gesso, tooth, lightfastness.
+\item \tM\ True or false: ``Oil paint dries by evaporation.'' Correct it.
+\item \tM\ ``Fat over lean'' means: (a) thick over thin, (b) more oil in upper layers, (c) dark over light, (d) opaque over transparent.
+\item \tM\ Why is it a bad idea to paint oil on unprimed canvas?
+\item \tM\ Which painting would crack: slow-drying thick paint under fast-drying thin paint, or the reverse?
+\item \tC\ A tube costs \$12 for 37 ml, another \$30 for 200 ml. Compute cost per ml for each, and choose.
+\item \tC\ A 300 gsm sheet is 56 cm $\times$ 76 cm. What is its mass? ($1\ \text{m}^2 = 300$ g.)
+\item \tC\ A recipe for gesso needs 3 parts acrylic gesso to 1 part water. For 800 ml total, give amounts.
+\item \tX\ Pick a medium for each case, with justification: (a) plein air sketch on a bus, (b) a large mural, (c) a luminous botanical illustration, (d) a slowly blended portrait, (e) a flat poster-style illustration.
+\item \tX\ Compare soft pastel and charcoal for a quick landscape study.
+\item \tX\ Compare synthetic and hog bristle brushes for acrylic and oil.
+\item \tD\ Watercolour: paint a flat wash, a graded wash, a wet-in-wet blotch, and dry brush, each 5 cm squares. Check: flat wash shows no streaks.
+\item \tD\ Make 5 swatches each of two media (e.g.\ gouache and acrylic) of one colour from thin to thick. Compare coverage and drying shift.
+\item \tD\ Prepare a small panel with two gesso coats, sanded, and test a pencil, ink and paint on it.
+\item \tD\ Copy one master image (small) in a limited palette (e.g.\ Zorn), noting the mixing recipes.
+\item \tA\ An oil painting has a spiderweb of cracks after a few years. Likely causes?
+\item \tA\ A watercolour has ``backruns'' (cauliflower blooms). What happened and how to avoid it?
+\item \tA\ Your studio smells of solvent and you wipe brushes with rags thrown into the bin. What are the problems and corrections?
+\end{exlist}
+
+\chapter{Painting and Drawing Techniques}
+
+\begin{goalbox}
+\begin{itemize}
+\item Run a complete painting workflow from thumbnail to varnish.
+\item Apply classical techniques: underpainting, grisaille, glazing, scumbling, impasto.
+\item Compare direct and indirect methods, and plein air vs studio.
+\item Diagnose typical painting problems.
+\end{itemize}
+\end{goalbox}
+
+\section{A repeatable workflow}
+\begin{enumerate}
+\item \textbf{Idea and research}: gather references, mood board, small studies.
+\item \textbf{Thumbnails and value plan}: 3-value design (chapter 6).
+\item \textbf{Color study}: small quick painting or digital mock-up (a \emph{maquette}).
+\item \textbf{Transfer}: sketch the drawing on the support (grid, projector, free).
+\item \textbf{Block-in}: large shapes in thin paint, dark to light.
+\item \textbf{Development}: refine shapes, edges, color relationships, working \emph{whole canvas at once}.
+\item \textbf{Finish}: details, highlights, accents, edge control.
+\item \textbf{Evaluate}: step away, view in a mirror or photo, fix.
+\item \textbf{Varnish and sign}: only once dry; document with photography.
+\end{enumerate}
+
+\begin{warnbox}
+Do not finish one corner before the rest exists. Relationships (value, color) are only judged against neighbours.
+\end{warnbox}
+
+\section{Classical techniques}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.4cm}p{6cm}p{5cm}@{}}
+\toprule
+Technique & What it is & Effect \\ \midrule
+Imprimatura & Thin, transparent tint over the ground & Removes white-canvas glare, sets harmony \\
+Underpainting (dead-colouring) & First layer in monochrome or limited colour & Establishes values and composition \\
+Grisaille & Underpainting in greys & Values resolved before colour \\
+Verdaccio & Greenish-brown underpainting for flesh & Cools flesh shadows \\
+Glaze & Transparent colour over dry layer & Depth, luminosity, rich shadows \\
+Scumble & Thin, broken, opaque light over dark & Atmospheric haze, softness \\
+Impasto & Thick paint that holds brush or knife marks & Texture, light catching physically \\
+Sgraffito & Scratching through the top layer & Linear details \\
+Dry brush & Little paint on bristles, drags on tooth & Rough texture \\
+Wet-on-wet & New paint into wet paint & Soft blends \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{compbox}{direct (alla prima) vs indirect (layered) painting}
+\textbf{Direct}: pros, fresh, spontaneous, fast, ideal for plein air and sketches; cons, hard to correct deep errors, less depth. \textbf{Indirect}: pros, deep luminous glazes, precise control, can be revised layer by layer; cons, slow (days or weeks), requires planning, risk of stiffness. Modern painters often mix both: an indirect underpainting with direct final passes.
+\end{compbox}
+
+\begin{compbox}{plein air vs studio}
+Plein air: pros, true colour and light, speed teaches simplification; cons, changing light (about 2 hours of consistent light), weather, gear. Studio: pros, control, time, reference mixing; cons, can drift into formula. Best practice: study outside, compose inside.
+\end{compbox}
+
+\section{Edges, brushwork, and surface}
+\begin{itemize}
+\item \textbf{Edge hierarchy}: hard (focal), soft (secondary), lost (background).
+\item \textbf{Brushwork}: direction can follow form (cheek curvature) or contrast it.
+\item \textbf{Thick-thin}: thin darks, thick lights (oil) is a classical guideline: dark passages recede, light passages catch physical light.
+\item \textbf{Mark vocabulary}: dab, drag, scrub, dry-brush, knife scrape, scumble.
+\end{itemize}
+
+\section{Painting color: a structure}
+\begin{enumerate}
+\item Fix the \textbf{key} (overall lightness).
+\item Establish \textbf{local colour} relationships (a red apple vs a green table).
+\item Adjust for \textbf{light colour} (warm sun, cool sky).
+\item Add \textbf{reflected colour}.
+\item Final \textbf{accents} (the most saturated colour only at focal point).
+\end{enumerate}
+\begin{tipbox}
+Keep the saturation ``budget'': if everything is at full chroma nothing stands out. Reserve the highest chroma for the focal point and grey down the rest.
+\end{tipbox}
+
+\section{Common problems and diagnosis}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.8cm}p{4.6cm}p{4.9cm}@{}}
+\toprule
+Symptom & Likely cause & Fix \\ \midrule
+Muddy colour & Over-mixing, too many pigments, dirty brush & Limit to 2--3 pigments, clean often \\
+Flat image & Narrow value range, uniform edges & Push darks, vary edges \\
+Chalky lights & Too much white & Use tinted light colours; warm/cool shifts \\
+Overworked surface & Endless tweaks & Stop, step back, make decisions per hour \\
+Colours that ``fight'' & Equal saturation, no dominant & Subordinate with greys; 60-30-10 \\
+Lost focus & Equal contrast everywhere & Hierarchy, lost-and-found edges \\
+Wrong drawing found late & Skipped measuring & Check the drawing before painting \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Drawing techniques beyond graphite}
+\begin{itemize}
+\item \textbf{Charcoal}: tone the paper mid-grey, draw darks, lift lights (subtractive drawing).
+\item \textbf{Silverpoint}: metal stylus on prepared ground; permanent, fine, tarnishes to brown.
+\item \textbf{Pen and ink}: crosshatching with dip pens; Rapidograph for even line.
+\item \textbf{Ink wash}: diluted ink for tone, often over line (sumi-e).
+\item \textbf{Toned paper}: mid-value paper, drawing darks with charcoal and lights with white chalk (the \emph{three-value} technique).
+\end{itemize}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define imprimatura, grisaille, glaze, scumble, impasto, sgraffito.
+\item \tQ\ List the nine steps of a painting workflow in order.
+\item \tM\ True or false: ``Glazing uses opaque colour.''
+\item \tM\ In oil painting, thick paint should be used for: (a) shadows, (b) lights, (c) both equally, (d) neither. Explain the tradition.
+\item \tM\ Why do painters tone a canvas before starting?
+\item \tX\ Compare grisaille underpainting with a coloured underpainting.
+\item \tX\ Compare alla prima and glazing for a quick portrait vs a luminous still life.
+\item \tX\ Compare plein air and studio for a sunset painting.
+\item \tC\ A glaze transmits 70\% of light at each pass. After three passes what fraction of the base layer light remains (each pass applied twice because light enters and leaves)? Compute $0.7^{6}$.
+\item \tC\ You have 30 minutes of consistent light. A study needs: block-in 10 min, development 15 min, accents 5 min. Plan the schedule and the percentage.
+\item \tC\ A support is 50 $\times$ 70 cm and the first coat needs 20 ml per 1000 cm$^2$ of gesso. How much gesso for two coats?
+\item \tD\ Do a grisaille study of a plaster cast or egg, then glaze one colour over it when dry.
+\item \tD\ Paint the same subject in 30 minutes direct, then in 3 sessions indirect. Compare.
+\item \tD\ Make a toned-paper drawing with charcoal and white chalk (three values).
+\item \tD\ Paint a landscape on location in a single 90-minute session; photograph every 15 minutes.
+\item \tD\ Make an impasto sample page with three tools: brush, knife, finger.
+\item \tA\ An artist paints highly detailed eyes first, then the rest, and the portrait turns out unconvincing. Explain.
+\item \tA\ A glaze looks cloudy and milky. List two probable errors.
+\item \tA\ Review your last painting: list three decisions you would change, and one you would keep.
+\end{exlist}
+
+\chapter{Printmaking, Sculpture and Mixed Media}
+
+\begin{goalbox}
+\begin{itemize}
+\item Classify the four families of printmaking and compare their processes.
+\item Understand editions, states, proofs and print numbering.
+\item Distinguish additive, subtractive, modelling and assemblage in sculpture.
+\item Know the basics of ceramics, casting, photography as art, and installation/mixed media.
+\end{itemize}
+\end{goalbox}
+
+\section{Printmaking}
+A \textbf{print} is an image transferred from a matrix (plate, block, screen, stone) to a surface, usually paper, so that multiple originals exist. A print is an \emph{original work of art}, not a reproduction; a photocopy of a drawing is a \emph{reproduction}.
+
+\subsection{Four families}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.3cm}p{3.7cm}p{3.7cm}p{3.6cm}@{}}
+\toprule
+Family & Principle & Examples & Look \\ \midrule
+Relief & Ink sits on raised surface; carved away areas stay white & Linocut, woodcut, wood engraving & Bold, graphic, strong contrast \\
+Intaglio & Ink sits in incised grooves; wiped from surface; pressed under high pressure & Engraving, etching, drypoint, aquatint, mezzotint & Fine lines, tonal range, embossed plate mark \\
+Planographic & Flat surface; ink and water repel (chemistry) & Lithography, monotype (sometimes) & Painterly, crayon-like, smooth tone \\
+Stencil (serigraphy) & Ink pushed through mesh with blocked areas & Screen printing, risograph, pochoir & Flat opaque colour, easy colour layers \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{compbox}{relief vs intaglio vs lithography vs screen print}
+Relief: pros, cheap, quick, no press required (spoon or baren); cons, limited fine detail. Intaglio: pros, exquisite detail, huge tonal range; cons, equipment (press), acids and toxic resists in etching. Lithography: pros, drawing-like freedom, fine tonal gradations; cons, heavy stones or plates, a technical process. Screen: pros, bold colour, can print on fabric, wood, glass; cons, each colour needs its own screen, no gradations without halftones.
+\end{compbox}
+
+\subsection{Editions and notation}
+\begin{termbox}{edition, proof, state}
+An \textbf{edition} is a fixed number of identical prints, each numbered \emph{n/N} in pencil (``7/50'' is the 7th of an edition of 50) and signed. \textbf{Artist's proofs} (A/P) are extra prints outside the numbering (often about 10\% of N). \textbf{Trial proofs} test the image; \textbf{state} is a version of the plate (first state, second state) after changes. A \textbf{monotype} is a one-off print; a \textbf{monoprint} uses a repeated matrix with unique variations. \textbf{Cancellation}: after the edition, the plate is marked or destroyed so no further prints are made.
+\end{termbox}
+
+\begin{exbox}{edition arithmetic}
+An edition of 40 with 10\% artist's proofs: $0.1\times40=4$ A/Ps. Total prints pulled: 44. If you sell the numbered prints at \$150 each and give away 2 A/Ps, revenue $=40\times150=\$6000$, per print average over all 44 pulled: $6000/44\approx\$136$.
+\end{exbox}
+
+\section{Sculpture}
+\textbf{Sculpture} is three-dimensional art. Approaches:
+\begin{itemize}
+\item \textbf{Additive / modelling}: build up material (clay, wax, plaster).
+\item \textbf{Subtractive / carving}: remove material (stone, wood). It is irreversible, so planning is crucial (\textit{Michelangelo: the figure already in the marble}).
+\item \textbf{Casting}: make a mould, then pour (bronze, resin, plaster, concrete). Allows editions.
+\item \textbf{Construction / assemblage}: join found or made parts (welded steel, found objects).
+\item \textbf{Kinetic and installation}: moving or room-scale work.
+\end{itemize}
+Formal concerns: \textbf{mass/volume}, \textbf{void}, \textbf{silhouette from every angle}, \textbf{armature} (internal skeleton that supports clay), \textbf{base/plinth}, \textbf{scale}. \textbf{In the round} means viewable from all sides; \textbf{relief} (low/bas, high) projects from a background.
+
+\begin{compbox}{carving vs modelling vs casting}
+Carving: pros, permanence, material beauty; cons, unforgiving, costly. Modelling: pros, flexible, correctable, fast; cons, fragile until fired or cast, needs armature. Casting: pros, edition, durability; cons, expensive, multi-step (lost wax: wax model $\rightarrow$ mould $\rightarrow$ burn out $\rightarrow$ pour bronze $\rightarrow$ finish and patina).
+\end{compbox}
+
+\subsection{Ceramics in brief}
+Clay is shaped (hand-building: pinch, coil, slab; wheel-throwing), dried to \textbf{leather-hard} then \textbf{bone-dry}, fired to \textbf{bisque} (about 1000\textdegree C), glazed, and fired again (\textbf{earthenware} 1000--1150\textdegree C, \textbf{stoneware} about 1200--1300\textdegree C, \textbf{porcelain} up to 1400\textdegree C). Trapped air or uneven thickness causes explosions in the kiln.
+
+\section{Photography, mixed media, installation}
+\begin{itemize}
+\item \textbf{Photography}: exposure triangle (aperture, shutter, ISO) governs light; compositional rules from chapter 6 apply.
+\item \textbf{Collage / assemblage}: Cubists (Picasso, Braque), Dadaists. \textbf{Photomontage}: Hannah H\"och.
+\item \textbf{Installation}: an immersive, site-specific arrangement (Yayoi Kusama's mirror rooms).
+\item \textbf{Performance and video}: time-based media, documented via photographs and recordings.
+\item \textbf{Land art}, \textbf{street art}, \textbf{public art}: location and context become part of the work.
+\end{itemize}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Name the four families of printmaking and one technique in each.
+\item \tQ\ Define edition, artist's proof, state, monotype, plate mark.
+\item \tQ\ What do ``12/50'' and ``A/P'' mean in the margin of a print?
+\item \tM\ True or false: ``A signed poster reproduction of a painting counts as an original print.'' Explain.
+\item \tM\ In which family is ink held in grooves below the surface?
+\item \tC\ An edition of 75 with 8 artist's proofs, plate cost \$300, paper and ink \$5 per print, 5 hours at \$20/hour. Compute cost per numbered print, ignoring A/Ps' revenue.
+\item \tC\ A bronze edition of 8 costs \$4,000 for the mould and \$1,500 per cast. Total cost and average cost per piece. Compare with a 3-piece edition.
+\item \tC\ A linocut block is 15 $\times$ 20 cm; the print has margins of 5 cm all sides. What paper size is needed?
+\item \tM\ Which firing comes first and what is it called: glaze firing or bisque firing?
+\item \tX\ Compare linocut and etching for a beginner on a small budget.
+\item \tX\ Compare carving and clay modelling for a first sculpture.
+\item \tX\ Compare screen print and risograph for a 100-copy poster.
+\item \tD\ Carve a small linocut (10 cm square), print a proof, correct, and print 5 numbered copies with margins and signature.
+\item \tD\ Make a monotype by painting on a plate, then pressing paper.
+\item \tD\ Model a clay head or animal over a wire armature; photograph from four sides.
+\item \tD\ Make a collage from magazine pages in a limited palette. Verify the principle of unity.
+\item \tA\ A print has uneven ink, with white areas where black should be. Give two likely causes for a relief print.
+\item \tA\ A sculpture looks good only from the front. What problem is that, and what fix?
+\item \tA\ Why is the lost-wax process suited to editions while direct carving isn't?
+\end{exlist}
+
+\chapter{Digital Art and Design Tools}
+
+\begin{goalbox}
+\begin{itemize}
+\item Distinguish raster, vector and 3D workflows.
+\item Choose resolution, colour mode and file format correctly.
+\item Use layers, blend modes, selections and non-destructive editing.
+\item Compare common software, and understand AI image generation issues.
+\end{itemize}
+\end{goalbox}
+
+\section{Raster, vector, 3D}
+\begin{compbox}{raster vs vector vs 3D}
+\textbf{Raster} (bitmap): a grid of pixels. Pros: painterly, photographic, rich texture. Cons: loses quality when enlarged; large files. \textbf{Vector}: mathematical paths and fills. Pros: scales infinitely, small files, crisp. Cons: harder to make painterly textures. \textbf{3D}: models in coordinates, rendered. Pros: reusable models, lighting, any viewing angle. Cons: steep learning curve, rendering time.
+\end{compbox}
+
+\section{Resolution and size}
+\begin{termbox}{PPI, DPI, resolution}
+\textbf{PPI} (pixels per inch): pixel density in a digital image. \textbf{DPI} (dots per inch): printer ink dots. People say DPI for both. Rule: print at 300 PPI for close viewing, 150 PPI for posters seen from afar, 72--96 PPI for screens.
+\end{termbox}
+\begin{exbox}{print size}
+A 3000 $\times$ 2400 px image at 300 PPI prints at $10\times8$ inches ($25.4\times20.3$ cm). At 150 PPI the same file gives $20\times16$ inches. To print $24\times36$ inches at 300 PPI you need $7200\times10800$ px.
+\end{exbox}
+
+\section{Colour in digital work}
+\begin{itemize}
+\item \textbf{RGB} for screen; \textbf{CMYK} for print; convert at the end and soft-proof.
+\item \textbf{Colour profile}: sRGB (web standard), Adobe RGB (wider), Display P3 (modern displays).
+\item \textbf{Bit depth}: 8-bit = 256 levels per channel (16.7M colours). 16-bit avoids banding in gradients.
+\item \textbf{Calibration}: with a hardware colorimeter keeps displays accurate.
+\end{itemize}
+
+\section{Layers, masks and blend modes}
+\begin{itemize}
+\item \textbf{Layer}: a transparent sheet of image content.
+\item \textbf{Layer mask}: hides/reveals a layer non-destructively (paint black to hide, white to show).
+\item \textbf{Clipping mask}: restricts a layer to the shape of the layer below.
+\item \textbf{Adjustment layer}: applies levels, curves, hue/saturation without altering pixels.
+\item \textbf{Smart object}: preserves original data.
+\item \textbf{Blend modes}: Multiply (darken, for shadows), Screen (lighten, for glows), Overlay (contrast), Color (recolour, keep value), Soft light.
+\end{itemize}
+
+\begin{tipbox}
+Non-destructive habits: never paint directly on a photo layer, use adjustment layers, keep a layered master (PSD, KRA, PROCREATE) and export copies.
+\end{tipbox}
+
+\section{File formats}
+\begin{center}
+\small
+\begin{tabular}{@{}lp{4cm}p{3.8cm}p{3.5cm}@{}}
+\toprule
+Format & Type & Pros & Cons \\ \midrule
+PNG & Lossless raster, transparency & Crisp, web graphics & Larger than JPG \\
+JPG & Lossy raster & Small, universal & Artefacts, no transparency \\
+TIFF & Lossless, high-bit & Print masters & Big \\
+PSD / KRA & Layered native files & Editable & Software-specific \\
+SVG / AI / EPS & Vector & Scalable logos & Poor for painterly \\
+PDF & Both & Print exchange & Varies \\
+GIF / WebP & Animated & Short loops & Limited colours (GIF) \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Software}
+\begin{compbox}{common creative tools}
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.4cm}p{2.3cm}p{4.2cm}p{4.2cm}@{}}
+\toprule
+Tool & Type & Pros & Cons \\ \midrule
+Photoshop & Raster & Industry standard, huge features & Subscription \\
+Krita & Raster (free) & Excellent brushes, free & Fewer photo tools \\
+Procreate & Raster (iPad) & Fast, intuitive, one-time price & iPad only \\
+Clip Studio Paint & Raster/comic & Comics, animation, 3D poses & Learning curve \\
+Illustrator / Inkscape & Vector & Logos, icons; Inkscape free & Steeper for beginners \\
+Blender & 3D (free) & Full pipeline & Large learning curve \\
+Figma & UI vector & Collaboration & Not for illustration \\ \bottomrule
+\end{tabular}
+\end{center}
+Best choice depends on the output: print illustration (Photoshop/Krita), comics (Clip Studio), logos (vector), games (Blender, Aseprite for pixel art).
+\end{compbox}
+
+\section{Hardware and ergonomics}
+\textbf{Graphics tablet}: pen on pad (Wacom) vs \textbf{pen display} (screen tablet) vs iPad. Pressure levels (4096--8192) control brush size/opacity. Ergonomics: monitor at eye level, breaks every 30--60 minutes, wrist neutral to avoid RSI.
+
+\section{Pixel art and animation basics}
+\textbf{Pixel art}: deliberate pixel placement on a limited palette; avoid anti-aliasing and ``jaggies'' by clean pixel lines. \textbf{Animation}: 12 principles (squash and stretch, anticipation, staging, follow-through, arcs, timing\dots). Frame rates: 24 fps film, 12 fps ``on twos'' for hand-drawn.
+
+\section{AI image generation, ethics and craft}
+Generative models learn statistical patterns from large image sets. Issues: consent and compensation for training data, copyright status of output (varies by jurisdiction), disclosure, flooding of markets, and a decline of the skill-building process. Many artists use AI for ideation but not for final work; a common professional norm is to \textbf{disclose} use and respect client contracts. Whatever your stance, the fundamentals in this course still determine whether you can \emph{judge} and \emph{direct} an image.
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Define raster, vector, layer mask, blend mode, bit depth, colour profile.
+\item \tQ\ State when to use RGB and when CMYK.
+\item \tC\ An image is 4500 $\times$ 3000 px. At 300 PPI, what is its print size in inches and cm?
+\item \tC\ You need a 60 cm $\times$ 90 cm poster at 150 PPI. What pixel dimensions?
+\item \tC\ 8-bit RGB gives how many colours? 16-bit per channel gives how many levels per channel?
+\item \tC\ A PNG of 2000 $\times$ 2000 px, 4 channels, 8-bit uncompressed. File size in MB ($1\text{ MB}=10^6$ bytes).
+\item \tM\ True or false: ``A vector logo gets blurry when enlarged.''
+\item \tM\ Which blend mode would best add shadows to a flat colour layer? Which adds glow?
+\item \tX\ Compare Procreate and Photoshop for illustration on the go.
+\item \tX\ Compare Krita and Clip Studio Paint for a 20-page comic.
+\item \tX\ Compare PNG and JPG for a drawing with flat colours and a photo.
+\item \tD\ Create a simple logo in a vector tool; export SVG and enlarge it 10 times to check for crisp edges.
+\item \tD\ Paint a sphere digitally with five layers: base colour, shadow (Multiply), light (Overlay), highlight, background.
+\item \tD\ Take a photo, make a notan with a Threshold adjustment layer, and compare to your hand-made notan.
+\item \tD\ Make a 16 $\times$ 16 pixel sprite with only four colours.
+\item \tD\ Make a 12-frame bouncing ball animation with squash and stretch.
+\item \tA\ A client receives a 600 px JPG logo that looks pixelated on a banner. Explain and fix.
+\item \tA\ Colours look vivid on screen but dull in print. What are two probable causes and fixes?
+\item \tA\ Debate: should AI-generated images enter a student art competition? Present two arguments each side and your position.
+\end{exlist}
+
+\chapter{Art History: Movements and Contexts}
+
+\begin{goalbox}
+\begin{itemize}
+\item Place major periods and movements on a timeline and recognise their visual traits.
+\item Explain what drove each shift (technology, religion, politics, reaction).
+\item Compare similar movements: Renaissance vs Baroque, Impressionism vs Post-Impressionism, Cubism vs Futurism, Dada vs Surrealism, Abstract Expressionism vs Minimalism vs Pop.
+\item Remember that this narrative is Euro-centred and add global context.
+\end{itemize}
+\end{goalbox}
+
+\section{Why study history}
+A movement is a group of artists sharing ideas or style in a time and place. History gives you a toolbox of solved problems, references, and a vocabulary for critique. Each movement is usually a \textbf{reaction} to the one before.
+
+\section{Timeline (Western canon with global notes)}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3cm}p{2.7cm}p{7.3cm}@{}}
+\toprule
+Period & Dates & Key traits and figures \\ \midrule
+Prehistoric & 40,000--3,000 BCE & Cave paintings (Lascaux, Chauvet), figurines; animals, handprints, ochre \\
+Ancient Egypt & 3000--30 BCE & Fixed canon, hierarchy of scale, profile and frontal combination \\
+Ancient Greece & 800--30 BCE & Idealised body, contrapposto, canon of proportion (Polykleitos) \\
+Rome & 500 BCE--450 CE & Portrait realism, engineering, mosaics, frescoes \\
+Byzantine / Medieval & 400--1400 & Gold backgrounds, icons, reverse perspective, Gothic cathedrals, illuminated manuscripts \\
+Early Renaissance & 1400--1490 & Linear perspective (Brunelleschi, Masaccio), Botticelli \\
+High Renaissance & 1490--1527 & Leonardo, Michelangelo, Raphael; harmony, anatomy, sfumato \\
+Mannerism & 1520--1600 & Elongated figures, artifice, tension (Pontormo, El Greco) \\
+Baroque & 1600--1750 & Drama, movement, tenebrism (Caravaggio, Rembrandt, Rubens, Vermeer) \\
+Rococo & 1720--1780 & Light, pastel, playful, aristocratic (Fragonard, Watteau) \\
+Neoclassicism & 1760--1830 & Order, antiquity, moral subjects (David, Ingres) \\
+Romanticism & 1790--1850 & Emotion, nature, the sublime (Goya, Turner, Delacroix, Friedrich) \\
+Realism & 1840--1880 & Everyday life, working class (Courbet, Millet) \\
+Impressionism & 1860--1886 & Light, plein air, broken colour (Monet, Renoir, Morisot) \\
+Post-Impressionism & 1886--1905 & Structure and emotion (C\'ezanne, Van Gogh, Gauguin, Seurat) \\
+Fauvism & 1905--1908 & Wild, unmixed colour (Matisse) \\
+Expressionism & 1905--1930 & Distortion for emotion (Munch, Kirchner) \\
+Cubism & 1907--1920 & Multiple viewpoints, fragmentation (Picasso, Braque) \\
+Futurism & 1909--1918 & Speed, machines, dynamism (Boccioni) \\
+Dada & 1916--1924 & Anti-art, chance, readymades (Duchamp) \\
+Surrealism & 1924--1960 & Unconscious, dreams (Dal\'i, Magritte) \\
+Abstract Expressionism & 1940s--1960 & Gesture, scale, colour fields (Pollock, Rothko) \\
+Pop Art & 1950s--1970s & Mass culture, consumerism (Warhol, Lichtenstein) \\
+Minimalism / Conceptual & 1960s--1970s & Reduction; idea over object (Judd, LeWitt) \\
+Postmodern / Contemporary & 1970s--today & Plurality, identity, installation, digital, activism \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Outside the West} (each a deep tradition, here only pointers): Chinese ink painting and calligraphy; Japanese ukiyo-e woodblock prints (which influenced the Impressionists); Persian and Mughal miniatures; Islamic geometric and arabesque art; West African sculpture and masks (which influenced Cubism); Aboriginal Australian dot painting; Mesoamerican codices; Indian temple sculpture.
+
+\section{Compare and contrast: key pairs}
+\begin{compbox}{Renaissance vs Baroque}
+Renaissance: balance, clarity, stable triangles, even light, calm idealised figures. Baroque: dynamic diagonals, theatrical light, emotion, movement, ornament. Pros of Renaissance: harmony, legibility; cons: can feel static. Pros of Baroque: energy and emotion; cons: can feel excessive.
+\end{compbox}
+
+\begin{compbox}{Neoclassicism vs Romanticism}
+Neoclassicism: reason, line, clear contours, moral heroes (David's \emph{Oath of the Horatii}). Romanticism: feeling, colour, the sublime in nature, the individual (G\'ericault's \emph{Raft of the Medusa}).
+\end{compbox}
+
+\begin{compbox}{Impressionism vs Post-Impressionism}
+Impressionism: capture the fleeting effect of light, visible short brushstrokes, ordinary modern subjects. Post-Impressionism: keep colour freedom but add structure (C\'ezanne), emotion (Van Gogh), symbol (Gauguin) or science (Seurat). Impressionism pros: freshness; cons: loss of form. Post: more personal; cons: less unified as a group.
+\end{compbox}
+
+\begin{compbox}{Cubism vs Futurism}
+Cubism: analytic, multiple viewpoints of a still object, restrained palette. Futurism: motion, speed, machine, bright colour, political nationalism. Cubism analyses form; Futurism celebrates movement.
+\end{compbox}
+
+\begin{compbox}{Dada vs Surrealism}
+Dada: anti-war protest, nonsense, chance, rejection of art conventions. Surrealism: Freud's unconscious, dream imagery, automatism, with an organised movement and manifesto. Dada destroys; Surrealism explores.
+\end{compbox}
+
+\begin{compbox}{Abstract Expressionism vs Minimalism vs Pop}
+Abstract Expressionism: personal emotion, gesture, scale. Minimalism: impersonal, geometric, industrial materials. Pop: figurative, mass-produced imagery, irony. Pop and Minimalism rejected the heroic subjectivity of Abstract Expressionism in opposite ways.
+\end{compbox}
+
+\section{Forces that shape art}
+\begin{itemize}
+\item \textbf{Patronage}: church, courts, merchants, state, museums, collectors, platforms.
+\item \textbf{Technology}: oil paint (Van Eyck), the collapsible paint tube (1841) enabled plein air, photography (1839) pushed painting away from pure documentation, printing, digital tools.
+\item \textbf{Ideas}: humanism, Enlightenment, Freud, Marx, postcolonial thought, feminism.
+\item \textbf{Events}: Reformation, revolutions, world wars, globalisation.
+\end{itemize}
+
+\begin{warnbox}
+Beware the ``great man'' story: women (Artemisia Gentileschi, Berthe Morisot, Frida Kahlo), non-Western artists, and craft traditions were often excluded from canons. Ask \emph{who is missing and why} whenever you read a timeline.
+\end{warnbox}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Put in chronological order: Cubism, Baroque, Impressionism, Pop Art, Romanticism, High Renaissance.
+\item \tQ\ Match artist to movement: Caravaggio, Monet, Pollock, Duchamp, Ingres, Dal\'i, Warhol, Seurat.
+\item \tQ\ Define readymade, plein air, sfumato, tenebrism, vanitas, ukiyo-e.
+\item \tM\ True or false: ``Photography killed painting.'' Explain.
+\item \tM\ Which 1841 invention allowed painters to leave the studio, and why?
+\item \tM\ What drove Dada to emerge in 1916?
+\item \tX\ Compare Renaissance and Baroque painting: give four visual differences.
+\item \tX\ Compare Impressionism and Post-Impressionism on colour, brushwork and subject.
+\item \tX\ Compare Egyptian and Greek art for the human figure: purpose, proportion, pose.
+\item \tC\ How many years between the first Impressionist exhibition (1874) and Warhol's \emph{Campbell's Soup Cans} (1962)? How many between Chauvet (about 36,000 BCE) and 2026?
+\item \tC\ A museum holds 600 works: 18\% Baroque, 12\% Romanticism, 25\% Modern, the rest others. How many works in each group?
+\item \tD\ Make a one-page timeline with a thumbnail sketch of each major movement's visual signature.
+\item \tD\ Make 10-minute master studies of one Renaissance and one Baroque painting; write what each taught you.
+\item \tD\ Draw a guitar from three viewpoints at once, in a Cubist manner.
+\item \tD\ Make a Dadaist collage using chance (cut words, shuffle, glue where they fall).
+\item \tA\ A painting shows loose short brushstrokes, a garden at a specific hour, a haystack in different light. Which movement and why?
+\item \tA\ A flat grid of primary colours and black lines, no illusion. Which artist or movement?
+\item \tA\ Research a woman or non-Western artist missing from the table and place them on the timeline with a justification.
+\end{exlist}
+
+\chapter{Looking, Analysing and Critiquing}
+
+\begin{goalbox}
+\begin{itemize}
+\item Use a four-step critique method (describe, analyse, interpret, judge).
+\item Distinguish formal, iconographic, contextual, biographical and critical approaches.
+\item Write a short visual analysis and give and receive feedback.
+\item Understand taste, value and quality criteria.
+\end{itemize}
+\end{goalbox}
+
+\section{The Feldman method}
+Edmund Feldman's four steps keep critique structured:
+\begin{enumerate}
+\item \textbf{Description}: what do you see? Facts only: subject, medium, size, colours, composition. No opinions.
+\item \textbf{Analysis}: how is it organised? Elements and principles: line, value, balance, focal point, movement.
+\item \textbf{Interpretation}: what does it mean or express? Support claims with evidence from steps 1--2.
+\item \textbf{Judgement}: how successful is it, and why? Use explicit criteria.
+\end{enumerate}
+
+\begin{exbox}{short analysis}
+\textbf{Description}: a man in a dark coat stands with his back to us on a rocky peak above a sea of fog. \textbf{Analysis}: the central vertical figure dominates a field of cool greys and blues; diagonals of rock lead the eye; value contrast is highest at the figure. \textbf{Interpretation}: pose and mist suggest contemplation and the sublime, an individual facing the unknown. \textbf{Judgement}: effective: simple, strong composition, and the back-turned figure (\emph{R\"uckenfigur}) invites us to share the view. (Friedrich's \emph{Wanderer above the Sea of Fog}.)
+\end{exbox}
+
+\section{Approaches to meaning}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.6cm}p{5cm}p{4.6cm}@{}}
+\toprule
+Approach & Asks & Limit \\ \midrule
+Formal analysis & How do line, colour and space work? & Ignores meaning and context \\
+Iconography / iconology (Panofsky) & What symbols and themes, what cultural meaning? & Needs knowledge of the code \\
+Biographical & What did the artist's life contribute? & Can reduce art to autobiography \\
+Social / political context & Who commissioned, who benefits, what power? & May overlook aesthetics \\
+Psychoanalytic & What unconscious drives? & Speculative \\
+Feminist / postcolonial & Who looks, who is represented? & May be polemical \\
+Reception / audience & How do viewers respond? & Varies widely \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{termbox}{iconography, attribute, vanitas}
+\textbf{Iconography}: the study of symbols and their conventional meanings. An \textbf{attribute} is an object linked with a figure (keys for St Peter; wheel for St Catherine). \textbf{Vanitas}: still life with skulls, candles, hourglasses as reminders of mortality.
+\end{termbox}
+
+\section{Criteria for judgement}
+State which criteria you use:
+\begin{itemize}
+\item \textbf{Craftsmanship}: skill with materials.
+\item \textbf{Formal strength}: composition, colour, value structure.
+\item \textbf{Originality}: contribution beyond influences.
+\item \textbf{Concept}: depth and clarity of ideas.
+\item \textbf{Coherence / intentionality}: all choices serve the intent.
+\item \textbf{Impact}: emotional or intellectual effect on viewers.
+\item \textbf{Context / relevance}: relation to its time and audience.
+\end{itemize}
+
+\begin{compbox}{subjective taste vs informed judgement}
+``I like it'' is a valid personal reaction but not a critique. Informed judgement argues from criteria and evidence and could persuade someone who disagrees. Pros of judgement: transferable, improves your own work; cons: slower, can become dogmatic. Keep both: honour your reaction, then investigate it.
+\end{compbox}
+
+\section{Giving and receiving feedback}
+\textbf{Liz Lerman's Critical Response}: (1) viewers state what was meaningful; (2) the artist asks questions; (3) viewers answer; (4) viewers ask permission before offering opinions. The \textbf{sandwich method} (praise, critique, praise) is simpler and works if the praise is specific.
+
+Receiving: listen without defending, take notes, wait 24 hours, look for patterns across several viewers rather than single comments.
+
+\begin{warnbox}
+Vague feedback (``nice'', ``bad'') is useless. Replace it with specifics: ``the left edge is the busiest area and pulls attention from the face; I would reduce contrast there.''
+\end{warnbox}
+
+\section{Writing about art}
+\begin{itemize}
+\item \textbf{Artist statement}: 100--250 words, first person, what you make, why and how, in plain language.
+\item \textbf{Wall label}: title, artist, date, medium, dimensions, credit line.
+\item \textbf{Formal analysis essay}: thesis plus evidence from the image; present tense.
+\end{itemize}
+Avoid ``artspeak'': jargon without meaning.
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ List Feldman's four steps and give one guiding question for each.
+\item \tQ\ Define iconography, attribute, vanitas, formal analysis, intentionality.
+\item \tM\ True or false: ``Interpretation may ignore what is visible if the artist's statement says otherwise.''
+\item \tM\ Which Feldman step is ``The painting is mostly cool blues with one orange figure''?
+\item \tX\ Compare formal and iconographic analysis of a Dutch vanitas still life.
+\item \tX\ Compare the sandwich method and Lerman's Critical Response.
+\item \tX\ Compare biographical and social-context approaches for Van Gogh's \emph{Starry Night}.
+\item \tD\ Write a 200-word Feldman analysis of one artwork you choose.
+\item \tD\ Write a 120-word artist statement for your own recent drawing.
+\item \tD\ Hold a 15-minute critique with a friend using Lerman's steps; record the notes.
+\item \tD\ Write a wall label for a classmate's drawing.
+\item \tA\ ``This is boring.'' Rewrite as a useful critique of a landscape painting.
+\item \tA\ A critic says ``it's just a urinal'' of Duchamp's \emph{Fountain}. Give two replies from different approaches.
+\item \tA\ Identify the likely symbols in a still life of a skull, a snuffed candle, a peeled lemon and a pocket watch.
+\item \tA\ Design five criteria for judging a student poster and weight them (total 100\%).
+\item \tC\ Using weights 30, 25, 20, 15, 10 and scores 8, 6, 7, 9, 5 (out of 10), compute the weighted total out of 100.
+\end{exlist}
+
+\chapter{Developing a Practice: Creativity, Career, Rights and Care}
+
+\begin{goalbox}
+\begin{itemize}
+\item Build a sustainable practice with creative methods.
+\item Understand copyright, licensing, fair use and the ethics of influence.
+\item Prepare a portfolio, price work and present it.
+\item Conserve and document your work.
+\end{itemize}
+\end{goalbox}
+
+\section{Creative process}
+Graham Wallas's four-stage model: \textbf{preparation} (gather, study), \textbf{incubation} (rest; ideas combine), \textbf{illumination} (the idea appears), \textbf{verification} (test, refine, finish). Techniques: \textbf{mood boards}, \textbf{brainstorming} and \textbf{mind maps}, \textbf{constraints} (limited palette, time limit), \textbf{series work} (ten variations on one theme), \textbf{SCAMPER} (substitute, combine, adapt, modify, put to other use, eliminate, reverse), random prompts, and \textbf{divergent then convergent thinking} (generate many, then select).
+
+\begin{compbox}{influence, homage, appropriation, plagiarism}
+\textbf{Influence}: absorbing ideas into your own voice. \textbf{Homage}: openly acknowledging a source. \textbf{Appropriation}: deliberately reusing existing images to make a new point (Warhol, Richard Prince); legally contested. \textbf{Plagiarism}: passing off others' work as your own. A good test is \emph{transformation and credit}: have you added something new and been honest about the source?
+\end{compbox}
+
+\section{Style and voice}
+Style emerges from repeated choices of subject, shape language, palette, edge, mark and attitude. Do not hunt for a style; make a lot of work, then notice what keeps recurring. Copy masters to learn, then combine several influences so that your mix becomes personal.
+
+\section{Habits}
+\begin{itemize}
+\item \textbf{Daily minimum}: 20 minutes of sketching.
+\item \textbf{Deliberate practice}: pick a specific weakness, work at the edge of ability, get feedback.
+\item \textbf{Finish pieces}: you learn the last 10\% only by finishing.
+\item \textbf{Blocks}: lower the stakes, change medium, copy, take a walk.
+\item \textbf{Health}: breaks, posture, eyes.
+\end{itemize}
+
+\section{Rights and ethics}
+\begin{termbox}{copyright, licence, fair use, moral rights}
+\textbf{Copyright}: automatic legal right of the creator to control copying and distribution (in many countries life of the author plus 70 years). \textbf{Licence}: permission with conditions (e.g.\ Creative Commons BY-NC). \textbf{Fair use / fair dealing}: limited use without permission for criticism, education, parody (jurisdiction-dependent, judged case by case). \textbf{Moral rights}: attribution and the right to object to distortion. \textbf{Work for hire}: the employer owns the work. \textbf{Public domain}: no copyright applies.
+\end{termbox}
+Practical points: you own the copyright in your art unless you sign it away; selling the physical artwork does not transfer copyright; use written contracts for commissions (scope, usage, revisions, fee, deadline, kill fee); use reference photos you own or have licensed; credit sources. Do not use sacred or community-owned imagery carelessly.
+
+\section{Portfolio, pricing, presentation}
+\begin{itemize}
+\item \textbf{Portfolio}: 10--15 best pieces, consistent in quality and direction; show process for commercial work. The weakest piece sets the impression.
+\item \textbf{Online presence}: a personal site plus one or two social platforms; consistent name and images; alt text.
+\item \textbf{Pricing}: a common start is $\text{price}=\text{hourly rate}\times\text{hours}+\text{materials}$. Add the gallery commission (often 40--50\%).
+\item \textbf{Presentation}: neutral frame, mat, good lighting, centre of the work at about 145--150 cm.
+\end{itemize}
+
+\begin{exbox}{pricing}
+A painting took 15 hours, materials \$60, hourly value \$25: $15\times25+60=\$435$. If the gallery takes 50\%, list at \$870 to net \$435.
+\end{exbox}
+
+\begin{compbox}{galleries, online sales, commissions, licensing, teaching}
+Galleries: prestige, network; cons: commission, selective. Online/direct: full margin and control; cons: marketing effort. Commissions: steady, brief-driven; cons: client control. Licensing (prints, products): passive income; cons: needs volume, complex rights. Teaching: stable, shares knowledge; cons: time. A diversified income mix is the most resilient.
+\end{compbox}
+
+\section{Conservation and documentation}
+\begin{itemize}
+\item \textbf{Photograph} work in even light, with a grey card, straight-on, no glare; keep a catalogue (title, date, size, medium, price, location).
+\item \textbf{Store} flat, dry, away from sun; interleave works on paper with acid-free tissue.
+\item \textbf{Frame} with UV-filter glazing, acid-free mat and backing; keep pastel and charcoal from touching the glass.
+\item \textbf{Varnish} oil paintings after curing; leave acrylic unvarnished or use removable varnishes.
+\end{itemize}
+
+\section*{Exercises}
+\begin{exlist}
+\item \tQ\ Name Wallas's four stages and give one activity for each.
+\item \tQ\ Define copyright, licence, fair use, moral rights, work for hire, public domain.
+\item \tQ\ Differentiate influence, homage, appropriation and plagiarism in one line each.
+\item \tM\ True or false: ``If I buy a painting I may print and sell reproductions.'' Explain.
+\item \tM\ True or false: ``I applied a filter to a photo, so now it is mine.'' Explain.
+\item \tC\ A painting took 20 hours, \$80 materials, \$30/hour. Base price? Listing price if the gallery takes 40\%?
+\item \tC\ An edition of 50 prints sells at \$120 each; 60\% sell in a year; costs are \$900. Net after the year?
+\item \tC\ A picture 80 cm high is hung with its centre at 145 cm. At what height are its bottom and top edges?
+\item \tC\ You post 3 times a week for a year. How many posts per year, and roughly how many by day 90?
+\item \tX\ Compare gallery representation and selling online for an emerging artist.
+\item \tX\ Compare commission work and personal work for artistic growth.
+\item \tX\ Compare CC0 and CC BY-NC when licensing your own image.
+\item \tD\ Make a mind map of ten ideas for a series; produce five variations on one.
+\item \tD\ Draft a one-page commission contract: scope, price, deadline, revisions, rights, kill fee.
+\item \tD\ Assemble a ten-piece portfolio and write one sentence on why each piece belongs.
+\item \tD\ Photograph a drawing properly (even light, no glare, straight on), crop and colour-correct; compare with a quick phone snap.
+\item \tA\ A client demands unlimited revisions for a flat fee. List three contract clauses to protect yourself.
+\item \tA\ You find your artwork on a product without permission. What are your steps?
+\item \tA\ Write a five-line personal plan for the next 12 months (skills, series, shows, finances, health).
+\end{exlist}
+
+\chapter*{Solutions and Checks}
+\addcontentsline{toc}{chapter}{Solutions and Checks}
+Try every exercise first. For \textsc{[drill]} items, the ``check'' lists observable criteria for judging your own work; for \textsc{[analysis]} and \textsc{[compare]} items, the solution is a \emph{model answer}: compare the reasoning, not the wording.
+\solchap{1}{What Art Is}
+\begin{sollist}
+\item Line (mark with path), shape (flat area), form (3D volume), value (light/dark), color (hue, value, saturation), texture (surface quality), space (area around/between/within).
+\item The shape of the empty area between and around objects. In a chair, the triangular gap between the seat, a leg and the floor.
+\item False. A square is a flat shape; a shadow alone suggests a cast shadow but no volume. Form needs a cue such as a second visible face with different value, perspective convergence, or modelling.
+\item False. Many abstract pioneers (Mondrian, Kandinsky, Picasso) were trained realists. Abstraction is a decision, not a deficit.
+\item Imitation: art copies the world. Expression: art conveys feeling. Formalism: only line, color, and composition matter. Rothko is best explained by expression (and formalism). The Dutch still life is best served by imitation (and also symbolism, vanitas).
+\item \emph{Check:} the proportions are probably off but the lines connect and the edges flow; no peeking. Success means you traced edges slowly with attention, not that the hand looks right.
+\item \emph{Check:} after flipping upright, features sit roughly where they should; if not, you drew symbols. You should find it more accurate than your normal attempt.
+\item \emph{Check:} the shape of the chair emerges as a light shape surrounded by dark; edges are not outlined, just implied.
+\item \emph{Check:} nine distinct viewpoints, 30 seconds each; proportions are secondary to variety and speed.
+\item \emph{Check:} five visibly different textures; variations of line weight, direction, density, and edge character.
+\item Shape, value (dense/sparse), space, and implied texture. The effect is a visual gradient of weight: heavy at top, light at bottom, creating a downward pull of attention and a feeling of dissolving or rising from below.
+\item (a) craft (possibly fine art); (b) design; (c) fine art; (d) illustration. Justification is by purpose (use, client brief, expression, narration); overlap is fine if argued.
+\item (b). Palette-knife paint is physically raised and can be felt. (a), (c), (d) are images of texture (implied).
+\item Realism: pros, believable and immersive, familiar; cons, expensive to produce, uncanny valley. Stylisation: pros, cheaper, distinctive and readable at a glance; cons, requires a consistent design system, may limit audience.
+\item A perception problem: you drew from the symbol or memory. Re-measure relationships (``one eye-width apart'') and slow down.
+\item History, portrait, genre scene, landscape, still life.
+\item \emph{Check:} entry names a concrete observation, a concrete surprise, and a specific next action (not ``be better'').
+\end{sollist}
+
+\solchap{2}{Line, Shape and Drawing Fundamentals}
+\begin{sollist}
+\item Hatching: parallel lines; cross-hatching: crossing layers; stippling: dots. Stippling is slowest.
+\item H = hard, light, thin; B = soft, dark, thick. Use H (or HB) for light construction lines.
+\item $\sin\theta = 8/24 = 1/3$, so $\theta \approx 19.5^\circ$ (a shallow viewing angle).
+\item Width = $\tfrac{3}{4}\times 12 = 9$ cm.
+\item Similar triangles: real/distance = measured/arm. $h = 4.5 \times (300/60) = 22.5$ cm, a plausible adult head.
+\item False. The minor axis lies \emph{along} the cylinder's axis (parallel to it); the major axis is perpendicular.
+\item Found (crisp) edges attract the eye; lost edges recede.
+\item Contour: careful edges, slow, risk of stiffness. Gesture: pose and rhythm, quick, risk of messiness or ignoring structure. Use both.
+\item \emph{Check:} straight lines should improve with a fast confident stroke (pivot from elbow). Typical beginners have 10--15 of 20 beyond tolerance; aim to get below 8 after two weeks.
+\item \emph{Check:} the steps should be monotonic (each darker than the last) and spaced evenly. Squint: you should see no jumps.
+\item \emph{Check:} highlights on the left sides, shadows on the right, cast shadows to the right and consistent in direction.
+\item \emph{Check:} each ratio measured within about 15\% of target, no pointy ends.
+\item \emph{Check:} overlay: major landmarks (rim, handle, base) within about 5\% of position.
+\item \emph{Check:} each gesture shows a single flowing line of action, not details. All ten completed in 10 minutes.
+\item Make near and shadowed edges heavier; thin the far edges; vary pressure within a single line; let some edges disappear.
+\item The block-in/subdivide step (comparing overall proportions) was skipped; you started with details.
+\item Gestural hatching: faster, more expressive, visible energy. Stippling: controlled and smooth but mechanical and slow, less spontaneous.
+\item Sight-size: accurate, teaches direct comparison, slower to set up, locks size. Grid: fast and accurate for copying, but teaches little observation skill and breaks expression; good for transferring a design to a large surface (murals).
+\end{sollist}
+
+\solchap{3}{Value, Light and Form}
+\begin{sollist}
+\item Value: lightness/darkness. Key: overall lightness of a picture (high/middle/low). Tonal range: span from lightest to darkest. Notan: two-value (dark/light) design.
+\item Highlight, light (halftone), terminator/core shadow, reflected light, cast shadow (with occlusion shadow). Order brightest to darkest: highlight, light, reflected light, core shadow roughly (the cast shadow is separate).
+\item False. The darkest part is the terminator (core shadow), a little inside the edge; reflected light lightens the extreme edge.
+\item Overcast: soft diffuse light, low contrast, gentle atmosphere.
+\item 3 steps of contrast. Steps 3--5 span only 2 steps: low contrast (middle key).
+\item $14.4 \times 1.5/2.4 = 9$ m.
+\item $L = 3/\tan 30^\circ = 3/0.577 \approx 5.2$ m.
+\item The shadow grows longer and sharper-edged outward from the cube; at a very low grazing angle it stretches far across the table.
+\item \emph{Check:} in grayscale, 9 clearly distinguishable steps in a monotone order.
+\item \emph{Check:} shadow extends to the lower right; terminator is a curved band; reflected light is lighter than the terminator; occlusion shadow darkest where sphere touches the ground.
+\item \emph{Check:} one consistent light direction; cast shadows follow identical angle; cube shows three distinct planes.
+\item \emph{Check:} each is pure two-value; the best has a clear large shape and a not-evenly-split ratio (about 1:2 or 1:3 dark to light).
+\item \emph{Check:} the terminator and cast shadow move with the light: from the left the shadow lies right, from above it pools underneath, from behind a rim light appears.
+\item \emph{Check:} cup's lit side near white, no outlines, soft edges where it meets the cloth, crisp edges at the focal rim.
+\item \emph{Check:} low-key: mostly darks, small lights; high-key: mostly lights with delicate darks. Mood: low-key moody, high-key airy.
+\item Rembrandt lighting, named after the painter Rembrandt: key light at about 45\textdegree\ above and to the side; used in portraits for dimensional, dramatic but flattering light.
+\item Likely: (1) no terminator; (2) shadow side too light or edge too dark; (3) no cast shadow or occlusion shadow; (4) no reflected light or no variation in halftone; also equal edge sharpness everywhere.
+\item Chiaroscuro: strong value modelling; Leonardo/Rembrandt; risk of heaviness. Tenebrism: darkness dominates, spotlight (Caravaggio); risk of melodrama and lost detail. Sfumato: soft smoky transitions (Mona Lisa); risk of vagueness and weak structure.
+\item Hard shadows come from small or distant sources (clear sun): tension, drama, harsh truth. Soft shadows come from large/diffuse sources (clouds, window): calm, intimacy, gentleness.
+\end{sollist}
+
+\solchap{4}{Proportion, Anatomy and the Figure}
+\begin{sollist}
+\item Proportion: relative sizes of parts. Canon: an agreed standard set of proportions. Contrapposto: weight-shifted stance, hips and shoulders counter-tilted. Foreshortening: apparent compression of a form pointing toward the viewer. Croquis: quick sketch.
+\item About halfway down the head (the midline between chin and crown).
+\item Head $=180/7.5 = 24$ cm. Navel at head 3: $3\times 24 = 72$ cm from the top (so 108 cm above the floor).
+\item Height $=27$ cm; crotch at 13.5 cm from top (4.5 heads).
+\item Eye width $=15/5 = 3$ cm; eye gap $=3$ cm.
+\item Head $=12/3 = 4$ cm. A 7-head figure of 12 cm has a head of $12/7 \approx 1.7$ cm: a much smaller head, hence more realistic and less cute.
+\item False. The \emph{eyes} are at the middle; the nose base is halfway between eyes and chin.
+\item The hip over the weight-bearing leg rises. With weight on the right leg, the right hip is higher and the right shoulder is lower.
+\item 7.5: realistic, good for portraits and anatomy; looks ordinary. 8: idealised, heroic, elegant; looks generic or unreal. Use 7.5 for observation, 8 for ideal figures.
+\item Live: depth, subtle color and light, presence; cons: cost, schedules, short poses. Photo: unlimited time and access; cons: flattened values, camera distortion, copying habits.
+\item \emph{Check:} each pose has a single flowing curve plus tilting shoulders versus hips; no details.
+\item \emph{Check:} navel at head 3, crotch near head 4, knees near head 6, arms reach mid-thigh.
+\item \emph{Check:} eye line passes about halfway; the ears sit between brow and nose base; the three-quarter view's center line curves with the form.
+\item \emph{Check:} middle finger about equals palm length; palm about as wide as four fingers.
+\item \emph{Check:} near hand much larger than the shoulder end; overlapping shapes, strong value contrast.
+\item Add a tilt to the hips and shoulders in opposite directions and shift the head over the supporting foot; curve the spine.
+\item Symbol-drawing: the eyes were placed from the idea that they are high. Verify by measuring on a photo: eyes at the midline between the chin and crown (hair included).
+\item Larger bodies convey power and grandeur. Trade-off: unrealistic, and thus not suited to naturalistic stories and harder to pose believably.
+\end{sollist}
+
+\solchap{5}{Perspective and Depth}
+\begin{sollist}
+\item Horizon line: eye-level line. Vanishing point: where parallels converge. Orthogonals: receding lines. Transversals: lines parallel to the picture plane (horizontal, no convergence).
+\item Overlap, size, vertical position, atmospheric perspective, texture gradient, linear perspective (any defensible order, overlap normally ranked first).
+\item True. The horizon is the artist's eye level whether or not it is visible.
+\item One-point; three-point (or two-point if the camera is horizontal); isometric.
+\item Heights $=20\times 5/d$: 2nd post (10 m) 10 cm; 5th (25 m) 4 cm; 10th (50 m) 2 cm.
+\item Draw the diagonals of the (perspective) rectangle; their intersection is the centre of the surface; a line from the VP through it halves the surface.
+\item Real VPs are far apart, often beyond the page. On A4 (30 cm wide), VPs are placed on an extended board (e.g. 60--100 cm apart); keep them wide to limit distortion.
+\item Edges at 30\textdegree\ to horizontal (two axes) and 90\textdegree\ (vertical); each edge appears 5 cm long in true isometric (or 4.1 cm if foreshortened to 0.82).
+\item \emph{Check:} tile lines meet at the VP; horizontal lines remain horizontal; window and door verticals remain vertical.
+\item \emph{Check:} boxes above the horizon show underside, below show top; none at the horizon shows top or bottom; all verticals vertical.
+\item \emph{Check:} three VPs, vertical lines converge toward the top VP.
+\item \emph{Check:} the ellipse touches the square at the midpoints of the four sides and is rounder at the far end.
+\item \emph{Check:} each farther plane is lighter, cooler, lower in contrast and with softer edges.
+\item \emph{Check:} isometric: parallel edges on a grid at 30\textdegree; 2-point: edges converge to two VPs; both show five cubes.
+\item Round the ellipse ends, align the minor axis with the table's central axis, and make the far side slightly rounder; keep the ellipse symmetric about its axes.
+\item If the horizon is in the middle and verticals converge, you mixed systems; use true 2-point (verticals parallel) or put the horizon off-centre (3-point with a third VP).
+\item Linear: natural depth; harder construction. Isometric: easy, tiles repeat, true measurements; no depth falloff, but it fits board games. Recommendation: isometric for pieces and board layout; linear for cover art.
+\item Wide-angle: distortion of near features, large nose. Telephoto: flatter features, truer proportion. Prefer telephoto or a distant shot.
+\end{sollist}
+
+\solchap{6}{Composition and the Principles of Design}
+\begin{sollist}
+\item Balance (symmetry/asymmetry), contrast (value), emphasis (isolation), movement (leading lines), pattern (repeated motif), rhythm (intervals), unity (limited palette), variety (changes of scale), proportion (hierarchy of sizes).
+\item Golden ratio: $\approx1.618$ ratio where whole:larger = larger:smaller. Rule of thirds: 3$\times$3 grid placement. Tangent: accidental touching of edges. Negative space: empty area around the subject. Lead room: empty space in front of a gaze or motion.
+\item Width lines at 20 and 40 cm; height lines at 30 and 60 cm. Golden: 22.9 and 37.1 cm in width ($60\times0.382=22.9$; $60\times0.618=37.1$).
+\item $90/55.6 = 1.619$: yes, within rounding.
+\item Long side $=34\times1.618=55.0$ cm. Remove a 34 cm square: the remainder is 34 by 21 cm, again golden ($34/21=1.619$).
+\item $55/34=1.6176$, $89/55=1.6182$: both within $0.001$ of $\varphi=1.6180$.
+\item False. It is stable but static; the best choice depends on mood and message.
+\item The small red square may match or exceed the large pale one: saturation and warmth carry weight, size matters too. Overall the red has more weight per area; the pale square has weight by area.
+\item Symmetrical: formal, prestigious, stable, suits luxury. Asymmetrical: modern, dynamic, space for text. Both work; luxury often uses symmetry or generous negative space.
+\item Thirds: natural, leaves space for background and gaze direction. Centred: iconic, confrontational, intense. Choose by mood.
+\item \emph{Check:} twelve different layouts, each readable in three values, with a clear focal point.
+\item \emph{Check:} switching the reading shows two different images (vase / faces) and the edge belongs to both.
+\item \emph{Check:} your choice has a clear focus, uncluttered edges, and a justified crop.
+\item \emph{Check:} three shapes repeated around a centre with equal angles (rotation), consistent contrast.
+\item \emph{Check:} the small red is far from the centre of the page, the dark mass nearer; a seesaw logic.
+\item Move the subject off centre (thirds), move the horizon to a third, vary the values and edges, add a focal contrast.
+\item Tangents flatten space and cause visual confusion. Fix: overlap clearly, or separate with a visible gap; or change the shape of one object.
+\item Pyramid/triangle; diagonal and arc; stacked centred symmetrical blocks.
+\end{sollist}
+
+\solchap{7}{Color Theory}
+\begin{sollist}
+\item Hue: color family. Value: lightness. Saturation: purity. Tint: add white. Shade: add black. Tone: add grey.
+\item Orange (red+yellow), green (yellow+blue), violet (red+blue). Tertiaries: red-orange, yellow-orange, yellow-green, blue-green, blue-violet, red-violet.
+\item $c'=c+0.25(255-c)$: red $=63.75\approx64$, green $=64$, blue $=255$: $(64,64,255)$.
+\item $(225,55,165)$.
+\item Orange ($i=1$, 30\textdegree) triadic: $i=5$ (150\textdegree, spring green) and $i=9$ (270\textdegree, violet). Complement of $i=9$: $i=3$ (90\textdegree, chartreuse green-yellow).
+\item 2400, 1200 and 400 cm$^2$.
+\item 9 parts ochre, 3 parts white.
+\item False for paint (gives a dark brown-grey, not true black, since pigments are imperfect); true for no light at all. For lights, all mixed gives white.
+\item Blue next to orange (complements) vibrates more strongly; blue--green are analogous and calmer.
+\item RGB uses emitted light and has a larger gamut in saturated cyans, greens, blues; CMYK inks cannot reproduce them, so they get clipped to the nearest printable colour.
+\item Black: dull, flat, kills the colour. Complement (red): more natural, richer, keeps colour variety. Use the complement or a dark blue-violet.
+\item Complementary: energetic; arguably stressful for rest. Analogous (or monochromatic) is calmer; choose analogous.
+\item \emph{Check:} secondary colours are clean (no mud); each tertiary lies between its neighbours; complements neutralise to grey.
+\item \emph{Check:} each step visibly different; the saturation scale ends in a near-grey without a big value change.
+\item \emph{Check:} analogous version is harmonious with limited contrast; the complementary version has vibrant accents.
+\item \emph{Check:} in the eyedropper both squares are the same RGB; the eye still sees them differently.
+\item \emph{Check:} each version reads as consistent light logic; warm light/cool shadow is the more natural one for sunlight.
+\item Simultaneous contrast and complementary vibration: the colours enhance each other's saturation at the border.
+\item Too much black, overmixing many hues, shadows with no colour variation, using brown instead of deep chromatic colours, or overworking opaque pigment.
+\item Because the viewer perceives mostly value; the fix is to differentiate by value as well, and add patterns or labels.
+\end{sollist}
+
+\solchap{8}{Media, Materials and Surfaces}
+\begin{sollist}
+\item Pigment, binder, vehicle. Watercolour: gum arabic; acrylic: acrylic polymer; oil: drying oil (linseed).
+\item Support: what you paint on. Ground: its preparation. Gesso: primer. Tooth: surface texture. Lightfastness: resistance to fading.
+\item False. Oil dries by \emph{oxidation} (polymerisation with oxygen), not by evaporation.
+\item (b).
+\item Raw fibres are attacked by the oil (acid), the canvas rots and the paint layer loses adhesion; gesso seals it.
+\item Thick slow-drying under fast-drying thin: the lower layer keeps shrinking and the upper layer cracks. So the first one cracks.
+\item $12/37=\$0.32$/ml; $30/200=\$0.15$/ml. Choose the large tube if you will use it before it dries out.
+\item Area $=0.56\times0.76=0.4256\ \text{m}^2$, mass $\approx 128$ g.
+\item 600 ml gesso, 200 ml water.
+\item (a) watercolour or gouache set, (b) acrylic or house paint, (c) watercolour, (d) oil, (e) gouache.
+\item Pastel: color and softness, dusty, more expensive; charcoal: faster, deeper value, monochrome, smudges. For quick colour study choose pastel, for value study charcoal.
+\item Synthetic: smooth, wash well, don't absorb water, best for acrylic. Hog bristle: stiff, holds thick oil and leaves brush marks. Natural also works for acrylic but hardens faster.
+\item \emph{Check:} flat wash even; graded wash smooth gradient; no hard stripes.
+\item \emph{Check:} acrylic thick coverage opaque, darker after drying; gouache matte, lighter, reactivates.
+\item \emph{Check:} smooth surface, no brush marks; ink bleed-free.
+\item \emph{Check:} Zorn gives a harmonious earthy range; recipes noted.
+\item Fat under lean (violating the rule), too thick paint applied too fast, a flexible support with brittle paint, too much solvent in the final layers, or unstable temperature.
+\item Water added to a partly dried wash flows back; fix by timing: work in one consistent wetness, or tilt, or let it dry fully before the next layer.
+\item Fire hazard from oily rags (spontaneous combustion), toxic fumes, environmental contamination. Use closed metal container, ventilate, use a solvent trap.
+\end{sollist}
+
+\solchap{9}{Painting and Drawing Techniques}
+\begin{sollist}
+\item Imprimatura: thin transparent tint on the ground. Grisaille: monochrome grey underpainting. Glaze: transparent colour over dry layer. Scumble: thin broken opaque light over dark. Impasto: thick paint. Sgraffito: scratching through paint to reveal what is below.
+\item Idea, thumbnails/value plan, colour study, transfer, block-in, development, finish, evaluate, varnish and sign.
+\item False. Glazes are transparent.
+\item (b). Thick lights catch physical light and advance; thin darks recede.
+\item To remove the glare of white, set the overall harmony, and judge values correctly.
+\item Grisaille: pure value, easy to correct, colours later may look cool or dull. Coloured: warm glow and harmony but values may be harder to read.
+\item Alla prima: portraits, quick; glazing: luminous still life with detail.
+\item Plein air: light changes in minutes, so a sunset is a speed painting from observation; studio: from photos/notes, no true colour. Best: quick outdoor study then studio painting.
+\item $0.7^6=0.1176$: about 12\%.
+\item Block-in 33\%, development 50\%, accents 17\%.
+\item Area $=3500$ cm$^2$; $3.5\times20=70$ ml per coat; 140 ml for two.
+\item \emph{Check:} values resolved before glazing; the glaze tints without hiding values.
+\item \emph{Check:} direct version fresher, indirect more refined; note what each taught.
+\item \emph{Check:} mid-value tone, lights white chalk, darks charcoal; the paper itself is the mid-value.
+\item \emph{Check:} each photo shows a consistent progression: big shapes first.
+\item \emph{Check:} three distinct textures; paint is thick enough to hold ridges.
+\item Details first spoil relationships: the eyes cannot be judged without the rest of the face and values; results in a pasted-on look. Work whole-to-part.
+\item Painting a glaze over a layer that is still wet or tacky; too much white or opaque pigment in the glaze; glazing medium proportion wrong.
+\item \emph{Check:} each decision is specific (edge, value, colour) and linked to a principle.
+\end{sollist}
+
+\solchap{10}{Printmaking, Sculpture and Mixed Media}
+\begin{sollist}
+\item Relief (linocut), intaglio (etching), planographic (lithography), stencil (screen print).
+\item Edition: numbered set. A/P: artist's proof outside numbering. State: version of the plate. Monotype: one-off print. Plate mark: the pressed rectangular impression from the plate edge in intaglio.
+\item ``12/50'': the twelfth print of an edition of 50. A/P: artist's proof.
+\item False. A reproduction is mechanical copying; an original print is made from a matrix created by the artist.
+\item Intaglio.
+\item Plate \$300 + materials $75\times5=\$375$ + labour $5\times20=\$100$: total \$775; per numbered print $775/75\approx\$10.33$.
+\item Eight casts: $4000+8\times1500=\$16{,}000$, average \$2000 each. Three: $4000+4500=\$8500$, average \$2833. Larger editions spread the fixed cost.
+\item Print area $15\times20$; margins 5 cm: $25\times30$ cm.
+\item Bisque firing is first.
+\item Linocut: cheap, no press, safe, bold. Etching: acids, press, fine. Beginner: linocut.
+\item Modelling is forgiving; carving is unforgiving. First sculpture: clay.
+\item Screen print: opaque, vivid colours, best for 100 posters; risograph: faster, cheaper at 100 copies but limited colours. Choose by colour needs.
+\item \emph{Check:} the five prints are visibly consistent, numbered, margins even.
+\item \emph{Check:} unrepeatable image, painterly texture.
+\item \emph{Check:} the form works from all four angles and the armature is not visible.
+\item \emph{Check:} dominant colour, repeated shapes or texture, clear focal point.
+\item Too little ink or inconsistent pressure; carved areas too shallow so they print.
+\item A lack of design in the round; rotate and check silhouette in every view.
+\item A mould can be reused, so the original model produces multiple copies; carving produces one.
+\end{sollist}
+
+\solchap{11}{Digital Art and Design Tools}
+\begin{sollist}
+\item Raster: pixel grid. Vector: paths. Layer mask: non-destructive hide/reveal. Blend mode: rule for combining layers. Bit depth: bits per channel. Colour profile: defines the colour space.
+\item RGB for screens and digital delivery; CMYK for print (convert at the end, soft-proof).
+\item $15\times10$ in $=38.1\times25.4$ cm.
+\item $60/2.54=23.6$ in; $90/2.54=35.4$ in. At 150 PPI: about $3543\times5315$ px.
+\item $256^3=16{,}777{,}216$ colours. 16-bit: 65,536 levels per channel.
+\item $2000\times2000\times4=16{,}000{,}000$ bytes $=16$ MB.
+\item False. Vector scales without blur; raster does not.
+\item Multiply for shadows; Screen (or Add/Linear dodge) for glow.
+\item Procreate: portable, quick, fewer features. Photoshop: more tools but needs a computer. For on-the-go: Procreate.
+\item Clip Studio: page management, panel tools, perspective rulers, native comic export. Krita: free and strong brushes, but fewer comic tools. For 20 pages choose Clip Studio (Krita workable).
+\item PNG for flat-colour drawings (sharp edges); JPG for photos (small size).
+\item \emph{Check:} edges crisp at 1000\% zoom.
+\item \emph{Check:} five layers, shadow in Multiply, consistent light direction.
+\item \emph{Check:} threshold result roughly matches your notan; compare large masses.
+\item \emph{Check:} 16$\times$16 px, 4 colours, clean outline without stray pixels.
+\item \emph{Check:} ball squashes at contact and stretches in flight; spacing closer at the top of the arc.
+\item The 600 px raster logo was enlarged beyond its resolution. Fix: supply a vector (SVG/AI/PDF) logo or redraw it.
+\item Cause: RGB colours out of the CMYK gamut; no soft-proof; uncalibrated monitor; paper. Fixes: convert and soft-proof, calibrate, choose coated paper.
+\item Model answer: for allowing: tools evolve; accessibility. Against: unfair advantage and hides skill; consent of training data. Position should be justified and tied to the competition's rules.
+\end{sollist}
+
+\solchap{12}{Art History}
+\begin{sollist}
+\item High Renaissance, Baroque, Romanticism, Impressionism, Cubism, Pop Art.
+\item Caravaggio: Baroque. Monet: Impressionism. Pollock: Abstract Expressionism. Duchamp: Dada. Ingres: Neoclassicism. Dal\'i: Surrealism. Warhol: Pop Art. Seurat: Post-Impressionism (Pointillism).
+\item Readymade: an ordinary object chosen as art. Plein air: painting outdoors. Sfumato: soft smoky blending. Tenebrism: extreme chiaroscuro. Vanitas: still life reminding of death. Ukiyo-e: Japanese woodblock prints of the ``floating world''.
+\item False. Photography changed painting's role (less need for documentary realism), encouraging Impressionism and abstraction; painting continued.
+\item The collapsible paint tube (1841). Portable paint made outdoor painting practical.
+\item The horror of World War I and rejection of the values that produced it.
+\item Renaissance: symmetric, calm, even light, central perspective. Baroque: asymmetric, dramatic light, diagonal motion, emotion.
+\item Impressionism: bright colour, visible short strokes, leisure scenes. Post-Impressionism: stronger structure, emotion or symbol, more varied techniques.
+\item Egyptian: canon grid, symbolic hierarchy, profile/frontal, static. Greek: idealised naturalism, contrapposto, increasing realism.
+\item 88 years; $36000+2026=38{,}026$ years.
+\item 108 Baroque, 72 Romanticism, 150 Modern, 270 others.
+\item \emph{Check:} each movement has a recognisable signature in its thumbnail.
+\item \emph{Check:} Renaissance copy calm and structured; Baroque copy diagonal and high-contrast.
+\item \emph{Check:} three views combined in one image.
+\item \emph{Check:} placement is genuinely random; the image is unexpected.
+\item Impressionism (Monet's series): subject is light and time of day.
+\item Mondrian, De Stijl (Neo-Plasticism).
+\item Model: Artemisia Gentileschi (Baroque), Berthe Morisot (Impressionism), Hokusai (ukiyo-e), Frida Kahlo (Surrealism-adjacent). Justify by date and style.
+\end{sollist}
+
+\solchap{13}{Looking, Analysing and Critiquing}
+\begin{sollist}
+\item Describe (what do I see?), analyse (how is it organised?), interpret (what does it mean?), judge (how well does it succeed?).
+\item Iconography: symbols and their meaning. Attribute: object identifying a figure. Vanitas: still life reminding of mortality. Formal analysis: examining visual structure. Intentionality: choices serve the intent.
+\item False. Interpretation must be supported by the work; the statement is one source, not an override.
+\item Description (a statement of fact).
+\item Formal: composition, value, light on objects, but not the message. Iconographic: skull, candle, hourglass mean mortality; rotting fruit means decay. Together they give the full reading.
+\item Sandwich: easy, can feel formulaic. Lerman: structured, artist-led, deeper but slower. Choose Lerman for serious work.
+\item Biographical: illness, asylum, emotional state. Social context: religious imagery, the modernity of the village, the night sky of science. Each illuminates a different layer.
+\item \emph{Check:} four labelled paragraphs; facts only in Description; evidence in Interpretation.
+\item \emph{Check:} first person, plain words, what/why/how.
+\item \emph{Check:} all four steps covered; notes mention specific features, not vague praise.
+\item \emph{Check:} includes title, artist, year, medium, dimensions.
+\item E.g. ``The horizon sits mid-frame and values are even across the picture, so nothing leads my eye. Try a higher horizon and a darker foreground.''
+\item Conceptual: the work questions what art is; the artist's act of choosing makes it art (institutional theory). Historical: it challenged the aesthetic standards of 1917.
+\item Skull: mortality. Snuffed candle: life extinguished. Peeled lemon: pleasure and bitterness, luxury. Watch: passing time.
+\item Example: composition 30, craft 25, concept 20, colour 15, originality 10.
+\item $0.30\times80+0.25\times60+0.20\times70+0.15\times90+0.10\times50=24+15+14+13.5+5=71.5$.
+\end{sollist}
+
+\solchap{14}{Developing a Practice}
+\begin{sollist}
+\item Preparation (research), incubation (walk away), illumination (the idea arrives), verification (test and refine).
+\item Copyright: creator's right to control copying. Licence: conditional permission. Fair use: limited exempt use. Moral rights: attribution and integrity. Work for hire: employer owns. Public domain: no restrictions.
+\item Influence: absorbed. Homage: acknowledged tribute. Appropriation: deliberate reuse for a new point. Plagiarism: claiming others' work.
+\item False. Buying the object does not transfer copyright.
+\item False. A filter is not enough transformation; the photographer's copyright persists unless licensed.
+\item $20\times30+80=\$680$; listing price $680/0.6\approx\$1133$.
+\item Sold: 30; revenue \$3600; net \$2700.
+\item Bottom $=145-40=105$ cm; top $=185$ cm.
+\item $3\times52=156$ posts per year; by day 90 about $90/7\times3\approx39$.
+\item Gallery: reach and prestige, but commission. Online: full margin and control, but marketing effort. Many artists do both.
+\item Commission: income and constraints sharpen skills; personal: freedom, risk, voice. Mix both.
+\item CC0: public-domain dedication, anyone may use it, including commercially. CC BY-NC: free with credit but not commercial. Use BY-NC to keep commercial control.
+\item \emph{Check:} five variations, each changing one variable.
+\item \emph{Check:} contract has scope, price, deadline, revision limit, rights, kill fee.
+\item \emph{Check:} ten consistent pieces, each justified.
+\item \emph{Check:} even light, straight edges, no glare, colour matches the original under daylight.
+\item A revision cap (e.g.\ two rounds), a fee for extra revisions, written approval at each stage, a kill fee.
+\item Document with dated screenshots, contact the seller with a polite takedown notice (DMCA where applicable), consult an artists' association or lawyer.
+\item \emph{Check:} five concrete, measurable items.
+\end{sollist}
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{description}[leftmargin=!,labelwidth=4cm,itemsep=2pt]
+\item[Alla prima] Painting wet-into-wet in one session.
+\item[Analogous colours] Hues adjacent on the colour wheel.
+\item[Armature] Internal support structure for a sculpture.
+\item[Atmospheric perspective] Depth by lighter, cooler, softer distant objects.
+\item[Chiaroscuro] Strong light--dark contrast modelling form.
+\item[Chroma] Colour purity (saturation).
+\item[Complementary colours] Opposite hues on the wheel.
+\item[Composition] Arrangement of elements in the frame.
+\item[Contrapposto] Weight-shifted stance with counter-tilted hips and shoulders.
+\item[Edition] Limited numbered set of prints or casts.
+\item[Gamut] Range of colours a device or medium can reproduce.
+\item[Gesso] Primer ground for painting supports.
+\item[Glaze] Transparent paint layer over dry paint.
+\item[Golden ratio] About 1.618; a proportion used in design.
+\item[Grisaille] Monochrome grey painting or underpainting.
+\item[Hue] Colour family.
+\item[Impasto] Thick, textured paint.
+\item[Intaglio] Printing from incised grooves.
+\item[Notan] Two-value light--dark design.
+\item[Orthogonal] Receding line converging at a vanishing point.
+\item[Plein air] Painting outdoors from direct observation.
+\item[Sfumato] Soft smoky transitions.
+\item[Terminator] Boundary between light and shadow on a form.
+\item[Tooth] Surface texture of paper.
+\item[Value] Lightness or darkness.
+\item[Vanishing point] Point where parallels appear to meet on the horizon.
+\end{description}
+\end{document}
