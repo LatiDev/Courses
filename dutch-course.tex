@@ -1,0 +1,3762 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,textcomp,microtype}
+\usepackage[safe]{tipa}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,longtable,array,multicol,eurosym}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\nl}[1]{\textit{#1}}
+
+% ---------- coloured boxes, one colour per purpose ----------
+\tcbset{course/.style={enhanced,breakable,fonttitle=\bfseries,boxrule=0.6pt,arc=2mm,left=3mm,right=3mm,before upper={\setlength{\parskip}{4pt}}}}
+\newtcolorbox{term}[1]{course,colback=blue!4,colframe=blue!60!black,title={Term: #1}}
+\newtcolorbox{rulebox}[1]{course,colback=gray!7,colframe=gray!70!black,title={Rule: #1}}
+\newtcolorbox{example}[1]{course,colback=green!4,colframe=green!45!black,title={Worked example: #1}}
+\newtcolorbox{dialogue}[1]{course,colback=cyan!5,colframe=cyan!50!black,title={#1}}
+\newtcolorbox{nuance}{course,colback=orange!6,colframe=orange!75!black,title={Nuance: it depends}}
+\newtcolorbox{pitfall}{course,colback=red!4,colframe=red!65!black,title={Pitfall}}
+\newtcolorbox{compare}[1]{course,colback=violet!4,colframe=violet!75!black,title={Compare: #1}}
+\newtcolorbox{takeaway}{course,colback=teal!5,colframe=teal!70!black,title={Key takeaways}}
+\newtcolorbox{drill}[1]{course,colback=yellow!7,colframe=yellow!45!black,title={Exercise #1}}
+
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries Dutch\par}\vspace{6mm}
+{\LARGE\bfseries Nederlands, from absolute beginner\par}\vspace{8mm}
+{\large A step-by-step course from first sounds to advanced structures,\\ with drills and corrections\par}
+\vfill
+\begin{tikzpicture}[node distance=10mm,every node/.style={draw,rounded corners,minimum width=25mm,minimum height=10mm,font=\bfseries},>=Stealth]
+\node (e) {Klank}; \node[right=of e] (s) {Woord}; \node[right=of s] (i) {Zin}; \node[right=of i] (p) {Verhaal};
+\draw[->] (e)--(s); \draw[->] (s)--(i); \draw[->] (i)--(p);
+\end{tikzpicture}
+
+\vspace{3mm}{\small sound \quad$\cdot$\quad word \quad$\cdot$\quad sentence \quad$\cdot$\quad story}
+\vfill
+{\large December 2026\par}
+\end{titlepage}
+\newpage\thispagestyle{empty}\mbox{}\newpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{How to use this course}
+\addcontentsline{toc}{chapter}{How to use this course}
+This course takes you from zero Dutch to roughly an upper-intermediate grasp of the grammar, with a core vocabulary to build on. It is written in English, with notes where English or French habits will help or mislead you. Each chapter depends on the ones before it, so read in order the first time.
+\begin{enumerate}
+\item Read a section, then \textbf{say every Dutch example aloud}. A silent learner becomes a silent speaker.
+\item Do the exercises in writing, on paper, \emph{before} looking at the answers.
+\item Check yourself in Appendix~\ref{app:sol}. Exercise numbers match.
+\item Mark what you missed. Redo it after 1 day, 3 days, 7 days and 21 days.
+\item Exercises with several correct answers give a model answer. Yours may differ and still be right.
+\end{enumerate}
+
+\begin{term}{CEFR}\label{term:1}
+The \textbf{Common European Framework of Reference for Languages} is the standard scale of language ability: A1 and A2 (basic user), B1 and B2 (independent user), C1 and C2 (proficient user). Schools, employers and exams such as the Dutch \textbf{NT2} (\nl{Nederlands als tweede taal}) state levels on this scale.
+\end{term}
+\begin{term}{L1, L2, target language}\label{term:2}
+Your \textbf{L1} is your first (native) language. An \textbf{L2} is one learned later. The \textbf{target language} is the one you are learning now: Dutch.
+\end{term}
+\begin{term}{Spaced repetition and active recall}\label{term:3}
+\textbf{Active recall} means producing an answer from memory instead of rereading it. \textbf{Spaced repetition} means reviewing at growing intervals. An \textbf{SRS} (spaced repetition system) is flashcard software, such as Anki, that schedules the reviews for you.
+\end{term}
+\begin{term}{Input and output}\label{term:4}
+\textbf{Input} is reading and listening; \textbf{output} is speaking and writing. \textbf{Comprehensible input} is material you mostly understand, with a little that is new. You need both input and output.
+\end{term}
+
+\section*{The road map}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm,every node/.style={draw,rounded corners,text width=115mm,align=center,minimum height=8mm},>=Stealth]
+\node (a) {\textbf{Part I (A0--A1)} Sounds, spelling, first conversations, numbers};
+\node[below=of a] (b) {\textbf{Part II (A1--A2)} Verbs, nouns, word order, adjectives, pronouns};
+\node[below=of b] (c) {\textbf{Part III (A2--B1)} Past, future, separable verbs, subordinate clauses};
+\node[below=of c] (d) {\textbf{Part IV (B1--B2)} \nl{er}, passive, particles, register, idiom, reading};
+\foreach \x/\y in {a/b,b/c,c/d} \draw[->] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+The levels are a guide to the difficulty of the grammar. Reading this book does not by itself certify a level: that takes hundreds of hours of practice with real Dutch.
+
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Box colour} & \textbf{Meaning}\\\midrule
+Blue & Definition of a term\\
+Grey & Grammar rule\\
+Green & Worked example\\
+Cyan & Dialogue or reading text\\
+Orange & Nuance: where the simple rule stops being true\\
+Red & Common mistake\\
+Purple & Side-by-side comparison\\
+Teal & Chapter summary\\
+Yellow & Exercises\\\bottomrule
+\end{tabularx}
+
+
+\part{Sounds and First Words}
+\chapter{Meeting Dutch: spelling and pronunciation}
+\section{What Dutch is}
+Dutch (\nl{Nederlands}) is a West Germanic language, the official language or one of the official languages of the Netherlands, Belgium and Suriname, with roughly 25 million native speakers. It sits between English and German: \nl{water, boek, huis, drinken} are easy to guess. Words shared by two languages through common origin or borrowing are \textbf{cognates}.
+
+\begin{compare}{Netherlandic Dutch and Belgian Dutch (Flemish)}
+
+\begin{tabularx}{\linewidth}{lXX}
+ & \textbf{Netherlands} & \textbf{Belgium (Flanders)}\\\midrule
+\nl{g} & Harsh, at the back of the throat (north) & Soft, further forward\\
+\nl{w} & Lips close to teeth & Often both lips\\
+Informal ``you'' & \nl{je/jij} & \nl{je/jij} in the standard; \nl{ge/gij} in everyday speech\\
+Some words & \nl{magnetron, mobieltje, pinnen} & \nl{microgolf, gsm, betalen met de kaart}\\
+Pro of learning it & Most textbooks and media & Softer sounds, useful in Brussels and Flanders\\
+Con & Harder \nl{g} for many learners & Fewer learner materials\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+It is one standard language with national varieties, like British and American English. Learn one accent for speaking and understand both. This course uses Netherlandic standard forms and flags Belgian ones.
+\end{nuance}
+
+\section{The alphabet}
+Dutch uses the 26 Latin letters. Their names matter when you spell your name.
+\begin{center}
+\small\begin{tabular}{*{9}{c}}
+\toprule
+A & B & C & D & E & F & G & H & I\\
+aa & bee & see & dee & ee & ef & gee & haa & ie\\\midrule
+J & K & L & M & N & O & P & Q & R\\
+jee & kaa & el & em & en & oo & pee & kuu & er\\\midrule
+S & T & U & V & W & X & Y & Z & \\
+es & tee & uu & vee & wee & iks & \mbox{i-grec} / ei & zet & \\\bottomrule
+\end{tabular}
+\end{center}
+The pair \nl{ij} behaves like one letter: at the start of a sentence both are capitalised (\nl{IJsland, IJs is koud}).
+
+\section{Phonetics words you need}
+\begin{term}{Phoneme, IPA}\label{term:5}
+A \textbf{phoneme} is a sound that can change meaning (\nl{man} ``man'' vs \nl{maan} ``moon''). The \textbf{IPA} (International Phonetic Alphabet) writes each sound with one symbol, between slashes: /a:/. The colon marks a long sound.
+\end{term}
+\begin{term}{Vowel, diphthong, schwa}\label{term:6}
+A \textbf{vowel} is made with an open mouth; a \textbf{consonant} blocks or narrows the air. A \textbf{diphthong} is a vowel that glides from one position to another within one syllable. The \textbf{schwa} /\textschwa/ is the weak ``uh'' of English \emph{about}; Dutch uses it constantly (\nl{de, een, lopen}).
+\end{term}
+
+\section{Short and long vowels}
+\begin{center}
+
+\begin{tabular}{llll}
+\toprule
+\textbf{Spelling} & \textbf{IPA} & \textbf{Hint} & \textbf{Examples}\\\midrule
+a & /\textscripta/ & short, dark ``ah'' & man, kat, dag\\
+aa & /a:/ & long, bright ``aa'' & maan, taal, kaas\\
+e & /\textepsilon/ & ``bet'' & bed, pen, met\\
+ee & /e:/ & ``day'', barely gliding & been, thee, zee\\
+i & /\textsci/ & ``bit'' & vis, ik, kind\\
+ie & /i/ & ``see'', short and tense & niet, drie, fiets\\
+o & /\textopeno/ & ``off'' & bos, pot, zon\\
+oo & /o:/ & ``go'', barely gliding & boom, rood, ook\\
+u & /\textscy/ & like French \emph{neuf}, very short & bus, put, kus\\
+uu & /y/ & French \emph{tu} & vuur, muur, nu\\
+oe & /u/ & ``boot'' & boek, moe, hoe\\
+eu & /\o:/ & French \emph{deux} & neus, deur, leuk\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,4)--(8,4)--(8,0)--(3,0)--cycle;
+\node[above] at (0,4) {front}; \node[above] at (8,4) {back};
+\node[right] at (8.1,3.8) {tongue high (mouth closed)}; \node[right] at (8.1,0.2) {tongue low (mouth open)};
+\foreach \x/\y/\t in {0.6/3.7/ie,1.8/3.7/uu,7.4/3.7/oe,1.8/3.0/i,1.6/2.4/ee,2.9/2.5/eu,7.3/2.6/oo,2.6/1.5/e,3.8/1.9/u,7.3/1.4/o,4.5/0.35/aa,6.8/0.35/a}
+  \node[circle,fill=white,draw,inner sep=2pt,minimum size=7mm] at (\x,\y) {\textit{\t}};
+\end{tikzpicture}
+\par\small A simplified vowel chart: where the tongue sits for each sound.
+\end{center}
+
+\section{Diphthongs and vowel clusters}
+\begin{center}
+
+\begin{tabular}{llll}
+\toprule
+\textbf{Spelling} & \textbf{IPA} & \textbf{Hint} & \textbf{Examples}\\\midrule
+ij, ei & /\textepsilon i/ & between ``eye'' and ``day'' & wijn, trein, ijs\\
+ui & /\oe y/ & say ``e'' of \emph{bed} with rounded lips, glide to \nl{uu} & huis, tuin, uit\\
+ou, au & /\textscripta u/ & ``now'' & koud, oud, blauw\\
+aai, ooi, oei & /a:i, o:i, ui/ & long vowel + y-glide & saai, mooi, groei\\
+eeuw, ieuw & /e:u, iu/ & vowel + w-glide & sneeuw, nieuw\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{pitfall}
+\nl{ij}/\nl{ei} and \nl{ou}/\nl{au} sound the same but are spelled differently, sometimes changing the meaning: \nl{rijzen} (rise) / \nl{reizen} (travel), \nl{lijden} (suffer) / \nl{leiden} (lead), \nl{rouw} (mourning) / \nl{rauw} (raw). You must memorise the spelling with the word.
+\end{pitfall}
+
+\section{Consonants that need care}
+\begin{center}
+
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Spelling} & \textbf{IPA} & \textbf{How}\\\midrule
+g, ch & /x/ or /\textgamma/ & Friction at the back of the mouth: \nl{goed, acht, lachen}\\
+sch & /sx/ & \nl{s} then \nl{ch}: \nl{school, schip}. In the ending \nl{-isch} just /is/: \nl{fantastisch}\\
+j & /j/ & English ``y'': \nl{ja, jaar}\\
+w & /\textscriptv/ & Between English v and w: \nl{water}\\
+v & /v/ & Often close to /f/ in the north: \nl{vis}\\
+z & /z/ & Often close to /s/ in Amsterdam: \nl{zon}\\
+r & /r, \textinvscr, \textturnr/ & Rolled tip or uvular; many accepted variants\\
+ng & /\ng/ & As in ``sing'', no extra g: \nl{lang, zingen}\\
+nj, tj & /\textltailn, c/ & \nl{oranje, tje}\\
+h & /\texthth/ & Always pronounced: \nl{huis}\\
+kn & /kn/ & Both pronounced: \nl{knie, knap}\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{rulebox}{Final devoicing}
+At the end of a word, \nl{b} sounds like \nl{p} and \nl{d} sounds like \nl{t}: \nl{web} /\textscriptv\textepsilon p/, \nl{hond} /h\textopeno nt/. The spelling keeps b/d because the plural brings the voiced sound back: \nl{honden}.
+\end{rulebox}
+\begin{term}{Voiced, voiceless, devoicing}\label{term:7}
+A \textbf{voiced} consonant makes the vocal cords vibrate (b, d, v, z); its \textbf{voiceless} partner does not (p, t, f, s). \textbf{Devoicing} is turning voiced into voiceless.
+\end{term}
+
+\section{The key spelling rule: open and closed syllables}
+This one rule drives plurals, verbs and adjectives. Learn it now.
+\begin{term}{Syllable, open, closed}\label{term:8}
+A \textbf{syllable} is one beat of a word: \nl{ma-nen}. An \textbf{open} syllable ends in a vowel (\nl{ma-}); a \textbf{closed} one ends in a consonant (\nl{man}).
+\end{term}
+\begin{rulebox}{Long and short vowels in writing}
+\begin{enumerate}
+\item A \textbf{long} vowel (a, e, o, u) is written \textbf{double in a closed} syllable and \textbf{single in an open} one: \nl{maan} $\to$ \nl{ma-nen}; \nl{boom} $\to$ \nl{bo-men}.
+\item A \textbf{short} vowel stays short only in a closed syllable, so the consonant \textbf{doubles} before an ending: \nl{man} $\to$ \nl{man-nen}; \nl{bus} $\to$ \nl{bus-sen}.
+\end{enumerate}
+\end{rulebox}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,minimum height=9mm,minimum width=32mm},>=Stealth,node distance=8mm and 18mm]
+\node (a) {\textit{maan} (long)}; \node[right=of a] (b) {\textit{ma\,$\cdot$\,nen}\\ drop one vowel};
+\node[below=of a] (c) {\textit{man} (short)}; \node[right=of c] (d) {\textit{man\,$\cdot$\,nen}\\ double consonant};
+\draw[->] (a)--node[above,draw=none,minimum width=0pt]{+en}(b); \draw[->] (c)--node[above,draw=none,minimum width=0pt]{+en}(d);
+\end{tikzpicture}
+\end{center}
+\begin{nuance}
+Exceptions exist. A final long \nl{e} is written \nl{ee} even in an open syllable (\nl{zee, mee}, plural \nl{zeeën}). Unstressed syllables do not double: \nl{lepel} $\to$ \nl{lepels}, \nl{monnik} $\to$ \nl{monniken}. The two dots (\textbf{trema}) in \nl{zeeën, België} mean ``start a new syllable here''.
+\end{nuance}
+
+\section{Stress}
+\textbf{Stress} is the syllable said with most force. In native words it is usually the first syllable (\nl{\textbf{wa}ter, \textbf{ta}fel}). The prefixes \nl{be-, ge-, ver-, ont-, her-, er-} are usually unstressed (\nl{ver\textbf{taal}, be\textbf{gin}}). Loanwords often stress the end (\nl{stu\textbf{dent}, restau\textbf{rant}}).
+
+\begin{drill}{1.1 Sound sorting}
+Is the stressed vowel short, long, or a diphthong?
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{man}
+\item \nl{maan}
+\item \nl{huis}
+\item \nl{bed}
+\item \nl{been}
+\item \nl{trein}
+\item \nl{boot}
+\item \nl{bot}
+\item \nl{wijn}
+\item \nl{vuur}
+\item \nl{bus}
+\item \nl{koud}
+\item \nl{tafel}
+\item \nl{lopen}
+\item \nl{lekker}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{1.2 Read aloud, then match}
+Give the English meaning. Each pair differs by one vowel sound.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{man} / \nl{maan}
+\item \nl{tak} / \nl{taak}
+\item \nl{bot} / \nl{boot}
+\item \nl{vis} / \nl{vies}
+\item \nl{bed} / \nl{beet}
+\item \nl{bos} / \nl{boos}
+\item \nl{vul} / \nl{vuil}
+\item \nl{zon} / \nl{zoon}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{1.3 Spell the plural with -en}
+Apply the open/closed syllable rule.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{boom} (tree)
+\item \nl{bom} (bomb)
+\item \nl{maan}
+\item \nl{man}
+\item \nl{raam} (window)
+\item \nl{pen}
+\item \nl{been} (leg)
+\item \nl{bus}
+\item \nl{muur} (wall)
+\item \nl{kat}
+\item \nl{school}
+\item \nl{rok} (skirt)
+\item \nl{roos} (rose)
+\item \nl{boek}
+\item \nl{deur}
+\item \nl{huis}
+\item \nl{brief} (letter)
+\item \nl{kaas}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{1.4 Final sound}
+Which sound do you hear at the end: p, t, f, s or ch?
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{hond}
+\item \nl{web}
+\item \nl{brood}
+\item \nl{dag}
+\item \nl{huis}
+\item \nl{ik heb}
+\item \nl{lief}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\begin{takeaway}
+Sounds are systematic: learn the 12 vowel spellings, the diphthongs, and the \nl{g}. Double vowels and double consonants are two sides of one rule about syllables. Practise with native audio (for instance an online pronunciation dictionary such as Forvo), because a printed hint is only an approximation.
+\end{takeaway}
+
+\chapter{First conversations}
+\section{Greetings and courtesy}
+
+\begin{tabularx}{\linewidth}{XXX}
+\toprule
+\textbf{Dutch} & \textbf{English} & \textbf{Register}\\\midrule
+Hallo / Hoi & Hello / Hi & neutral / informal\\
+Goedemorgen & Good morning & neutral\\
+Goedemiddag & Good afternoon & neutral\\
+Goedenavond & Good evening & neutral\\
+Welterusten & Good night (to bed) & neutral\\
+Dag / Doei / Tot ziens & Bye / Bye / Goodbye & neutral / informal / neutral\\
+Tot straks / Tot morgen & See you later / tomorrow & neutral\\
+Alsjeblieft / Alstublieft & please; here you are & informal / formal\\
+Dank je wel / Dank u wel & thank you & informal / formal\\
+Graag gedaan & you're welcome & neutral\\
+Sorry / Pardon & sorry / excuse me & neutral\\
+Ja / Nee / Misschien & yes / no / maybe & neutral\\\bottomrule
+\end{tabularx}
+
+\begin{term}{Register}\label{term:9}
+\textbf{Register} is the level of formality you choose for a situation: informal (friends), neutral, formal (officials, strangers, older people).
+\end{term}
+\begin{compare}{je, jij and u}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Form} & \textbf{Use} & \textbf{Trade-off}\\\midrule
+\nl{jij} & informal ``you'', stressed & Friendly; contrastive (\nl{En jij?})\\
+\nl{je} & informal ``you'', unstressed & The everyday default in speech\\
+\nl{u} & formal ``you'' & Safe and polite; can sound distant among peers\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+The Netherlands shifts to \nl{je} quickly, often even at work. Flanders keeps \nl{u} longer, and in Flemish everyday speech \nl{u} can also be affectionate. When unsure, start with \nl{u} and follow the other person.
+\end{nuance}
+
+\section{Introducing yourself}
+\begin{dialogue}{In a café}
+\textbf{Sara:} Hallo, ik ben Sara. Hoe heet je?\\
+\textbf{Tom:} Ik heet Tom. Aangenaam.\\
+\textbf{Sara:} Waar kom je vandaan?\\
+\textbf{Tom:} Ik kom uit Frankrijk, maar ik woon nu in Utrecht. En jij?\\
+\textbf{Sara:} Ik kom uit Gent. Spreek je Nederlands?\\
+\textbf{Tom:} Een beetje. Kun je langzamer praten, alsjeblieft?\\
+\textbf{Sara:} Natuurlijk!\\[2mm]
+\small\emph{Sara: Hi, I'm Sara. What's your name? Tom: I'm Tom. Nice to meet you. S: Where are you from? T: I'm from France, but I live in Utrecht now. And you? S: I'm from Ghent. Do you speak Dutch? T: A little. Can you talk more slowly, please? S: Of course!}
+\end{dialogue}
+
+\section{Rescue phrases}
+These keep a conversation in Dutch instead of switching to English.
+\begin{itemize}
+\item \nl{Ik begrijp het niet.} I don't understand.
+\item \nl{Kunt u dat herhalen?} Can you repeat that? (formal)
+\item \nl{Wat betekent \dots?} What does \dots\ mean?
+\item \nl{Hoe zeg je \dots\ in het Nederlands?} How do you say \dots\ in Dutch?
+\item \nl{Hoe spel je dat?} How do you spell that?
+\item \nl{Mag ik in het Nederlands oefenen?} May I practise in Dutch?
+\item \nl{Een momentje.} One moment.
+\end{itemize}
+
+\section{Countries, languages, family}
+
+\begin{tabularx}{\linewidth}{XXX}
+\toprule
+\textbf{Country} & \textbf{Nationality (adj.)} & \textbf{Language}\\\midrule
+Nederland & Nederlands & Nederlands\\
+België & Belgisch & Nederlands, Frans, Duits\\
+Frankrijk & Frans & Frans\\
+Duitsland & Duits & Duits\\
+Engeland & Engels & Engels\\
+Spanje & Spaans & Spaans\\
+Italië & Italiaans & Italiaans\\\bottomrule
+\end{tabularx}
+
+Countries, nationalities and languages take capitals.
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,minimum width=24mm},level distance=15mm,level 1/.style={sibling distance=72mm},level 2/.style={sibling distance=34mm}]
+\node {opa + oma\\ (grandpa, grandma)}
+ child {node {vader = papa\\ (father)} child {node {ik (me)}} child {node {zus (sister)}}}
+ child {node {tante (aunt)} child {node {neef / nicht\\ (cousin)}}};
+\end{tikzpicture}
+\end{center}
+Also: \nl{moeder} (mother), \nl{broer} (brother), \nl{zoon} (son), \nl{dochter} (daughter), \nl{man} (husband), \nl{vrouw} (wife), \nl{oom} (uncle), \nl{ouders} (parents), \nl{kinderen} (children).
+\begin{nuance}
+\nl{neef} means both nephew and male cousin; \nl{nicht} both niece and female cousin. \nl{man} and \nl{vrouw} mean man/woman \emph{and} husband/wife; context decides.
+\end{nuance}
+
+\begin{drill}{2.1 Translate into Dutch}
+Use the phrases above.
+\begin{enumerate}
+\item Good morning.
+\item Thank you. (formal)
+\item Thank you. (informal)
+\item What is your name? (informal)
+\item What is your name? (formal)
+\item I am from Belgium.
+\item I live in Brussels.
+\item I don't understand.
+\item See you tomorrow.
+\item How do you spell that?
+\item I speak a little Dutch.
+\item My sister lives in France.
+\end{enumerate}
+\end{drill}
+\begin{drill}{2.2 Choose je or u}
+Which fits the situation?
+\begin{enumerate}
+\item Asking a classmate their name
+\item Speaking to a police officer
+\item Talking to a friend's small child
+\item Writing to a bank for the first time
+\item Chatting with a colleague of your age in Amsterdam
+\item Addressing an elderly stranger
+\end{enumerate}
+\end{drill}
+\begin{drill}{2.3 Answer about yourself}
+Write full sentences. Model answers shown.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Hoe heet je?}
+\item \nl{Waar kom je vandaan?}
+\item \nl{Waar woon je?}
+\item \nl{Welke talen spreek je?}
+\item \nl{Hoe gaat het?}
+\item \nl{Heb je broers of zussen?}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{2.4 Family riddles}
+Which Dutch word?
+\begin{enumerate}
+\item The mother of your mother
+\item The brother of your father
+\item The daughter of your aunt
+\item The son of your brother
+\item Your mother and father together
+\item The female child of your parents, not you
+\end{enumerate}
+\end{drill}
+
+\chapter{Numbers, time, dates and money}
+\section{Cardinal numbers}
+\begin{center}
+
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl}
+\toprule
+0 & nul & 10 & tien & 20 & twintig\\
+1 & een (één) & 11 & elf & 30 & dertig\\
+2 & twee & 12 & twaalf & 40 & veertig\\
+3 & drie & 13 & dertien & 50 & vijftig\\
+4 & vier & 14 & veertien & 60 & zestig\\
+5 & vijf & 15 & vijftien & 70 & zeventig\\
+6 & zes & 16 & zestien & 80 & tachtig\\
+7 & zeven & 17 & zeventien & 90 & negentig\\
+8 & acht & 18 & achttien & 100 & honderd\\
+9 & negen & 19 & negentien & 1000 & duizend\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{rulebox}{Units before tens}
+From 21 to 99 say the unit first: 21 = \nl{eenentwintig} (``one-and-twenty''). After \nl{twee} and \nl{drie} write a trema: \nl{tweeëntwintig, drieëndertig}. Hundreds are glued (\nl{driehonderdvijfenveertig} = 345); a space follows \nl{duizend} (\nl{tweeduizend zesentwintig} = 2026).
+\end{rulebox}
+\begin{pitfall}
+\nl{vijfenveertig} is 45, not 54. When taking a phone number, many Dutch speakers give digits in pairs, so ask them to say them one by one: \nl{cijfer voor cijfer}. Note also the irregular \nl{dertien, veertien, veertig, tachtig}.
+\end{pitfall}
+
+\section{Ordinal numbers and dates}
+\begin{term}{Cardinal and ordinal}\label{term:10}
+\textbf{Cardinal} numbers count (three); \textbf{ordinal} numbers rank (third).
+\end{term}
+1st \nl{eerste}, 2nd \nl{tweede}, 3rd \nl{derde}, 8th \nl{achtste}. Otherwise add \nl{-de} up to 19 (\nl{vierde, zevende}) and \nl{-ste} from 20 (\nl{twintigste}).
+
+Days: \nl{maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag, zondag}. Months: \nl{januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december}. Seasons: \nl{lente, zomer, herfst, winter}. Days and months take no capital.
+
+Dates: \nl{Het is vrijdag vijfentwintig december.} ``On'' = \nl{op}: \nl{op maandag}; months and seasons use \nl{in}: \nl{in mei, in de zomer}.
+
+\section{Telling the time}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) circle (3);
+\foreach \a/\t in {90/uur,60/vijf over,30/tien over,0/kwart over,-30/tien voor half,-60/vijf voor half,-90/half,-120/vijf over half,-150/tien over half,180/kwart voor,150/tien voor,120/vijf voor}
+ {\draw (\a:2.85)--(\a:3); \node[font=\footnotesize,fill=white,inner sep=1pt] at (\a:3.95) {\textit{\t}};}
+\draw[very thick,->] (0,0)--(90:2.2); \draw[line width=2pt,->] (0,0)--(135:1.3);
+\fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\begin{rulebox}{Dutch looks forward to the half hour}
+\nl{half vier} = 3:30 (halfway \emph{to} four), not 4:30. Around the half hour, minutes are counted from it: 3:20 = \nl{tien voor half vier}; 3:40 = \nl{tien over half vier}. ``At'' = \nl{om}: \nl{om drie uur}.
+\end{rulebox}
+\begin{nuance}
+In Flanders \nl{twintig over drie} and \nl{twintig voor vier} are common. Timetables and officials use the 24-hour clock: \nl{vijftien uur twintig}. Add \nl{'s morgens, 's middags, 's avonds, 's nachts} to separate morning, afternoon, evening, night.
+\end{nuance}
+
+\section{Money and shopping}
+\nl{Wat kost dat?} / \nl{Hoeveel is het?} (How much?) \quad \euro 4,50 = \nl{vier euro vijftig}. Dutch writes a \textbf{decimal comma} and a point for thousands: 1.250,75. After numbers \nl{euro} stays singular (\nl{vijf euro}).
+\begin{dialogue}{At the market}
+\textbf{Verkoper:} Zegt u het maar.\\
+\textbf{Klant:} Een kilo appels, alstublieft.\\
+\textbf{Verkoper:} Anders nog iets?\\
+\textbf{Klant:} Nee, dat was het. Wat kost het?\\
+\textbf{Verkoper:} Drie euro twintig. Wilt u pinnen?\\
+\textbf{Klant:} Ja, graag.\\[2mm]
+\small\emph{Seller: What can I get you? Customer: A kilo of apples, please. Anything else? No, that's all. How much is it? 3.20. Pay by card? Yes, please.}
+\end{dialogue}
+
+\begin{drill}{3.1 Numbers into words}
+Write in Dutch.
+\begin{multicols}{2}
+\begin{enumerate}
+\item 7
+\item 12
+\item 14
+\item 18
+\item 21
+\item 23
+\item 32
+\item 38
+\item 40
+\item 45
+\item 54
+\item 67
+\item 73
+\item 80
+\item 86
+\item 99
+\item 101
+\item 115
+\item 230
+\item 345
+\item 478
+\item 512
+\item 999
+\item 1000
+\item 1250
+\item 2026
+\item 3600
+\item 10000
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{3.2 Words into numbers}
+Write the digits.
+\begin{enumerate}
+\item \nl{dertien}
+\item \nl{dertig}
+\item \nl{negenentwintig}
+\item \nl{tweeënnegentig}
+\item \nl{zesenvijftig}
+\item \nl{vijfenzestig}
+\item \nl{vierentachtig}
+\item \nl{achtenveertig}
+\item \nl{honderdtien}
+\item \nl{zevenhonderdzeven}
+\item \nl{duizend negenhonderdnegenennegentig}
+\item \nl{vijfduizend vijftig}
+\end{enumerate}
+\end{drill}
+\begin{drill}{3.3 Telling the time}
+Say the time (Netherlandic standard, 12-hour).
+\begin{multicols}{2}
+\begin{enumerate}
+\item 3:00
+\item 7:05
+\item 9:10
+\item 2:15
+\item 3:20
+\item 5:25
+\item 3:30
+\item 8:35
+\item 10:40
+\item 4:45
+\item 11:50
+\item 12:55
+\item 1:30
+\item 6:15
+\item 12:30
+\item 5:40
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{3.4 Reading the time}
+Write as digits (12-hour).
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{half vijf}
+\item \nl{kwart voor zeven}
+\item \nl{tien voor half drie}
+\item \nl{vijf over half tien}
+\item \nl{kwart over twaalf}
+\item \nl{tien voor twee}
+\item \nl{vijf voor half elf}
+\item \nl{tien over half acht}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{3.5 Dates and ordinals}
+Write in Dutch words.
+\begin{multicols}{2}
+\begin{enumerate}
+\item 1st
+\item 3rd
+\item 8th
+\item 12th
+\item 21st
+\item Monday 3 May
+\item on Friday
+\item in October
+\item 25 December
+\item in winter
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{3.6 Prices}
+Write as you would say them.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \euro 2,50
+\item \euro 14,99
+\item \euro 0,80
+\item \euro 45,20
+\item \euro 120
+\item \euro 1.300
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\begin{takeaway}
+Units come before tens. \nl{half vier} is 3:30. Use \nl{om} for clock times, \nl{op} for days, \nl{in} for months and seasons.
+\end{takeaway}
+
+\part{Core Grammar}
+\chapter{Pronouns and the present tense}
+\section{Grammar words you need}
+\begin{term}{Subject, verb, object}\label{term:11}
+The \textbf{subject} does the action, the \textbf{verb} is the action or state, the \textbf{object} receives it: \nl{Ik} (subject) \nl{lees} (verb) \nl{een boek} (object).
+\end{term}
+\begin{term}{Infinitive, stem, conjugation, finite verb}\label{term:12}
+The \textbf{infinitive} is the dictionary form (\nl{werken}). The \textbf{stem} is what you add endings to (\nl{werk}). \textbf{Conjugation} is changing the verb to match person and time. The \textbf{finite} verb is the conjugated one.
+\end{term}
+\section{Subject pronouns}
+\begin{center}
+
+\begin{tabular}{llll}
+\toprule
+\textbf{Person} & \textbf{Stressed} & \textbf{Unstressed} & \textbf{English}\\\midrule
+1 sg. & ik & ('k) & I\\
+2 sg. informal & jij & je & you\\
+2 formal & u & u & you\\
+3 sg. & hij / zij / het & -ie / ze / 't & he / she / it\\
+1 pl. & wij & we & we\\
+2 pl. & jullie & je & you\\
+3 pl. & zij & ze & they\\\bottomrule
+\end{tabular}
+\end{center}
+Use the \textbf{stressed} form for contrast (\nl{Ik werk, maar jij niet}), otherwise the unstressed one.
+
+\section{Regular verbs}
+\begin{rulebox}{Present tense}
+\textbf{ik} = stem \quad \textbf{jij, u, hij, zij, het} = stem + t \quad \textbf{plural} (wij, jullie, zij) = infinitive.
+\end{rulebox}
+\begin{center}
+
+\begin{tabular}{llll}
+\toprule
+ & \textbf{werken} & \textbf{wonen} & \textbf{zitten}\\\midrule
+ik & werk & woon & zit\\
+jij/u/hij & werkt & woont & zit\\
+wij/jullie/zij & werken & wonen & zitten\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{rulebox}{Finding the stem}
+Remove \nl{-en}, then repair the spelling:
+\begin{enumerate}
+\item Keep a long vowel long: \nl{wonen} $\to$ \nl{woon}, \nl{maken} $\to$ \nl{maak}.
+\item Never end with a double consonant: \nl{zitten} $\to$ \nl{zit}.
+\item Final \nl{v} becomes \nl{f}, \nl{z} becomes \nl{s}: \nl{leven} $\to$ \nl{leef}, \nl{reizen} $\to$ \nl{reis}.
+\item If the stem already ends in \nl{t}, add nothing: \nl{hij zit, hij eet}. If it ends in \nl{d}, do add t: \nl{hij wordt}.
+\end{enumerate}
+\end{rulebox}
+\begin{rulebox}{The disappearing -t}
+When \nl{je/jij} comes \textbf{after} the verb and is the subject, drop the \nl{-t}: \nl{je werkt} but \nl{werk je?}; \nl{je wordt} but \nl{word je?} This happens only with \nl{je/jij}, not \nl{u} or \nl{hij}: \nl{werkt u? werkt hij?}
+\end{rulebox}
+\begin{pitfall}
+\nl{Wordt je broer dokter?} keeps the \nl{t}, because the subject is \nl{je broer} (your brother), not \nl{je}. Even native writers slip on this (the famous ``dt-fout'').
+\end{pitfall}
+
+\section{The essential irregular verbs}
+\begin{center}\small
+
+\begin{tabular}{lllllll}
+\toprule
+ & \textbf{zijn} (be) & \textbf{hebben} (have) & \textbf{gaan} (go) & \textbf{komen} (come) & \textbf{doen} (do) & \textbf{zien} (see)\\\midrule
+ik & ben & heb & ga & kom & doe & zie\\
+jij & bent & hebt & gaat & komt & doet & ziet\\
+u & bent & hebt / heeft & gaat & komt & doet & ziet\\
+hij/zij/het & is & heeft & gaat & komt & doet & ziet\\
+plural & zijn & hebben & gaan & komen & doen & zien\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+
+\begin{tabular}{llllll}
+\toprule
+ & \textbf{kunnen} (can) & \textbf{mogen} (may) & \textbf{willen} (want) & \textbf{moeten} (must) & \textbf{zullen} (shall)\\\midrule
+ik & kan & mag & wil & moet & zal\\
+jij & kunt / kan & mag & wilt / wil & moet & zult / zal\\
+u & kunt / kan & mag & wilt / wil & moet & zult / zal\\
+hij/zij/het & kan & mag & wil & moet & zal\\
+plural & kunnen & mogen & willen & moeten & zullen\\\bottomrule
+\end{tabular}
+\end{center}
+With \nl{jij} after the verb: \nl{ben je, heb je, ga je, kun je / kan je, wil je}.
+\begin{nuance}
+\nl{je kunt} and \nl{je kan} are both standard; the first is a little more formal. \nl{u heeft} and \nl{u hebt} are both correct.
+\end{nuance}
+
+\section{What the present tense covers}
+The Dutch present also covers English ``I am working'' and often the future: \nl{Ik werk vandaag} = I work / am working today; \nl{Ik kom morgen} = I'll come tomorrow.
+
+\section{High-frequency verbs to memorise}
+\nl{werken} (work), \nl{wonen} (live, reside), \nl{maken} (make), \nl{lopen} (walk), \nl{eten} (eat), \nl{drinken} (drink), \nl{slapen} (sleep), \nl{lezen} (read), \nl{schrijven} (write), \nl{spreken} (speak), \nl{praten} (talk), \nl{kopen} (buy), \nl{betalen} (pay), \nl{zoeken} (look for), \nl{vinden} (find, think), \nl{geven} (give), \nl{nemen} (take), \nl{denken} (think), \nl{weten} (know a fact), \nl{kennen} (be acquainted with), \nl{leren} (learn; teach), \nl{blijven} (stay), \nl{beginnen} (start), \nl{helpen} (help), \nl{vragen} (ask), \nl{zeggen} (say), \nl{luisteren} (listen), \nl{kijken} (look), \nl{fietsen} (cycle), \nl{koken} (cook).
+
+\begin{drill}{4.1 Conjugate (regular and spelling changes)}
+Give the present-tense form.
+\begin{multicols}{2}
+\begin{enumerate}
+\item ik + \nl{werken}
+\item jij + \nl{wonen}
+\item hij + \nl{maken}
+\item wij + \nl{lopen}
+\item hij + \nl{zitten}
+\item ik + \nl{eten}
+\item zij (they) + \nl{leven}
+\item hij + \nl{reizen}
+\item zij (she) + \nl{lezen}
+\item ik + \nl{schrijven}
+\item hij + \nl{worden}
+\item ik + \nl{vinden}
+\item jullie + \nl{praten}
+\item u + \nl{zeggen}
+\item zij (they) + \nl{werken}
+\item wij + \nl{zitten}
+\item ik + \nl{reizen}
+\item jij + \nl{worden}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{4.2 Conjugate (irregular)}
+Give the present-tense form.
+\begin{multicols}{2}
+\begin{enumerate}
+\item ik + \nl{zijn}
+\item hij + \nl{zijn}
+\item wij + \nl{zijn}
+\item jij + \nl{hebben}
+\item hij + \nl{hebben}
+\item ik + \nl{gaan}
+\item zij (she) + \nl{gaan}
+\item hij + \nl{doen}
+\item wij + \nl{doen}
+\item ik + \nl{kunnen}
+\item jullie + \nl{kunnen}
+\item hij + \nl{willen}
+\item wij + \nl{willen}
+\item jij + \nl{zijn}
+\item ik + \nl{hebben}
+\item jullie + \nl{gaan}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{4.3 Stem only}
+Give the ik-form.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{lopen}
+\item \nl{leven}
+\item \nl{reizen}
+\item \nl{pakken}
+\item \nl{schrijven}
+\item \nl{lezen}
+\item \nl{zeggen}
+\item \nl{geloven}
+\item \nl{verliezen}
+\item \nl{praten}
+\item \nl{staan}
+\item \nl{sluiten}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{4.4 Disappearing t}
+Turn each statement into a yes/no question.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Je woont hier.}
+\item \nl{Hij woont hier.}
+\item \nl{U spreekt Engels.}
+\item \nl{Je wordt dokter.}
+\item \nl{Je broer wordt dokter.}
+\item \nl{Je vindt het leuk.}
+\item \nl{Je hebt tijd.}
+\item \nl{Je bent moe.}
+\item \nl{Jullie zijn klaar.}
+\item \nl{Je kunt zwemmen.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{4.5 Spot the error}
+Each sentence has one mistake. Correct it.
+\begin{enumerate}
+\item \nl{Hij werk in Gent.}
+\item \nl{Ik woont in Luik.}
+\item \nl{Werkt je morgen?}
+\item \nl{Wij is thuis.}
+\item \nl{Zij heeft twee katten.} (they)
+\item \nl{Ik leez een boek.}
+\item \nl{Hij zitt op een stoel.}
+\item \nl{Hij word boos.}
+\end{enumerate}
+\end{drill}
+
+\chapter{Nouns: de, het, plurals and diminutives}
+\section{Gender and articles}
+\begin{term}{Noun, article, gender}\label{term:13}
+A \textbf{noun} names a person, thing or idea. An \textbf{article} introduces it (the, a). \textbf{Grammatical gender} is a noun class that controls which forms go with it; it need not match biological sex.
+\end{term}
+\begin{rulebox}{Articles}
+Definite: \nl{de} (common gender, about three quarters of nouns) or \nl{het} (neuter). Indefinite: \nl{een} for both. \textbf{All plurals take \nl{de}}. No plural indefinite article: \nl{een boek} $\to$ \nl{boeken}.
+\end{rulebox}
+\begin{compare}{typical de-words and het-words}
+
+\begin{tabularx}{\linewidth}{XX}
+\textbf{Usually de} & \textbf{Usually het}\\\midrule
+People: \nl{de man, de dokter} & All diminutives: \nl{het meisje, het huisje}\\
+Fruit, trees, plants: \nl{de appel, de boom} & Languages, metals: \nl{het Frans, het goud}\\
+Endings \nl{-ing, -heid, -tie, -teit, -ij}: \nl{de woning, de vrijheid} & Endings \nl{-um, -ment, -sel} (mostly): \nl{het museum, het moment}\\
+Numbers and letters: \nl{de drie, de a} & Infinitives as nouns: \nl{het eten}\\
+Most rivers and mountains & Two-syllable words with \nl{be-, ge-, ver-, ont-} (often): \nl{het gevoel, het verhaal}\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+These are tendencies, apart from diminutives. \nl{de vergadering} begins with \nl{ver-} but its \nl{-ing} ending wins; \nl{het kind} and \nl{het meisje} are people yet neuter. Learn every noun \textbf{with its article}. Some nouns allow both (\nl{de/het idee}; \nl{de/het soort}), and a few change meaning: \nl{het bal} (dance) vs \nl{de bal} (ball); \nl{het pad} (path) vs \nl{de pad} (toad).
+\end{nuance}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small},>=Stealth]
+\node (q1) at (0,0) {Plural?}; \node (d1) at (4,0) {\textbf{de}};
+\node (q2) at (0,-1.5) {Diminutive (-je)?}; \node (h1) at (4,-1.5) {\textbf{het}};
+\node (q3) at (0,-3) {Ends -ing, -heid, -tie, -teit, -ij, or a person?}; \node (d2) at (7,-3) {\textbf{de} (check exceptions)};
+\node (q4) at (0,-4.5) {Look it up and memorise (guess \textbf{de})};
+\draw[->] (q1)--node[draw=none,above]{yes}(d1); \draw[->] (q1)--node[draw=none,right]{no}(q2);
+\draw[->] (q2)--node[draw=none,above]{yes}(h1); \draw[->] (q2)--node[draw=none,right]{no}(q3);
+\draw[->] (q3)--node[draw=none,above]{yes}(d2); \draw[->] (q3)--node[draw=none,right]{no}(q4);
+\end{tikzpicture}
+\end{center}
+
+\section{Starter nouns with their article}
+\textbf{de:} tafel, stoel, deur, fiets, auto, trein, stad, straat, school, winkel, man, vrouw, hond, kat, dag, week, maand, telefoon, computer, keuken, kamer, taal.\\
+\textbf{het:} huis, boek, kind, meisje, water, brood, bed, raam, jaar, uur, woord, werk, geld, station, land, ei, glas, bord, ziekenhuis, kantoor, bier, weer.
+
+\section{Plurals}
+
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Ending} & \textbf{When} & \textbf{Examples}\\\midrule
+-en & the default & boek$\to$boeken, fiets$\to$fietsen\\
+-s & after unstressed -el, -em, -en, -er, -je; many loanwords & tafels, bodems, jongens, kamers, meisjes, films\\
+-'s & after a, i, o, u, y (keeps the vowel long) & auto's, foto's, taxi's, baby's\\
+-eren & a small closed group & kinderen, eieren, liederen, bladeren\\
+vowel change & a few & dag$\to$dagen, weg$\to$wegen, stad$\to$steden, schip$\to$schepen, lid$\to$leden\\\bottomrule
+\end{tabularx}
+
+\begin{nuance}
+Some words allow both \nl{-s} and \nl{-en} (\nl{appels / appelen}; \nl{-s} is usual in speech). \nl{blad} has two plurals: \nl{bladeren} (leaves) and \nl{bladen} (sheets, magazines). Vowel change in \nl{dag $\to$ dagen} is a short vowel becoming long with no spelling change.
+\end{nuance}
+
+\section{Diminutives}
+\begin{term}{Diminutive}\label{term:14}
+A form meaning ``small'' or adding affection, casualness or downplaying. Dutch uses it far more than English: \nl{een biertje} is simply ``a beer''.
+\end{term}
+
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Suffix} & \textbf{Typical base} & \textbf{Examples}\\\midrule
+-je & most consonants & huisje, boekje, kopje\\
+-tje & long vowel or diphthong; long vowel/schwa + l, n, r & stoeltje, deurtje, tuintje, autootje\\
+-etje & short vowel + l, m, n, ng, r & balletje, mannetje, ringetje, karretje\\
+-pje & long vowel, schwa or l/r + m & boompje, bodempje, armpje\\
+-kje & unstressed -ing & koninkje, woninkje\\\bottomrule
+\end{tabularx}
+
+Some lengthen the vowel: \nl{glas $\to$ glaasje, blad $\to$ blaadje, pad $\to$ paadje}. All diminutives are \nl{het} words with plural in \nl{-s}.
+\begin{nuance}
+Diminutives also soften: \nl{een probleempje} may be a real problem said politely. Overusing them can sound childish or dismissive.
+\end{nuance}
+
+\begin{drill}{5.1 de or het?}
+Add the article (singular).
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{huis}
+\item \nl{tafel}
+\item \nl{meisje}
+\item \nl{woning}
+\item \nl{boek}
+\item \nl{vrijheid}
+\item \nl{museum}
+\item \nl{fiets}
+\item \nl{kind}
+\item \nl{politie}
+\item \nl{huisje}
+\item \nl{huizen}
+\item \nl{water}
+\item \nl{universiteit}
+\item \nl{moment}
+\item \nl{dokter}
+\item \nl{Nederlands}
+\item \nl{bakkerij}
+\item \nl{gevoel}
+\item \nl{kinderen}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{5.2 Plurals}
+Give the plural.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{de tafel}
+\item \nl{het meisje}
+\item \nl{de foto}
+\item \nl{het kind}
+\item \nl{het ei}
+\item \nl{de stad}
+\item \nl{het schip}
+\item \nl{de dag}
+\item \nl{de jongen}
+\item \nl{de kamer}
+\item \nl{het glas}
+\item \nl{de auto}
+\item \nl{het woord}
+\item \nl{de brief}
+\item \nl{de appel}
+\item \nl{het lid}
+\item \nl{de baby}
+\item \nl{het station}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{5.3 Diminutives}
+Make the diminutive.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{huis}
+\item \nl{boek}
+\item \nl{stoel}
+\item \nl{bal}
+\item \nl{man}
+\item \nl{boom}
+\item \nl{koning}
+\item \nl{glas}
+\item \nl{auto}
+\item \nl{deur}
+\item \nl{ring}
+\item \nl{arm}
+\item \nl{tuin}
+\item \nl{kop}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\chapter{Word order, questions and negation}
+\section{Main clauses: verb second}
+\begin{term}{Clause, V2, inversion}\label{term:15}
+A \textbf{clause} is a unit with its own subject and verb. \textbf{V2} (verb-second): in a main statement the finite verb is the second element. \textbf{Inversion}: the subject follows the verb because something else came first.
+\end{term}
+\begin{rulebox}{V2}
+The finite verb is in slot 2. Slot 1 may be the subject, a time, a place or an object. Any other verb forms go to the \textbf{end}.
+\end{rulebox}
+\begin{center}
+\begin{tikzpicture}[b/.style={draw,minimum height=8mm,minimum width=25mm,font=\small},v/.style={b,fill=black!12,font=\small\bfseries}]
+\foreach \y/\a/\b/\c/\d in {0/Ik/werk/vandaag thuis/{},-1/Vandaag/werk/ik thuis/{},-2/Vandaag/wil/ik thuis/werken}{
+\node[b] at (0,\y) {\a}; \node[v] at (2.7,\y) {\b}; \node[b,minimum width=35mm] at (5.95,\y) {\c}; \node[v] at (9.2,\y) {\d};}
+\node[font=\footnotesize] at (0,0.8) {slot 1}; \node[font=\footnotesize] at (2.7,0.8) {finite verb}; \node[font=\footnotesize] at (5.95,0.8) {middle field}; \node[font=\footnotesize] at (9.2,0.8) {end};
+\end{tikzpicture}
+\end{center}
+\begin{term}{Verbal brace (tangconstructie)}\label{term:16}
+The finite verb and the other verb parts surround the middle of the sentence like pincers: \nl{Ik \textbf{wil} morgen met Jan in Gent \textbf{eten}.} Listen to the end before deciding what the sentence means.
+\end{term}
+\begin{pitfall}
+English and French put a time phrase first without moving the subject. Dutch cannot: \nl{*Morgen ik werk} is wrong; say \nl{Morgen werk ik}. (The asterisk marks a wrong sentence.) \nl{en, maar, of, want} and an interjection such as \nl{ja} do not count as slot 1: \nl{Maar ik werk niet}.
+\end{pitfall}
+
+\section{Questions}
+\textbf{Yes/no}: verb first: \nl{Kom je morgen?} \textbf{Open}: question word, then verb: \nl{Waar woon je?}
+
+Question words: \nl{wie} (who), \nl{wat} (what), \nl{waar} (where), \nl{wanneer} (when), \nl{waarom} (why), \nl{hoe} (how), \nl{hoeveel} (how much/many), \nl{welk(e)} (which), \nl{waarheen} (where to), \nl{waarvandaan} (from where).
+\begin{pitfall}
+\nl{wie} means \emph{who} and \nl{hoe} means \emph{how}: the reverse of what English eyes expect.
+\end{pitfall}
+
+\section{Order inside the middle field}
+The neutral tendency is \textbf{time -- manner -- place}: \nl{Ik ga \underline{morgen} \underline{met de trein} \underline{naar Gent}.} Known, short items (pronouns) come early; new information tends to come late. An indirect object precedes a noun direct object (\nl{Ik geef Jan het boek}), but with two pronouns the direct object comes first (\nl{Ik geef het hem}).
+\begin{nuance}
+This is a preference, not a law. Moving an element to slot 1 or later changes emphasis while staying grammatical.
+\end{nuance}
+
+\section{Negation: niet or geen}
+\begin{rulebox}{Choose}
+\nl{geen} negates a noun that would have \nl{een} or no article: \nl{Ik heb een auto} $\to$ \nl{Ik heb geen auto}. \nl{niet} negates everything else: verbs, adjectives, definite nouns, names, adverbs.
+\end{rulebox}
+\begin{rulebox}{Where niet goes}
+\nl{niet} goes late: after definite objects and most time expressions, but \textbf{before} a predicate adjective, a prepositional or place phrase, and verb parts at the end.\\
+\nl{Ik zie hem niet. / Het is niet duur. / Ik woon niet in Gent. / Ik kan niet komen.}
+\end{rulebox}
+\begin{compare}{niet and geen}
+
+\begin{tabularx}{\linewidth}{XX}
+\nl{Ik drink geen koffie.} & I don't drink coffee (coffee in general).\\
+\nl{Ik drink de koffie niet.} & I'm not drinking the coffee (that one).\\
+\nl{Hij is geen dokter.} & He is not a doctor.\\
+\nl{Hij is niet de dokter.} & He is not the doctor.\\
+\end{tabularx}
+\end{compare}
+Related: \nl{nooit} (never), \nl{niemand} (nobody), \nl{niets} (nothing), \nl{nergens} (nowhere), \nl{nog niet} (not yet), \nl{niet meer} (no longer), \nl{nog geen}, \nl{geen \dots\ meer}. To contradict a negative question, answer \nl{Jawel} (like French \emph{si}).
+
+\begin{drill}{6.1 Invert it}
+Start the sentence with the word in brackets.
+\begin{enumerate}
+\item \nl{Ik werk thuis.} (vandaag)
+\item \nl{Hij komt om acht uur.} (morgen)
+\item \nl{Wij eten vis.} (vanavond)
+\item \nl{Je gaat naar school.} (nu)
+\item \nl{Zij kunnen niet komen.} (helaas)
+\item \nl{Ik lees de krant.} (soms)
+\item \nl{Het regent vaak.} (in Nederland)
+\item \nl{Ik wil Nederlands leren.} (dit jaar)
+\end{enumerate}
+\end{drill}
+\begin{drill}{6.2 Unscramble}
+Build a correct sentence, starting with the first word given.
+\begin{enumerate}
+\item Morgen / ik / gaan / naar / Brussel
+\item Ik / met de fiets / elke dag / naar mijn werk / gaan
+\item Waarom / je / Nederlands / leren
+\item Zij (she) / een boek / in de tuin / lezen
+\item Om zeven uur / wij / eten
+\item Kunnen / je / mij / helpen (question)
+\item Hij / zijn moeder / bloemen / geven
+\end{enumerate}
+\end{drill}
+\begin{drill}{6.3 niet or geen}
+Make each sentence negative.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik heb een fiets.}
+\item \nl{Ik heb de sleutel.}
+\item \nl{Het is koud.}
+\item \nl{Zij woont in Leiden.}
+\item \nl{Wij hebben tijd.}
+\item \nl{Hij kan zwemmen.}
+\item \nl{Er zijn problemen.}
+\item \nl{Ik ken Jan.}
+\item \nl{Dat is een goed idee.}
+\item \nl{Ik begrijp het.}
+\item \nl{Ze drinkt melk.}
+\item \nl{Dit is mijn jas.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{6.4 Ask the question}
+The answer is given. Ask for the underlined part.
+\begin{enumerate}
+\item \nl{Ik woon \underline{in Delft}.}
+\item \nl{Ik kom \underline{morgen}.}
+\item \nl{\underline{Piet} belt.}
+\item \nl{Ik eet \underline{soep}.}
+\item \nl{Het gaat \underline{goed}.}
+\item \nl{Ik heb \underline{twee} katten.}
+\item \nl{Ik blijf thuis \underline{omdat ik ziek ben}.}
+\end{enumerate}
+\end{drill}
+
+\chapter{Adjectives, comparison, demonstratives and possessives}
+\section{When an adjective takes -e}
+\begin{term}{Attributive and predicative}\label{term:17}
+An \textbf{attributive} adjective stands before its noun (\nl{de rode auto}). A \textbf{predicative} one comes after a linking verb (\nl{de auto is rood}).
+\end{term}
+\begin{rulebox}{The -e rule}
+Predicative: \textbf{never} -e. Attributive: \textbf{add -e}, except before a \textbf{singular het-word} that is indefinite (\nl{een, geen, elk, ieder, veel, welk} or no article).
+\end{rulebox}
+\begin{center}
+
+\begin{tabular}{lll}
+\toprule
+ & \textbf{de-word (hond)} & \textbf{het-word (huis)}\\\midrule
+definite sg. & de grot\textbf{e} hond & het grot\textbf{e} huis\\
+indefinite sg. & een grot\textbf{e} hond & een \textbf{groot} huis\\
+plural & grot\textbf{e} honden & grot\textbf{e} huizen\\
+predicate & de hond is groot & het huis is groot\\\bottomrule
+\end{tabular}
+\end{center}
+Spelling follows the syllable rule: \nl{groot $\to$ grote, dik $\to$ dikke, lief $\to$ lieve, vies $\to$ vieze}.
+\begin{nuance}
+No \nl{-e} on material adjectives in \nl{-en} (\nl{een houten tafel}), on participles in \nl{-en} (\nl{de gebroken vaas}), or on some loans (\nl{een plastic zak, de roze jurk}). Dropping the \nl{-e} can change meaning: \nl{een grote man} (tall man) vs \nl{een groot man} (great man).
+\end{nuance}
+
+\section{Comparative and superlative}
+\begin{rulebox}{Comparison}
+Comparative: adjective + \nl{-er} (\nl{-der} after \nl{r}). Superlative: \nl{het} + adjective + \nl{-st}. ``than'' = \nl{dan}; ``as \dots\ as'' = \nl{even/net zo \dots\ als}.
+\end{rulebox}
+
+\begin{tabular}{lll}
+\toprule
+groot & groter & grootst\\
+duur & duurder & duurst\\
+dik & dikker & dikst\\
+goed & beter & best\\
+veel & meer & meest\\
+weinig & minder & minst\\
+graag & liever & liefst\\\bottomrule
+\end{tabular}
+
+
+For adjectives ending in \nl{-s} use \nl{meest}: \nl{het meest logische}.
+\begin{nuance}
+You will hear \nl{groter als}. It is widespread in speech but still marked as incorrect by many; write \nl{groter dan}.
+\end{nuance}
+\begin{compare}{graag, leuk vinden, houden van}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Form} & \textbf{Use} & \textbf{Example}\\\midrule
+verb + \nl{graag} & like doing & \nl{Ik zwem graag.}\\
+\nl{leuk/lekker vinden} & like a thing; \nl{lekker} for taste & \nl{Ik vind kaas lekker.}\\
+\nl{houden van} & love, be fond of (stronger) & \nl{Ik hou van jou.}\\
+\end{tabularx}
+\end{compare}
+
+\section{This and that}
+\begin{center}
+
+\begin{tabular}{lll}
+\toprule
+ & \textbf{de-word / plural} & \textbf{het-word}\\\midrule
+near (this) & deze & dit\\
+far (that) & die & dat\\\bottomrule
+\end{tabular}
+\end{center}
+But as a free-standing subject with \nl{zijn}, use \nl{dit/dat} for anything: \nl{Dit is mijn vader. Dat zijn mijn ouders.}
+
+\section{Possessives}
+\nl{mijn} (my), \nl{je/jouw} (your), \nl{uw} (your, formal), \nl{zijn} (his, its), \nl{haar} (her), \nl{ons/onze} (our), \nl{jullie} (your, pl.), \nl{hun} (their). \nl{ons} goes with singular het-words (\nl{ons huis}), \nl{onze} with everything else (\nl{onze tuin, onze huizen}). Possession: \nl{Jans fiets, Anna's boek} or \nl{de fiets van Jan} (the neutral choice in most cases).
+
+\begin{drill}{7.1 Add -e or not}
+Complete with the adjective in brackets.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{een \underline{\quad} auto} (nieuw)
+\item \nl{een \underline{\quad} huis} (nieuw)
+\item \nl{het \underline{\quad} huis} (oud)
+\item \nl{de auto is \underline{\quad}} (rood)
+\item \nl{\underline{\quad} boeken} (dik)
+\item \nl{geen \underline{\quad} weer} (mooi)
+\item \nl{\underline{\quad} water} (koud)
+\item \nl{\underline{\quad} melk} (warm)
+\item \nl{elk \underline{\quad} kind} (klein)
+\item \nl{mijn \underline{\quad} broer} (lief)
+\item \nl{ons \underline{\quad} huis} (groot)
+\item \nl{een \underline{\quad} tafel} (houten)
+\item \nl{die \underline{\quad} man} (vies)
+\item \nl{een \underline{\quad} meisje} (slim)
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{7.2 Compare}
+Complete.
+\begin{enumerate}
+\item Een fiets is \underline{\quad} dan een auto. (goedkoop)
+\item Antwerpen is \underline{\quad} dan Gent. (groot)
+\item Deze jas is \underline{\quad}. (duur, comparative)
+\item Dit is \underline{\quad} boek. (goed, superlative)
+\item Ik drink \underline{\quad} thee dan koffie. (graag)
+\item Zij heeft \underline{\quad} tijd dan ik. (weinig)
+\item Jan is even oud \underline{\quad} Piet.
+\item Juli is \underline{\quad} maand. (warm, superlative)
+\end{enumerate}
+\end{drill}
+\begin{drill}{7.3 deze, die, dit, dat}
+Fill in.
+\begin{enumerate}
+\item \nl{\underline{\quad} huis} (this)
+\item \nl{\underline{\quad} man} (that)
+\item \nl{\underline{\quad} kinderen} (these)
+\item \nl{\underline{\quad} raam} (that)
+\item \nl{\underline{\quad} straat} (this)
+\item \nl{\underline{\quad} zijn mijn vrienden.} (these)
+\item \nl{\underline{\quad} boeken} (those)
+\end{enumerate}
+\end{drill}
+\begin{drill}{7.4 Possessives}
+Translate.
+\begin{multicols}{2}
+\begin{enumerate}
+\item our house
+\item our garden
+\item our children
+\item her bike
+\item his mother
+\item their car
+\item your (formal) name
+\item Anna's book
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\chapter{Object pronouns, prepositions and positions}
+\section{Object pronouns}
+\begin{term}{Direct and indirect object}\label{term:18}
+The \textbf{direct object} is what is acted on; the \textbf{indirect object} is the receiver: \nl{Ik geef haar} (indirect) \nl{een boek} (direct).
+\end{term}
+\begin{center}
+
+\begin{tabular}{llll}
+\toprule
+\textbf{Subject} & \textbf{Object} & \textbf{Unstressed} & \\\midrule
+ik & mij & me & me\\
+jij & jou & je & you\\
+u & u & & you\\
+hij & hem & 'm & him, it (de-word)\\
+zij (sg.) & haar & ze (things) / 'r & her\\
+het & het & 't & it (het-word)\\
+wij & ons & & us\\
+jullie & jullie & je & you\\
+zij (pl.) & hen / hun & ze & them\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{compare}{hen, hun, ze}
+
+\begin{tabularx}{\linewidth}{lX}
+\nl{hen} & formal direct object and after a preposition: \nl{Ik zie hen. / voor hen}\\
+\nl{hun} & indirect object without preposition: \nl{Ik geef hun een tip.}; also ``their''\\
+\nl{ze} & safe everyday form for both: \nl{Ik zie ze. Ik geef ze een tip.}\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+The \nl{hen/hun} distinction is an old prescriptive rule that many natives get wrong; \nl{ze} avoids it. \nl{hun} as a subject (\nl{*hun hebben}) is heard but strongly stigmatised. A de-word object is \nl{hem} even if it is a thing: \nl{De tafel? Ik verkoop hem.}
+\end{nuance}
+
+\section{Prepositions}
+\begin{term}{Preposition}\label{term:19}
+A small word linking a noun to the rest: place, time, direction, purpose.
+\end{term}
+\begin{center}
+\begin{tikzpicture}[font=\small\itshape]
+\draw[thick] (0,0) rectangle (3,2); \node at (1.5,1) {in de doos};
+\node[draw,circle,fill=black!15] at (1.5,2.35) {}; \node at (1.5,2.8) {op};
+\node[draw,circle,fill=black!15] at (1.5,3.6) {}; \node at (2.4,3.6) {boven};
+\node[draw,circle,fill=black!15] at (1.5,-0.9) {}; \node at (2.4,-0.9) {onder};
+\node[draw,circle,fill=black!15] at (-0.5,1) {}; \node at (-0.7,0.5) {naast};
+\node[draw,circle,fill=black!15] at (4.3,0.2) {}; \node at (4.6,-0.3) {voor};
+\node[draw,circle,fill=black!15] at (4.3,1.8) {}; \node at (4.6,2.3) {achter};
+\end{tikzpicture}
+\end{center}
+\nl{tussen} (between), \nl{bij} (at, near), \nl{tegenover} (opposite), \nl{door} (through, by), \nl{over} (over, about), \nl{om} (around; at + clock), \nl{uit} (out of, from), \nl{naar} (to), \nl{van} (of, from), \nl{met} (with), \nl{zonder} (without), \nl{voor} (for, before), \nl{na} (after), \nl{tot} (until), \nl{sinds} (since), \nl{tijdens} (during).
+\begin{pitfall}
+Verbs choose their own preposition. Memorise them as units: \nl{wachten op} (wait for), \nl{denken aan} (think of), \nl{houden van}, \nl{kijken naar} (watch), \nl{luisteren naar}, \nl{vragen om} (ask for), \nl{zoeken naar}, \nl{bang zijn voor}, \nl{trots zijn op}, \nl{praten over}.
+\end{pitfall}
+\begin{compare}{naar, na, aan, te, bij}
+
+\begin{tabularx}{\linewidth}{lX}
+\nl{naar} & direction: \nl{naar Parijs}\\
+\nl{na} & after: \nl{na het eten}\\
+\nl{aan} & contact, at the side of, to (a person, with \nl{geven}): \nl{aan tafel, aan zee}\\
+\nl{bij} & near, at someone's place: \nl{bij de dokter}\\
+\nl{te} & formal ``in'' before town names (\nl{te Gent}); also in \nl{te voet, te koop}\\
+\end{tabularx}
+\end{compare}
+
+\section{Position verbs: staan, liggen, zitten, hangen}
+Dutch rarely says an object just ``is'' somewhere.
+
+\begin{tabularx}{\linewidth}{lXXl}
+\toprule
+\textbf{State} & \textbf{Idea} & \textbf{Example} & \textbf{Putting it there}\\\midrule
+staan & upright, on a base & De fles staat op tafel. & zetten\\
+liggen & flat, lying & Het boek ligt op het bed. & leggen\\
+zitten & enclosed, inside; seated & De sleutel zit in mijn zak. & stoppen, doen\\
+hangen & suspended & De jas hangt aan de kapstok. & hangen\\\bottomrule
+\end{tabularx}
+
+\begin{nuance}
+Conventions, not physics: a plate \nl{staat} on the table although it is flat (it has a ``right way up''), and a town \nl{ligt} somewhere. Learn typical pairs.
+\end{nuance}
+
+\begin{drill}{8.1 Replace with a pronoun}
+Replace the underlined words.
+\begin{enumerate}
+\item \nl{Ik zie \underline{de man}.}
+\item \nl{Ik zie \underline{de vrouw}.}
+\item \nl{Ik lees \underline{het boek}.}
+\item \nl{Ik koop \underline{de tafel}.}
+\item \nl{Ik bel \underline{mijn ouders}.}
+\item \nl{Hij helpt \underline{jou en mij}.}
+\item \nl{Dit is voor \underline{Piet}.}
+\item \nl{\underline{Anna} belt \underline{Tom}.}
+\item \nl{Geef het boek aan \underline{je zus}.}
+\item \nl{Ik geef \underline{het boek} aan \underline{Jan}.} (two pronouns)
+\end{enumerate}
+\end{drill}
+\begin{drill}{8.2 Prepositions}
+Fill in.
+\begin{enumerate}
+\item \nl{Ik wacht \underline{\quad} de bus.}
+\item \nl{Zij denkt \underline{\quad} haar vader.}
+\item \nl{Wij luisteren \underline{\quad} de radio.}
+\item \nl{De les begint \underline{\quad} negen uur.}
+\item \nl{Ik ga \underline{\quad} de dokter.} (to)
+\item \nl{Hij is bang \underline{\quad} honden.}
+\item \nl{Ik hou \underline{\quad} chocola.}
+\item \nl{Ze zijn trots \underline{\quad} hun zoon.}
+\item \nl{\underline{\quad} het eten ga ik wandelen.} (after)
+\item \nl{Ik woon hier \underline{\quad} 2020.} (since)
+\item \nl{We praten \underline{\quad} het weer.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{8.3 staan, liggen, zitten, hangen}
+Fill in the right form.
+\begin{enumerate}
+\item \nl{De fiets \underline{\quad} voor de deur.}
+\item \nl{De krant \underline{\quad} op de vloer.}
+\item \nl{Mijn geld \underline{\quad} in mijn portemonnee.}
+\item \nl{Het schilderij \underline{\quad} aan de muur.}
+\item \nl{De glazen \underline{\quad} in de kast.}
+\item \nl{Utrecht \underline{\quad} in het midden van het land.}
+\item \nl{Ik \underline{\quad} het boek op tafel.} (lay flat)
+\item \nl{Zij \underline{\quad} de vaas op de kast.} (stand up)
+\end{enumerate}
+\end{drill}
+
+\begin{takeaway}
+You can now build real sentences: conjugate (mind the \nl{-t}), learn nouns with articles, keep the verb second, choose \nl{niet/geen}, apply the adjective \nl{-e}, and use pronouns and position verbs.
+\end{takeaway}
+
+\part{Building Sentences}
+\chapter{Separable verbs, modals, imperative and the progressive}
+\section{Separable and inseparable verbs}
+\begin{term}{Prefix, particle verb}\label{term:20}
+A \textbf{prefix} is added to the front of a word and changes its meaning. A \textbf{separable} (particle) verb has a stressed prefix that splits off; an \textbf{inseparable} one has an unstressed prefix that stays.
+\end{term}
+\begin{rulebox}{Separable verbs}
+Main clause present/past: the prefix goes to the end (\nl{Ik \textbf{bel} je morgen \textbf{op}}). Infinitive: one word (\nl{Ik wil je opbellen}). With \nl{te}: \nl{op te bellen}. Participle: \nl{opgebeld}. Subordinate clause: one word (\nl{\dots dat ik je opbel}).
+\end{rulebox}
+Common separable: \nl{opstaan} (get up), \nl{aankomen} (arrive), \nl{meenemen} (take along), \nl{uitgaan} (go out), \nl{opbellen} (phone), \nl{schoonmaken} (clean), \nl{invullen} (fill in), \nl{afspreken} (arrange to meet), \nl{terugkomen} (come back), \nl{nadenken} (think it over), \nl{uitnodigen} (invite), \nl{ophalen} (pick up).
+
+Inseparable prefixes: \nl{be-, ge-, ver-, ont-, her-, er-, mis-} (mostly): \nl{begrijpen, gebruiken, vertellen, ontbijten, herhalen, ervaren}. No \nl{ge-} in the participle: \nl{begrepen, verteld}.
+\begin{nuance}
+\nl{door, over, onder, voor, om} can be either, and stress shows it: \nl{\textbf{óver}komen} (come over: \nl{ik kom over}) vs \nl{over\textbf{kó}men} (happen to: \nl{het overkomt me}). \nl{vóórkomen} (occur) vs \nl{voorkómen} (prevent).
+\end{nuance}
+
+\section{Modal verbs}
+\begin{term}{Modal verb}\label{term:21}
+A verb expressing ability, permission, obligation or wish. The main verb follows as a bare infinitive at the end.
+\end{term}
+
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Modal} & \textbf{Meaning} & \textbf{Example}\\\midrule
+kunnen & can, be able; may (possibility) & Ik kan zwemmen.\\
+mogen & be allowed to & Je mag hier niet roken.\\
+moeten & must, have to & Ik moet werken.\\
+willen & want & Ik wil slapen.\\
+zullen & shall, will (promise, proposal) & Zal ik helpen?\\
+hoeven (te) & need (only negative/limited) & Je hoeft niet te komen.\\\bottomrule
+\end{tabularx}
+
+\begin{pitfall}
+``You must not'' is \nl{Je mag niet}. \nl{Je moet niet} is at best ``you shouldn't'' (common in Flanders); ``you don't have to'' is \nl{Je hoeft niet te \dots}.
+\end{pitfall}
+\begin{nuance}
+\nl{Mag ik een koffie?} is a normal, polite order. Modals can stand without an infinitive when motion or the action is clear: \nl{Ik moet naar huis. Dat kan niet.}
+\end{nuance}
+
+\section{The imperative}
+The imperative gives orders or instructions: the stem. \nl{Kom hier! Wees stil!} (from \nl{zijn}). Formal: \nl{Komt u binnen. Gaat u zitten.} Separable: \nl{Sta op!} Soften with \nl{even, maar, eens}: \nl{Kom maar binnen.} Signs often use the infinitive: \nl{Niet roken.}
+
+\section{Saying ``I am doing''}
+\begin{compare}{four ways to mark an ongoing action}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Form} & \textbf{Nuance} & \textbf{Example}\\\midrule
+plain present & neutral, most frequent & \nl{Ik kook.}\\
+\nl{aan het} + inf. & in the middle of it & \nl{Ik ben aan het koken.}\\
+\nl{zitten/staan/liggen/lopen te} + inf. & also gives posture or setting; very idiomatic & \nl{Ik zit te lezen.}\\
+\nl{bezig met / te} & busy with, engaged & \nl{Ik ben bezig met koken.}\\
+\end{tabularx}
+\end{compare}
+\nl{lopen te} can carry irritation: \nl{Hij loopt te klagen} (he keeps moaning).
+
+\begin{drill}{9.1 Separable verbs}
+Write a main clause in the present.
+\begin{enumerate}
+\item ik / opstaan / om zeven uur
+\item de trein / aankomen / om drie uur
+\item wij / uitgaan / vanavond
+\item jij / meenemen / je paraplu (question)
+\item hij / schoonmaken / de keuken
+\item ik / uitnodigen / mijn buren
+\item u / invullen / het formulier (imperative)
+\item zij (they) / terugkomen / morgen
+\end{enumerate}
+\end{drill}
+\begin{drill}{9.2 Split or not}
+Complete with the verb in brackets.
+\begin{enumerate}
+\item \nl{Ik wil vroeg \underline{\quad}.} (opstaan)
+\item \nl{Ik \underline{\quad} vroeg \underline{\quad}.} (opstaan)
+\item \nl{Ik probeer vroeg \underline{\quad}.} (opstaan, with te)
+\item \nl{Ik \underline{\quad} het niet.} (begrijpen)
+\item \nl{Hij \underline{\quad} een verhaal.} (vertellen)
+\item \nl{Ik vergeet de vraag \underline{\quad}.} (herhalen, with te)
+\item \nl{Zij \underline{\quad} haar vriend \underline{\quad}.} (ophalen)
+\end{enumerate}
+\end{drill}
+\begin{drill}{9.3 Choose the modal}
+Translate using kunnen, mogen, moeten, willen or hoeven.
+\begin{multicols}{2}
+\begin{enumerate}
+\item I can't come.
+\item You may not park here.
+\item You don't have to pay.
+\item We must leave now.
+\item Does she want to dance?
+\item May I come in?
+\item Shall I open the window?
+\item Can you help me? (formal)
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{9.4 Imperative and progressive}
+Translate.
+\begin{enumerate}
+\item Come in! (informal, softened)
+\item Sit down. (formal)
+\item Be quiet!
+\item I am cooking. (aan het)
+\item They are waiting. (staan te)
+\item He is reading in bed. (liggen te)
+\end{enumerate}
+\end{drill}
+
+\chapter{Talking about the past}
+\section{Two main past tenses}
+\begin{term}{Perfect, imperfect, participle, auxiliary}\label{term:22}
+The \textbf{perfect} (\nl{voltooid tegenwoordige tijd}) = auxiliary \nl{hebben/zijn} + past participle. The \textbf{simple past} or \textbf{imperfect} (\nl{onvoltooid verleden tijd}) is one verb form. A \textbf{past participle} is the form in ``I have \emph{worked}''. An \textbf{auxiliary} is a helper verb.
+\end{term}
+\begin{term}{Weak and strong verbs}\label{term:23}
+\textbf{Weak} (regular) verbs add \nl{-te/-de}. \textbf{Strong} verbs change their vowel (\nl{drink, dronk, gedronken}). \textbf{Mixed} or irregular verbs do a bit of each.
+\end{term}
+
+\section{Weak verbs and 't kofschip}
+\begin{rulebox}{'t kofschip}
+Take the infinitive minus \nl{-en}. If it ends in one of the consonants of \nl{'t \textbf{k}o\textbf{f}s\textbf{ch}i\textbf{p}} (t, k, f, s, ch, p, and also x), use \textbf{-te(n)} and participle \textbf{-t}. Otherwise \textbf{-de(n)} and \textbf{-d}. Spelling of the stem stays as in the present.
+\end{rulebox}
+\begin{center}
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small},>=Stealth]
+\node (a) at (0,0) {infinitive $-$ en: last consonant?};
+\node (b) at (-4,-1.8) {in t, k, f, s, ch, p\\ \textit{werk-en}: \textbf{werkte, gewerkt}};
+\node (c) at (4,-1.8) {anything else\\ \textit{woon-en}: \textbf{woonde, gewoond}};
+\draw[->] (a)--(b); \draw[->] (a)--(c);
+\end{tikzpicture}
+\end{center}
+\begin{pitfall}
+Check the letter \emph{before} v$\to$f and z$\to$s: \nl{leven} has v, so \nl{leefde, geleefd}; \nl{reizen} has z, so \nl{reisde, gereisd}.
+\end{pitfall}
+Participle: \nl{ge-} + stem + \nl{t/d}. No double ending: \nl{praten $\to$ gepraat}. Separable: \nl{opgebeld}. Inseparable: \nl{betaald, verteld}.
+
+Simple past has only two forms: singular \nl{werkte}, plural \nl{werkten}.
+
+\section{hebben or zijn?}
+\begin{rulebox}{Auxiliary}
+Most verbs take \nl{hebben}. Use \nl{zijn} for a \textbf{change of place or state}: \nl{gaan, komen, worden, vertrekken, aankomen, vallen, sterven, groeien, gebeuren}, and also \nl{zijn, blijven, beginnen, stoppen}.
+\end{rulebox}
+\begin{compare}{motion verbs can take both}
+
+\begin{tabularx}{\linewidth}{XX}
+\nl{Ik heb een uur gefietst.} & the activity itself $\to$ hebben\\
+\nl{Ik ben naar Gouda gefietst.} & a destination $\to$ zijn\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+\nl{Ik ben het vergeten} (it has slipped my mind) is the usual form; \nl{Ik heb mijn sleutels vergeten} (left them behind) is also used. \nl{beginnen} and \nl{stoppen} take \nl{zijn} where English suggests ``have''.
+\end{nuance}
+
+\section{Strong and irregular verbs}
+The vowel patterns repeat, so learn them in families.
+
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Pattern} & \textbf{Examples}\\\midrule
+ij -- ee -- e & schrijven, schreef, geschreven; blijven; krijgen; kijken\\
+ui/ie -- oo -- o & sluiten, sloot, gesloten; kiezen, koos, gekozen\\
+i -- o -- o & drinken, dronk, gedronken; zingen; vinden; beginnen\\
+e -- o -- o & helpen, hielp, geholpen (mixed); trekken, trok, getrokken\\
+e/ee -- a -- o/e & nemen, nam, genomen; spreken, sprak, gesproken\\
+e -- a -- e & geven, gaf, gegeven; lezen, las, gelezen; eten, at, gegeten\\
+a -- oe -- a & dragen, droeg, gedragen; varen, voer, gevaren\\\bottomrule
+\end{tabularx}
+
+The full list is in Appendix~\ref{app:verbs}.
+
+\section{Perfect or simple past?}
+\begin{compare}{choosing the past tense}
+
+\begin{tabularx}{\linewidth}{XX}
+\textbf{Perfect} & \textbf{Simple past}\\\midrule
+A completed event seen from now; conversation openers & Narrating a sequence; description and habits in the past\\
+\nl{Ik heb gisteren gewerkt.} & \nl{Vroeger werkte ik in een café.}\\
+Pro: very common in speech & Pro: compact for stories\\
+Con: heavy in long narratives & Con: sounds literary for some one-off events\\
+\end{tabularx}
+\end{compare}
+A typical story starts in the perfect and continues in the simple past: \nl{Ik ben naar Parijs geweest. Het regende en alles was duur.}
+\begin{nuance}
+Unlike English, Dutch freely uses the perfect with a finished time: \nl{Gisteren heb ik hem gezien.}
+\end{nuance}
+
+\section{The pluperfect}
+``Had done'': \nl{had/was} + participle: \nl{Toen ik aankwam, was de trein al vertrokken.}
+
+\begin{drill}{10.1 Past participles}
+Give the perfect for hij (auxiliary + participle). Watch 't kofschip.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{werken}
+\item \nl{wonen}
+\item \nl{maken}
+\item \nl{leven}
+\item \nl{reizen}
+\item \nl{fietsen}
+\item \nl{koken}
+\item \nl{lachen}
+\item \nl{horen}
+\item \nl{stoppen}
+\item \nl{praten}
+\item \nl{antwoorden}
+\item \nl{spelen}
+\item \nl{hopen}
+\item \nl{missen}
+\item \nl{verhuizen}
+\item \nl{betalen}
+\item \nl{vertellen}
+\item \nl{opbellen}
+\item \nl{schoonmaken}
+\item \nl{geloven}
+\item \nl{dansen}
+\item \nl{eten}
+\item \nl{drinken}
+\item \nl{lezen}
+\item \nl{schrijven}
+\item \nl{komen}
+\item \nl{gaan}
+\item \nl{zien}
+\item \nl{doen}
+\item \nl{nemen}
+\item \nl{geven}
+\item \nl{slapen}
+\item \nl{blijven}
+\item \nl{kopen}
+\item \nl{denken}
+\item \nl{brengen}
+\item \nl{aankomen}
+\item \nl{begrijpen}
+\item \nl{zijn}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{10.2 Simple past}
+Give singular and plural.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{werken}
+\item \nl{wonen}
+\item \nl{maken}
+\item \nl{leven}
+\item \nl{reizen}
+\item \nl{fietsen}
+\item \nl{koken}
+\item \nl{lachen}
+\item \nl{horen}
+\item \nl{stoppen}
+\item \nl{praten}
+\item \nl{antwoorden}
+\item \nl{spelen}
+\item \nl{hopen}
+\item \nl{missen}
+\item \nl{verhuizen}
+\item \nl{betalen}
+\item \nl{vertellen}
+\item \nl{opbellen}
+\item \nl{schoonmaken}
+\item \nl{geloven}
+\item \nl{dansen}
+\item \nl{eten}
+\item \nl{drinken}
+\item \nl{geven}
+\item \nl{nemen}
+\item \nl{spreken}
+\item \nl{komen}
+\item \nl{gaan}
+\item \nl{staan}
+\item \nl{zien}
+\item \nl{kijken}
+\item \nl{blijven}
+\item \nl{schrijven}
+\item \nl{vinden}
+\item \nl{kopen}
+\item \nl{brengen}
+\item \nl{vallen}
+\item \nl{slapen}
+\item \nl{zeggen}
+\item \nl{vragen}
+\item \nl{houden}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{10.3 hebben or zijn}
+Put into the perfect.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik werk.}
+\item \nl{Zij komt.}
+\item \nl{Wij gaan naar huis.}
+\item \nl{Hij wordt ziek.}
+\item \nl{Ik eet soep.}
+\item \nl{Het gebeurt snel.}
+\item \nl{Jullie blijven lang.}
+\item \nl{De les begint.}
+\item \nl{Ik zwem een uur.}
+\item \nl{Ik zwem naar de overkant.}
+\item \nl{Ze belt me op.}
+\item \nl{De trein vertrekt.}
+\item \nl{Ik betaal de rekening.}
+\item \nl{Hij staat vroeg op.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{10.4 Tell the story}
+Rewrite in the simple past.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik woon in Breda.}
+\item \nl{Het regent.}
+\item \nl{Wij zijn moe.}
+\item \nl{Hij heeft honger.}
+\item \nl{Ze gaat naar school.}
+\item \nl{Ik kan niet slapen.}
+\item \nl{Jullie drinken thee.}
+\item \nl{Ik lees veel.}
+\item \nl{De kinderen spelen buiten.}
+\item \nl{Hij moet werken.}
+\item \nl{Ik weet het niet.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{10.5 Already done}
+Use the pluperfect: ``When X, Y had already \dots''
+\begin{multicols}{2}
+\begin{enumerate}
+\item de film / beginnen
+\item ik / eten
+\item zij (they) / vertrekken
+\item hij / het boek / lezen
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\chapter{Future, conditional and wishes}
+\section{Talking about the future}
+\begin{compare}{three ways to express the future}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Form} & \textbf{Use} & \textbf{Example}\\\midrule
+present + time & scheduled or clear from context (very common) & \nl{Ik kom morgen.}\\
+\nl{gaan} + inf. & intention, something about to happen & \nl{Ik ga verhuizen.}\\
+\nl{zullen} + inf. & promise, prediction, proposal, probability; formal & \nl{Ik zal je helpen.}\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+English speakers overuse \nl{zullen}. \nl{Hij zal wel thuis zijn} does not mean the future; it means ``he is probably at home''.
+\end{nuance}
+The future perfect: \nl{Morgen zal ik het gedaan hebben} (more often simply \nl{Morgen heb ik het gedaan}).
+
+\section{The conditional with zou}
+\begin{term}{Conditional}\label{term:24}
+A form for hypothetical situations, politeness and reported uncertainty: English ``would''.
+\end{term}
+\nl{zou} (sg.), \nl{zouden} (pl.) + infinitive.
+\begin{itemize}
+\item Hypothesis: \nl{Als ik rijk was, zou ik reizen.}
+\item Politeness: \nl{Zou u mij kunnen helpen?}
+\item Advice: \nl{Je zou meer moeten slapen.}
+\item Wish: \nl{Ik zou graag een tafel reserveren.}
+\item Hearsay: \nl{De minister zou ziek zijn.} (reportedly)
+\end{itemize}
+In spoken Dutch the simple past can replace \nl{zou}: \nl{Als ik tijd had, kwam ik.} For the unreal past use the pluperfect: \nl{Als ik het geweten had, was ik gekomen.}
+
+\begin{compare}{polite requests, from blunt to very polite}
+\nl{Geef me water.} $<$ \nl{Mag ik water?} $<$ \nl{Kunt u mij water geven?} $<$ \nl{Zou u mij misschien wat water kunnen geven?}\\
+Longer is politer but can sound stiff in a café; \nl{Mag ik \dots?} is usually ideal.
+\end{compare}
+
+\begin{drill}{11.1 Future}
+Translate using the form in brackets.
+\begin{enumerate}
+\item I'm going to cook. (gaan)
+\item I will call you, I promise. (zullen)
+\item The train leaves at six. (present)
+\item It's going to rain. (gaan)
+\item Shall we dance? (zullen)
+\item She's probably tired. (zullen wel)
+\end{enumerate}
+\end{drill}
+\begin{drill}{11.2 Hypotheses}
+Complete: ``Als ik \dots, zou ik \dots''
+\begin{enumerate}
+\item If I had time, I would read more.
+\item If I were you, I would stay.
+\item If he lived here, he would cycle.
+\item If we had money, we would buy a house.
+\item If I had known it, I would have called.
+\end{enumerate}
+\end{drill}
+\begin{drill}{11.3 Make it polite}
+Rewrite with zou.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Kun je het raam sluiten?}
+\item \nl{Ik wil een kaartje.}
+\item \nl{Help me.}
+\item \nl{Je moet rusten.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\chapter{Linking clauses: conjunctions and subordinate order}
+\section{Coordination and subordination}
+\begin{term}{Coordinating and subordinating conjunctions}\label{term:25}
+A \textbf{coordinating} conjunction joins two equal main clauses. A \textbf{subordinating} one introduces a \textbf{subordinate clause}, which cannot stand alone.
+\end{term}
+\begin{rulebox}{Two word orders}
+Coordinators \nl{en, maar, of, want, dus}: normal main-clause order.\\
+Subordinators (\nl{dat, omdat, als, toen, terwijl, hoewel, voordat, nadat, zodat, tot, sinds, zodra, of} ``whether''): \textbf{all verbs to the end}.
+\end{rulebox}
+\begin{example}{step by step}
+\nl{Hij blijft thuis. Hij \textbf{is} ziek.}\\
+$\to$ \nl{Hij blijft thuis, want hij \textbf{is} ziek.}\\
+$\to$ \nl{Hij blijft thuis, omdat hij ziek \textbf{is}.}\\
+$\to$ Subordinate first, then the main verb comes immediately (the whole clause is slot 1): \nl{Omdat hij ziek is, \textbf{blijft} hij thuis.}
+\end{example}
+Separable verbs rejoin: \nl{\dots omdat ik vroeg opsta.}
+
+\section{Order in the verb cluster}
+\begin{term}{Red and green order}\label{term:26}
+With auxiliary + participle at the end, both \nl{dat hij het \textbf{heeft gedaan}} (``red'' order) and \nl{dat hij het \textbf{gedaan heeft}} (``green'' order) are correct.
+\end{term}
+\begin{nuance}
+Green order is a bit more common in Belgium and in the north-east of the Netherlands; red order is common in writing. With modal + infinitive the modal normally comes first: \nl{dat ik moet werken}.
+\end{nuance}
+
+\section{Confusable conjunctions}
+\begin{compare}{omdat, want, doordat}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Word} & \textbf{Nuance} & \textbf{Order}\\\midrule
+omdat & reason, motive; can answer ``why?'' & subordinate\\
+want & justification added afterwards; cannot start an answer & main\\
+doordat & physical or involuntary cause & subordinate\\
+\end{tabularx}
+\end{compare}
+\begin{compare}{als, wanneer, toen}
+
+\begin{tabularx}{\linewidth}{lX}
+als & if; when (present, future, repeated): \nl{Als het regent, neem ik de bus.}\\
+wanneer & when (questions; slightly formal in clauses)\\
+toen & when, one moment or period in the \textbf{past}: \nl{Toen ik klein was, \dots}\\
+\end{tabularx}
+\end{compare}
+\begin{compare}{so, therefore, so that}
+\nl{dus} (so; main order or inversion), \nl{daarom} (that's why; adverb, causes inversion: \nl{Daarom blijf ik}), \nl{zodat} (so that; subordinate).
+\end{compare}
+\begin{term}{Conjunctive adverb}\label{term:27}
+An adverb that links sentences but occupies slot 1 and so causes inversion: \nl{daarom, toch, daarna, echter, bovendien, dan, anders}.
+\end{term}
+
+\section{Indirect speech and questions}
+\nl{Hij zegt: ``Ik ben moe.''} $\to$ \nl{Hij zegt dat hij moe is.} Yes/no questions take \nl{of}: \nl{Ze vraagt of je komt.} Open questions keep the question word: \nl{Ik weet niet waar hij woont.}
+
+\begin{drill}{12.1 Join with the conjunction}
+Watch the word order.
+\begin{enumerate}
+\item \nl{Ik blijf thuis. Het regent.} (omdat)
+\item \nl{Ik blijf thuis. Het regent.} (want)
+\item \nl{Ik denk. Hij komt morgen.} (dat)
+\item \nl{Ze werkt. Hij slaapt.} (terwijl)
+\item \nl{Hij gaat uit. Hij is moe.} (hoewel)
+\item \nl{Ik was klein. Ik woonde in Luik.} (toen, start with it)
+\item \nl{Je hebt tijd. Bel me.} (als, start with it)
+\item \nl{Ik eet. Ik ga weg.} (voordat)
+\item \nl{Ik spreek langzaam. Je begrijpt me.} (zodat)
+\item \nl{Hij heeft gebeld. Ik weet het.} (dat)
+\item \nl{Ze is ziek. Ze komt niet.} (dus)
+\item \nl{Ze is ziek. Ze komt niet.} (daarom)
+\end{enumerate}
+\end{drill}
+\begin{drill}{12.2 als, toen or wanneer}
+Fill in.
+\begin{enumerate}
+\item \nl{\underline{\quad} ik gisteren thuiskwam, sliep hij.}
+\item \nl{\underline{\quad} het mooi weer is, fietsen we.}
+\item \nl{\underline{\quad} begint de film?}
+\item \nl{Elke keer \underline{\quad} hij belde, was ik weg.}
+\item \nl{\underline{\quad} ik twintig was, studeerde ik.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{12.3 Report it}
+Make indirect speech.
+\begin{enumerate}
+\item \nl{Tom zegt: ``Ik heb honger.''}
+\item \nl{Ze vraagt: ``Kom je?''}
+\item \nl{Hij vraagt: ``Waar is het station?''}
+\item \nl{Lisa zegt: ``Ik kan niet slapen.''}
+\item \nl{Ik vraag me af: ``Hoe laat is het?''}
+\end{enumerate}
+\end{drill}
+
+\chapter{Relative clauses}
+\begin{term}{Relative clause, antecedent, relative pronoun}\label{term:28}
+A \textbf{relative clause} describes a noun. That noun is the \textbf{antecedent}; the word that links back is the \textbf{relative pronoun} (who, which, that). Dutch sends the verb to the end.
+\end{term}
+\begin{rulebox}{Choosing the pronoun}
+
+\begin{tabularx}{\linewidth}{lX}
+die & de-words and all plurals: \nl{de man die daar staat}\\
+dat & singular het-words: \nl{het huis dat ik koop}\\
+wat & after \nl{alles, iets, niets, veel}, a superlative used as a noun, or a whole idea: \nl{alles wat ik weet}; \nl{Hij kwam niet, wat jammer was.}\\
+prep. + wie & people: \nl{de vrouw met wie ik werk}\\
+waar + prep. & things: \nl{de stoel waarop ik zit} / \nl{waar ik op zit}\\
+waar & places: \nl{de stad waar ik woon}\\
+wiens / wier & whose (formal): \nl{de man wiens auto \dots}; speech: \nl{de man van wie de auto \dots}\\
+\end{tabularx}
+\end{rulebox}
+\begin{nuance}
+In speech many say \nl{het meisje die} or \nl{de man waar ik mee werk}. The first is informal and marked wrong in writing; the second is widely accepted. A comma changes meaning: \nl{Mijn broer, die in Gent woont, \dots} (I have one brother) vs \nl{Mijn broer die in Gent woont} (that one of my brothers).
+\end{nuance}
+\begin{drill}{13.1 die, dat, wat, wie, waar}
+Fill in.
+\begin{enumerate}
+\item \nl{De vrouw \underline{\quad} daar werkt.}
+\item \nl{Het kind \underline{\quad} huilt.}
+\item \nl{De boeken \underline{\quad} ik lees.}
+\item \nl{Alles \underline{\quad} je zegt.}
+\item \nl{De man met \underline{\quad} ik praat.}
+\item \nl{Het dorp \underline{\quad} ik geboren ben.}
+\item \nl{Iets \underline{\quad} ik niet begrijp.}
+\item \nl{Het meisje \underline{\quad} ik ken.}
+\item \nl{De pen \underline{\quad}mee ik schrijf.}
+\item \nl{Ze is geslaagd, \underline{\quad} me blij maakt.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{13.2 Combine}
+Make one sentence with a relative clause.
+\begin{enumerate}
+\item \nl{Ik heb een hond. De hond is oud.}
+\item \nl{Dit is het huis. Ik woon in het huis.}
+\item \nl{Daar is de collega. Ik heb met haar gewerkt.}
+\item \nl{Het boek is goed. Je gaf me het boek.}
+\item \nl{De film was saai. We keken naar de film.}
+\end{enumerate}
+\end{drill}
+
+\chapter{Reflexives, infinitives and verb stacks}
+\section{Reflexive verbs}
+\begin{term}{Reflexive}\label{term:29}
+The object refers back to the subject: \nl{Ik was me} (I wash myself).
+\end{term}
+Pronouns: ik \nl{me}, jij \nl{je}, u \nl{u/zich}, hij/zij \nl{zich}, wij \nl{ons}, jullie \nl{je}, zij \nl{zich}.\\
+Common: \nl{zich vergissen} (be mistaken), \nl{zich voelen} (feel), \nl{zich herinneren} (remember), \nl{zich haasten} (hurry), \nl{zich vervelen} (be bored), \nl{zich aankleden} (get dressed), \nl{zich afvragen} (wonder).
+\begin{nuance}
+\nl{zichzelf} stresses ``himself, not another'' and is used with verbs that need not be reflexive: \nl{Hij ziet zichzelf in de spiegel.} \nl{elkaar} means ``each other'': \nl{Ze helpen elkaar.}
+\end{nuance}
+
+\section{Infinitives with and without te}
+\begin{rulebox}{te or bare}
+Bare infinitive after modals, \nl{gaan, komen, blijven, zien, horen, laten}. Use \nl{te} after \nl{proberen, beginnen, vergeten, beloven, hopen, hoeven, durven} (often), and position verbs in the progressive. \nl{om \dots\ te} = in order to: \nl{Ik ga naar de winkel om brood te kopen.}
+\end{rulebox}
+\nl{laten} is versatile: let (\nl{Laat me gaan}), have something done (\nl{Ik laat mijn fiets repareren}), suggestion (\nl{Laten we gaan}).
+
+\section{The double infinitive (IPP)}
+\begin{term}{IPP: infinitivus pro participio}\label{term:30}
+In the perfect, a modal or verb like \nl{laten, zien, horen, gaan, blijven} used with another infinitive appears as an infinitive instead of a participle.
+\end{term}
+\nl{Ik heb niet kunnen komen} (not \nl{*gekund komen}). \nl{Ze is gaan zwemmen. Ik heb hem horen zingen.} In a subordinate clause: \nl{\dots omdat ik niet heb kunnen komen.}
+
+\begin{drill}{14.1 Reflexives}
+Fill in the pronoun.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik vergis \underline{\quad}.}
+\item \nl{Voel je \underline{\quad} goed?}
+\item \nl{Hij verveelt \underline{\quad}.}
+\item \nl{Wij haasten \underline{\quad}.}
+\item \nl{Ze herinneren \underline{\quad} niets.}
+\item \nl{Jullie kleden \underline{\quad} aan.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{14.2 te, om te, or nothing}
+Fill in (use -- for nothing).
+\begin{enumerate}
+\item \nl{Ik probeer \underline{\quad} slapen.}
+\item \nl{Ik wil \underline{\quad} slapen.}
+\item \nl{Ze gaat naar Gent \underline{\quad} haar oma te bezoeken.}
+\item \nl{Hij blijft \underline{\quad} praten.}
+\item \nl{Vergeet niet de deur \underline{\quad} sluiten.}
+\item \nl{Ik hoor de vogels \underline{\quad} zingen.}
+\item \nl{Je hoeft niet \underline{\quad} wachten.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{14.3 Double infinitive}
+Put into the perfect.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik wil komen.}
+\item \nl{Hij kan niet slapen.}
+\item \nl{We gaan eten.}
+\item \nl{Ik zie haar vertrekken.}
+\item \nl{Ze laat haar haar knippen.}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+
+\begin{takeaway}
+Part III gives you time and complexity: split verbs, two pasts, \nl{zou}, verb-final subordinate clauses, relative pronouns and verb stacks. The one habit that matters most: after a subordinator, hold the verb until the end.
+\end{takeaway}
+
+\part{Towards Fluency}
+\chapter{The many faces of er}
+\nl{er} is the word learners find hardest, because one short word does five jobs.
+\begin{rulebox}{Five functions}
+\begin{enumerate}
+\item \textbf{Place} (``there'', unstressed): \nl{Ik woon er al jaren.}
+\item \textbf{Existential} (``there is/are''), with an indefinite subject: \nl{Er staat een man voor de deur.}
+\item \textbf{Quantity} (``of them''): \nl{Hoeveel kinderen heb je? Ik heb er twee.}
+\item \textbf{Pronominal} (er + preposition = preposition + it/them): \nl{Ik denk eraan. Ik denk er vaak aan.}
+\item \textbf{Impersonal passive}: \nl{Er wordt hard gewerkt.}
+\end{enumerate}
+\end{rulebox}
+\begin{term}{Pronominal adverb (voornaamwoordelijk bijwoord)}\label{term:31}
+For things, Dutch replaces preposition + pronoun with \nl{er/daar/hier/waar} + preposition: not \nl{*met het} but \nl{ermee}. \nl{met} becomes \nl{mee}, \nl{tot} becomes \nl{toe}.
+\end{term}
+
+\begin{tabular}{llll}
+\toprule
+ & \textbf{neutral} & \textbf{pointing} & \textbf{question / relative}\\\midrule
+op & erop & daarop, hierop & waarop\\
+met & ermee & daarmee, hiermee & waarmee\\
+van & ervan & daarvan, hiervan & waarvan\\
+in & erin & daarin, hierin & waarin\\
+aan & eraan & daaraan, hieraan & waaraan\\
+naar & ernaar & daarnaar & waarnaar\\\bottomrule
+\end{tabular}
+
+
+The two parts often split: \nl{Daar weet ik niets van. Waar denk je aan?}
+\begin{nuance}
+For people, keep preposition + pronoun: \nl{Ik denk aan haar.} Some prepositions (\nl{zonder, tijdens}) resist this construction. One \nl{er} can do two jobs at once: in \nl{Er wordt over gepraat} it is both passive and pronominal. Yet existential and quantity \nl{er} can both appear: \nl{Er staan er drie.}
+\end{nuance}
+\begin{compare}{er, daar, hier}
+\nl{er} is weak and cannot start a sentence in the sense of place or ``of it''; use \nl{daar} for emphasis: \nl{Daar woon ik.} Existential \nl{er} \emph{can} start: \nl{Er is koffie.}
+\end{compare}
+\begin{drill}{15.1 Which er?}
+Name the function: place, existential, quantity, pronominal, passive.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Er zijn veel toeristen.}
+\item \nl{Ik heb er drie.}
+\item \nl{Ik ben er nooit geweest.}
+\item \nl{Ik wacht erop.}
+\item \nl{Er wordt gedanst.}
+\item \nl{Wil je er nog een?}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{15.2 Replace the underlined phrase}
+Use a pronominal adverb.
+\begin{enumerate}
+\item \nl{Ik schrijf \underline{met de pen}.}
+\item \nl{Ik wacht \underline{op de bus}.}
+\item \nl{Zij praat vaak \underline{over haar werk}.}
+\item \nl{Hij houdt \underline{van voetbal}.}
+\item \nl{Waar kijk je? (naar iets)}
+\item \nl{Ik denk niet \underline{aan het examen}.}
+\item \nl{Ik ben blij \underline{met dit cadeau}.} (emphatic)
+\end{enumerate}
+\end{drill}
+\begin{drill}{15.3 Translate}
+Use er.
+\begin{enumerate}
+\item There is a problem.
+\item There are two cats in the garden.
+\item I have five of them.
+\item I have been there.
+\item What are you talking about?
+\end{enumerate}
+\end{drill}
+
+\chapter{The passive and reported information}
+\begin{term}{Active and passive voice}\label{term:32}
+Active: the subject acts (\nl{De bakker bakt het brood}). Passive: the subject undergoes (\nl{Het brood wordt gebakken}). The doer, if named, follows \nl{door}.
+\end{term}
+\begin{center}
+
+\begin{tabular}{lll}
+\toprule
+\textbf{Tense} & \textbf{Active} & \textbf{Passive}\\\midrule
+present & Hij opent de deur. & De deur wordt geopend.\\
+simple past & Hij opende de deur. & De deur werd geopend.\\
+perfect & Hij heeft de deur geopend. & De deur is geopend.\\
+pluperfect & Hij had de deur geopend. & De deur was geopend.\\
+modal & Hij moet de deur openen. & De deur moet geopend worden.\\
+future & Hij zal de deur openen. & De deur zal geopend worden.\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{pitfall}
+The perfect passive uses \nl{zijn} \emph{without} \nl{geworden}: \nl{De brief is verstuurd} = the letter has been sent. It can also describe the resulting state.
+\end{pitfall}
+\begin{compare}{passive or alternative}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Form} & \textbf{Pro} & \textbf{Con}\\\midrule
+passive & hides or demotes the doer; formal & heavy, can dodge responsibility\\
+\nl{je / ze / men} + active & lively; \nl{je} is everyday ``one'' & \nl{men} sounds formal\\
+\nl{Er wordt \dots} & reports activity with no subject & only for actions by people\\
+\nl{krijgen} + participle & makes the receiver the subject: \nl{Ik kreeg het uitgelegd.} & informal-neutral, limited verbs\\
+\end{tabularx}
+\end{compare}
+\begin{drill}{16.1 Make it passive}
+Keep the tense.
+\begin{enumerate}
+\item \nl{De kok maakt de soep.}
+\item \nl{Ze bouwden het huis in 1900.}
+\item \nl{Iemand heeft mijn fiets gestolen.}
+\item \nl{Wij moeten het formulier invullen.}
+\item \nl{Men spreekt hier Frans.}
+\item \nl{De politie had de man gearresteerd.}
+\item \nl{Ze zullen de winkel sluiten.}
+\item \nl{Ze lachten.} (impersonal)
+\end{enumerate}
+\end{drill}
+
+\chapter{Sounding natural: particles, register and writing}
+\section{Modal particles}
+\begin{term}{Modal particle}\label{term:33}
+A small unstressed word that colours the attitude of a sentence rather than its facts. They rarely translate one-to-one.
+\end{term}
+
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Particle} & \textbf{Effect} & \textbf{Example}\\\midrule
+even & ``just, quickly'': softens a request & Wacht even.\\
+maar & permission, reassurance & Ga maar zitten.\\
+eens & ``why don't you'' & Kom eens kijken.\\
+toch & expects agreement; ``anyway'' & Je komt toch?\\
+wel & affirms against doubt & Het lukt wel.\\
+hoor & reassurance at the end (Netherlands) & Dat is niet erg, hoor.\\
+nou & impatience or hesitation & Kom nou!\\
+zeg & draws attention & Zeg, wat doe je?\\
+eigenlijk & ``actually'' & Wat wil je eigenlijk?\\
+gewoon & ``simply'' & Doe gewoon normaal.\\\bottomrule
+\end{tabularx}
+
+\begin{nuance}
+Particles stack: \nl{Kom toch maar eens even langs.} Tone decides whether it is warm or impatient. Recognise them first; produce them once you have heard many.
+\end{nuance}
+
+\section{Formal and informal writing}
+
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+ & \textbf{Formal} & \textbf{Informal}\\\midrule
+Opening & Geachte heer/mevrouw De Vries, & Hoi Sam, / Beste Sam,\\
+Purpose & Met deze e-mail wil ik \dots & Even een vraagje: \dots\\
+Request & Zou u mij kunnen informeren \dots? & Kun je me laten weten \dots?\\
+Thanks & Alvast hartelijk dank. & Alvast bedankt!\\
+Closing & Met vriendelijke groet, & Groetjes, / Doei,\\\bottomrule
+\end{tabularx}
+
+\nl{Beste} is the all-purpose middle ground.
+\begin{dialogue}{A formal e-mail}
+Geachte mevrouw Peeters,\\[1mm]
+Met deze e-mail wil ik mij inschrijven voor de cursus Nederlands die in september begint. Ik woon sinds een jaar in Leuven en ik spreek al een beetje Nederlands, maar ik wil graag mijn grammatica verbeteren. Zou u mij kunnen laten weten hoeveel de cursus kost en op welke dagen de lessen plaatsvinden?\\[1mm]
+Alvast hartelijk dank voor uw antwoord.\\
+Met vriendelijke groet,\\
+Alex Martin
+\end{dialogue}
+\section{Connectors for essays}
+\nl{ten eerste} (firstly), \nl{bovendien} (moreover), \nl{daarnaast} (besides), \nl{echter} (however), \nl{toch} (yet), \nl{aan de ene kant \dots\ aan de andere kant}, \nl{daarom}, \nl{kortom} (in short), \nl{volgens mij} (in my view).
+
+\begin{drill}{17.1 Add the particle}
+Pick even, maar, toch, wel or hoor.
+\begin{enumerate}
+\item Ask someone to wait a moment
+\item Invite someone to take a seat
+\item ``You're coming, aren't you?''
+\item ``It will work out, don't worry.''
+\item ``It's no problem at all'' (reassure)
+\end{enumerate}
+\end{drill}
+\begin{drill}{17.2 Formal or informal}
+Rewrite in the other register.
+\begin{enumerate}
+\item \nl{Hoi! Kun je me helpen?}
+\item \nl{Met vriendelijke groet}
+\item \nl{Alvast bedankt!}
+\item \nl{Zou u mij kunnen laten weten hoe laat u komt?}
+\end{enumerate}
+\end{drill}
+\begin{drill}{17.3 Write it}
+Write 40--60 words. A model answer is given.
+\begin{enumerate}
+\item Cancel a dentist appointment politely and ask for a new one.
+\item Invite a friend to dinner.
+\item Describe your daily routine.
+\end{enumerate}
+\end{drill}
+
+\chapter{Growing your vocabulary: word building, idioms, false friends}
+\section{Word formation}
+\begin{term}{Compound, derivation, suffix}\label{term:34}
+A \textbf{compound} glues words into one. \textbf{Derivation} builds words with prefixes and \textbf{suffixes} (endings).
+\end{term}
+The \textbf{last} part of a compound decides meaning and article: \nl{de tafel + het blad} $\to$ \nl{het tafelblad}. Linking \nl{-s-} or \nl{-en-} may appear: \nl{stadscentrum, pannenkoek}.
+
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Affix} & \textbf{Makes} & \textbf{Examples}\\\midrule
+-heid & quality (de) & vrij $\to$ vrijheid\\
+-ing & action/result (de) & woon $\to$ woning, verwarming\\
+-er, -ster, -aar & person & bakker, werkster, leraar\\
+-baar & ``-able'' & lees $\to$ leesbaar\\
+-lijk & adjective & vriend $\to$ vriendelijk\\
+-loos & ``-less'' & werk $\to$ werkloos\\
+on- & ``un-'' & onmogelijk\\
+ver- & change, or ``wrongly'' & verbeteren, zich verslapen\\\bottomrule
+\end{tabularx}
+
+
+\section{False friends}
+\begin{term}{False friend}\label{term:35}
+A word that looks like a word you know but means something else.
+\end{term}
+
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Dutch} & \textbf{Means} & \textbf{Not}\\\midrule
+bellen & to phone, ring & (to yell)\\
+slim & clever & thin (= dun, slank)\\
+brutaal & cheeky & brutal (= wreed)\\
+eventueel & possibly, if need be & eventually (= uiteindelijk)\\
+actueel & current & actual (= werkelijk)\\
+aardig & nice, kind & earthy\\
+de file & traffic jam & file (= het bestand); Fr. \emph{file} is close: a queue\\
+de map & folder & map (= de kaart)\\
+de room & cream & room (= de kamer)\\
+de gift & donation & poison (= het gif)\\
+het magazijn & warehouse & magazine (= het tijdschrift)\\
+braaf & well-behaved & brave (= dapper)\\
+\bottomrule
+\end{tabularx}
+
+French speakers get a bonus: Flemish and Dutch borrowed \nl{bureau, paraplu, trottoir, cadeau, jus} (gravy in NL).
+
+\section{Pairs that are easy to confuse}
+\begin{compare}{kennen and weten}
+\nl{kennen} + person, place, thing you are familiar with: \nl{Ik ken Jan. Ik ken dat liedje.} \nl{weten} + fact, often with a clause: \nl{Ik weet dat hij komt. Ik weet het niet.}
+\end{compare}
+\begin{compare}{leren, studeren, lessen}
+\nl{leren} learn or teach: \nl{Ik leer Nederlands. Zij leert me koken.} \nl{studeren} study at higher level, practise an instrument. \nl{lesgeven} teach a class.
+\end{compare}
+\begin{compare}{zoeken and opzoeken; kijken and zien; horen and luisteren}
+\nl{zoeken} search; \nl{opzoeken} look up (or visit). \nl{zien} see; \nl{kijken (naar)} look, watch. \nl{horen} hear; \nl{luisteren (naar)} listen.
+\end{compare}
+\begin{compare}{nemen, halen, brengen}
+\nl{nemen} take; \nl{halen} go and fetch, get; \nl{brengen} take or bring to someone.
+\end{compare}
+
+\section{Idioms}
+\begin{term}{Idiom}\label{term:36}
+A fixed expression whose meaning is not the sum of its words.
+\end{term}
+
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\nl{Het regent pijpenstelen.} & It's pouring.\\
+\nl{Nu komt de aap uit de mouw.} & Now the truth comes out.\\
+\nl{Ik heb er geen kaas van gegeten.} & I know nothing about it.\\
+\nl{de kat uit de boom kijken} & wait and see\\
+\nl{met de deur in huis vallen} & come straight to the point\\
+\nl{Dat is een eitje.} & It's a piece of cake.\\
+\nl{iets onder de knie hebben} & have mastered something\\
+\nl{de knoop doorhakken} & make the decision\\
+\nl{Helaas, pindakaas.} & Tough luck.\\
+\nl{Doe maar gewoon, dan doe je al gek genoeg.} & Just act normal, that's crazy enough.\\\bottomrule
+\end{tabularx}
+
+Two culture words: \nl{gezellig} (cosy and convivial, of places, people, evenings) and \nl{lekker} (tasty; also pleasant: \nl{lekker slapen}).
+
+\begin{drill}{18.1 Compounds}
+Give the article and meaning.
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{voordeur}
+\item \nl{ziekenhuisbed}
+\item \nl{woordenboek}
+\item \nl{slaapkamer}
+\item \nl{fietsenmaker}
+\item \nl{kinderstoel}
+\item \nl{treinkaartje}
+\end{enumerate}
+\end{multicols}
+\end{drill}
+\begin{drill}{18.2 Build the word}
+Derive as asked.
+\begin{enumerate}
+\item quality of being \nl{gezond}
+\item ``drinkable'' from \nl{drinken}
+\item ``homeless'' from \nl{dak} (roof)
+\item a female worker
+\item ``impossible''
+\item ``friendly''
+\end{enumerate}
+\end{drill}
+\begin{drill}{18.3 kennen or weten, and friends}
+Fill in.
+\begin{enumerate}
+\item \nl{\underline{\quad} jij mijn broer?}
+\item \nl{Ik \underline{\quad} niet waar het is.}
+\item \nl{\underline{\quad} je Amsterdam goed?}
+\item \nl{Hij \underline{\quad} veel over auto's.}
+\item \nl{Ik \underline{\quad} naar de radio.} (listen)
+\item \nl{Ik \underline{\quad} even melk.} (go and get)
+\item \nl{Ik \underline{\quad} het woord op.} (look up)
+\end{enumerate}
+\end{drill}
+\begin{drill}{18.4 False friends}
+Translate into English.
+\begin{enumerate}
+\item \nl{Ik sta in de file.}
+\item \nl{Zij is heel slim.}
+\item \nl{Ik bel je morgen.}
+\item \nl{Eventueel kunnen we bellen.}
+\item \nl{Wat een aardige man.}
+\item \nl{Het kind was braaf.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{18.5 Idioms}
+Which idiom fits?
+\begin{enumerate}
+\item It is raining very hard.
+\item I finally mastered it.
+\item I don't understand anything about computers.
+\item Let's observe before acting.
+\item The exam was very easy.
+\end{enumerate}
+\end{drill}
+
+\chapter{Reading, listening and keeping going}
+\section{Strategies}
+\begin{term}{Skimming, scanning, intensive and extensive reading}\label{term:37}
+\textbf{Skimming}: reading fast for the gist. \textbf{Scanning}: hunting one detail. \textbf{Intensive} reading studies every word; \textbf{extensive} reading covers a lot of easy text for fluency.
+\end{term}
+\begin{term}{Shadowing}\label{term:38}
+Repeating audio almost simultaneously, copying rhythm and melody.
+\end{term}
+In a long sentence: find the finite verb, then the verbs at the end, then the subject. For listening, use material with Dutch subtitles first, such as the youth news \nl{Jeugdjournaal}, then news and podcasts.
+\begin{compare}{study methods}
+
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Method} & \textbf{Pro} & \textbf{Con}\\\midrule
+flashcards (SRS) & efficient vocabulary memory & words without context\\
+grammar drills & accuracy, confidence & do not build fluency alone\\
+extensive input & natural feel for usage & slow for rare structures\\
+conversation & fluency, listening under pressure & errors can fossilise without feedback\\
+app games & easy habit & often shallow output\\
+\end{tabularx}
+\end{compare}
+\begin{term}{Fossilisation}\label{term:39}
+An error repeated so long that it becomes fixed.
+\end{term}
+\section{A weekly plan}
+
+\begin{tabular}{ll}
+\toprule
+Daily (10--15 min) & SRS reviews, say sentences aloud\\
+3 times a week (30 min) & one section of this course + exercises\\
+3 times a week (20 min) & listening or reading\\
+Once a week (30--60 min) & conversation with a tutor or partner\\
+Once a week (15 min) & write 100 words and get them corrected\\\bottomrule
+\end{tabular}
+
+
+\section{Graded reading}
+\begin{dialogue}{Level A1: Mijn dag}
+Ik heet Noor en ik woon in Haarlem. Ik werk in een winkel. Elke ochtend sta ik om half acht op. Ik eet een boterham met kaas en ik drink thee. Daarna fiets ik naar mijn werk. Ik begin om negen uur. 's Middags eet ik een appel. Om zes uur ben ik weer thuis. 's Avonds kook ik en ik lees een boek. Ik ga om elf uur slapen.
+\end{dialogue}
+\begin{drill}{19.1 Comprehension A1}
+Answer in Dutch.
+\begin{enumerate}
+\item \nl{Waar woont Noor?}
+\item \nl{Hoe laat staat Noor op?}
+\item \nl{Wat drinkt Noor?}
+\item \nl{Hoe gaat Noor naar het werk?}
+\item \nl{Wanneer leest Noor?}
+\end{enumerate}
+\end{drill}
+\begin{dialogue}{Level A2: Een verhuizing}
+Vorige maand zijn wij verhuisd. Ons oude appartement was klein en lag aan een drukke straat. Nu wonen we in een huis met een kleine tuin. De verhuizing was zwaar: het regende de hele dag en onze bank paste niet door de deur. Gelukkig hebben vrienden ons geholpen. 's Avonds hebben we samen pizza gegeten op de grond, omdat de tafel nog in de auto stond. Toch was het heel gezellig.
+\end{dialogue}
+\begin{drill}{19.2 Comprehension A2}
+True or false? Correct the false ones.
+\begin{enumerate}
+\item \nl{Ze zijn vorig jaar verhuisd.}
+\item \nl{Het oude appartement was klein.}
+\item \nl{Het was mooi weer.}
+\item \nl{De bank paste niet door de deur.}
+\item \nl{Ze aten aan tafel.}
+\item \nl{Waarom stond de tafel niet in huis?} (answer)
+\end{enumerate}
+\end{drill}
+\begin{dialogue}{Level B1--B2: Fietsen in de stad}
+In veel Nederlandse steden is de fiets het gewone vervoermiddel. Dat komt niet alleen doordat het land vlak is. Sinds de jaren zeventig is er veel geld uitgegeven aan veilige fietspaden, nadat er protesten waren geweest tegen het gevaarlijke verkeer. Toch is niet iedereen tevreden. Volgens sommige bewoners zijn de fietspaden te druk geworden, vooral sinds er zoveel elektrische fietsen rijden, waarvan de snelheid vaak wordt onderschat. Er wordt daarom gepraat over nieuwe regels. Of die het probleem zullen oplossen, moet nog blijken.
+\end{dialogue}
+\begin{drill}{19.3 Comprehension B1--B2}
+Answer in English.
+\begin{enumerate}
+\item Is flatness the only explanation?
+\item What preceded the investment?
+\item Why are some residents unhappy?
+\item What is underestimated?
+\item Is the outcome of new rules certain?
+\item Find one example of passive with \nl{er}.
+\end{enumerate}
+\end{drill}
+
+\chapter{Final review}
+Do this without looking back. Score one point per item. Below 70\% in a block means: reread that chapter and redo its drills.
+\begin{drill}{20.1 Mixed translation}
+Into Dutch.
+\begin{enumerate}
+\item Yesterday I bought a new bike.
+\item I don't think that she is coming.
+\item If it had not rained, we would have cycled.
+\item The house that they are building is very big.
+\item You don't have to do it today.
+\item What are you waiting for?
+\item I have been learning Dutch for two years.
+\item He was not able to sleep. (perfect)
+\item There is a lot of work being done.
+\item She called me when I was eating.
+\item Could you speak a bit more slowly, please? (formal)
+\item It is a quarter to three.
+\end{enumerate}
+\end{drill}
+\begin{drill}{20.2 Error hunt}
+One error each. Correct it.
+\begin{enumerate}
+\item \nl{Morgen ik ga naar Gent.}
+\item \nl{Ik blijf thuis omdat ik ben ziek.}
+\item \nl{Een grote huis.}
+\item \nl{Ik heb naar huis gegaan.}
+\item \nl{Ik heb niet een auto.}
+\item \nl{Het meisje die daar loopt.}
+\item \nl{Zij is ouder als ik.}
+\item \nl{Ik heb gewerkd.}
+\item \nl{Ik denk aan het.} (of a thing)
+\item \nl{Kunt je helpen?}
+\item \nl{Ik wil te slapen.}
+\item \nl{Gisteren ik heb gewerkt.}
+\end{enumerate}
+\end{drill}
+\begin{drill}{20.3 Transformation chain}
+Start from: Anna leest een dik boek.
+\begin{enumerate}
+\item Make it a question.
+\item Negate it.
+\item Put it in the perfect.
+\item Start with \nl{vandaag}.
+\item Put it after \nl{Ik zie dat \dots}
+\item Make it passive.
+\item Replace the object with a pronoun.
+\item Make a relative clause starting \nl{Het boek \dots}
+\end{enumerate}
+\end{drill}
+
+\begin{takeaway}
+You have met the whole system. Fluency now comes from volume: thousands of sentences heard, read, said and corrected. Return to the drills, and replace model answers with sentences about your own life.
+\end{takeaway}
+
+\appendix
+\chapter{Strong and irregular verbs}\label{app:verbs}
+Learn three forms plus the auxiliary. \textit{heeft/is}: depends on whether there is a destination or change of state. Compounds follow their base verb.
+\small\begin{longtable}{lllll}\toprule \textbf{Infinitive} & \textbf{Past (sg., pl.)} & \textbf{Participle} & \textbf{Aux.} & \textbf{Meaning}\\\midrule\endhead
+aankomen & kwam aan, kwamen aan & aangekomen & is & arrive\\
+beginnen & begon, begonnen & begonnen & is & begin\\
+begrijpen & begreep, begrepen & begrepen & heeft & understand\\
+bezoeken & bezocht, bezochten & bezocht & heeft & visit\\
+bieden & bood, boden & geboden & heeft & offer\\
+bijten & beet, beten & gebeten & heeft & bite\\
+binden & bond, bonden & gebonden & heeft & tie\\
+blijven & bleef, bleven & gebleven & is & stay\\
+breken & brak, braken & gebroken & heeft/is & break\\
+brengen & bracht, brachten & gebracht & heeft & bring\\
+buigen & boog, bogen & gebogen & heeft & bend\\
+denken & dacht, dachten & gedacht & heeft & think\\
+doen & deed, deden & gedaan & heeft & do\\
+dragen & droeg, droegen & gedragen & heeft & carry, wear\\
+drinken & dronk, dronken & gedronken & heeft & drink\\
+eten & at, aten & gegeten & heeft & eat\\
+gaan & ging, gingen & gegaan & is & go\\
+genieten & genoot, genoten & genoten & heeft & enjoy\\
+geven & gaf, gaven & gegeven & heeft & give\\
+graven & groef, groeven & gegraven & heeft & dig\\
+hangen & hing, hingen & gehangen & heeft & hang\\
+hebben & had, hadden & gehad & heeft & have\\
+helpen & hielp, hielpen & geholpen & heeft & help\\
+houden & hield, hielden & gehouden & heeft & hold\\
+kiezen & koos, kozen & gekozen & heeft & choose\\
+kijken & keek, keken & gekeken & heeft & look\\
+komen & kwam, kwamen & gekomen & is & come\\
+kopen & kocht, kochten & gekocht & heeft & buy\\
+krijgen & kreeg, kregen & gekregen & heeft & get\\
+kunnen & kon, konden & gekund & heeft & can\\
+laten & liet, lieten & gelaten & heeft & let\\
+lezen & las, lazen & gelezen & heeft & read\\
+liggen & lag, lagen & gelegen & heeft & lie\\
+lijken & leek, leken & geleken & heeft & seem\\
+lopen & liep, liepen & gelopen & heeft/is & walk\\
+meenemen & nam mee, namen mee & meegenomen & heeft & take along\\
+moeten & moest, moesten & gemoeten & heeft & must\\
+mogen & mocht, mochten & gemogen & heeft & may\\
+nemen & nam, namen & genomen & heeft & take\\
+onthouden & onthield, onthielden & onthouden & heeft & remember\\
+opstaan & stond op, stonden op & opgestaan & is & get up\\
+rijden & reed, reden & gereden & heeft/is & drive, ride\\
+roepen & riep, riepen & geroepen & heeft & call\\
+ruiken & rook, roken & geroken & heeft & smell\\
+schenken & schonk, schonken & geschonken & heeft & pour, donate\\
+schieten & schoot, schoten & geschoten & heeft & shoot\\
+schrijven & schreef, schreven & geschreven & heeft & write\\
+slaan & sloeg, sloegen & geslagen & heeft & hit\\
+slapen & sliep, sliepen & geslapen & heeft & sleep\\
+sluiten & sloot, sloten & gesloten & heeft & close\\
+snijden & sneed, sneden & gesneden & heeft & cut\\
+spreken & sprak, spraken & gesproken & heeft & speak\\
+springen & sprong, sprongen & gesprongen & heeft/is & jump\\
+staan & stond, stonden & gestaan & heeft & stand\\
+sterven & stierf, stierven & gestorven & is & die\\
+stijgen & steeg, stegen & gestegen & is & rise\\
+trekken & trok, trokken & getrokken & heeft/is & pull\\
+vallen & viel, vielen & gevallen & is & fall\\
+vangen & ving, vingen & gevangen & heeft & catch\\
+varen & voer, voeren & gevaren & heeft/is & sail\\
+vergeten & vergat, vergaten & vergeten & heeft/is & forget\\
+verliezen & verloor, verloren & verloren & heeft/is & lose\\
+vinden & vond, vonden & gevonden & heeft & find\\
+vliegen & vloog, vlogen & gevlogen & heeft/is & fly\\
+vragen & vroeg, vroegen & gevraagd & heeft & ask\\
+werpen & wierp, wierpen & geworpen & heeft & throw\\
+weten & wist, wisten & geweten & heeft & know\\
+willen & wilde/wou, wilden & gewild & heeft & want\\
+winnen & won, wonnen & gewonnen & heeft & win\\
+worden & werd, werden & geworden & is & become\\
+zeggen & zei, zeiden & gezegd & heeft & say\\
+zien & zag, zagen & gezien & heeft & see\\
+zijn & was, waren & geweest & is & be\\
+zingen & zong, zongen & gezongen & heeft & sing\\
+zitten & zat, zaten & gezeten & heeft & sit\\
+zoeken & zocht, zochten & gezocht & heeft & search\\
+zwemmen & zwom, zwommen & gezwommen & heeft/is & swim\\
+zwijgen & zweeg, zwegen & gezwegen & heeft & be silent\\
+\bottomrule\end{longtable}\normalsize
+\chapter{Core vocabulary by theme}\label{app:vocab}
+Cover one column and recall the other, in both directions. Make SRS cards with a full example sentence.
+\section*{Home}
+\begin{multicols}{3}\raggedright\small
+\nl{het huis}: house\par
+\nl{de kamer}: room\par
+\nl{de keuken}: kitchen\par
+\nl{de badkamer}: bathroom\par
+\nl{de tuin}: garden\par
+\nl{de trap}: stairs\par
+\nl{de sleutel}: key\par
+\nl{de kast}: cupboard\par
+\nl{het bed}: bed\par
+\nl{de lamp}: lamp\par
+\nl{de vloer}: floor\par
+\nl{het dak}: roof\par
+\end{multicols}
+\section*{Food and drink}
+\begin{multicols}{3}\raggedright\small
+\nl{het brood}: bread\par
+\nl{de kaas}: cheese\par
+\nl{de melk}: milk\par
+\nl{de koffie}: coffee\par
+\nl{de thee}: tea\par
+\nl{het water}: water\par
+\nl{het vlees}: meat\par
+\nl{de vis}: fish\par
+\nl{de groente}: vegetables\par
+\nl{het fruit}: fruit\par
+\nl{de aardappel}: potato\par
+\nl{de rijst}: rice\par
+\nl{het ei}: egg\par
+\nl{het zout}: salt\par
+\end{multicols}
+\section*{City and travel}
+\begin{multicols}{3}\raggedright\small
+\nl{het station}: station\par
+\nl{de halte}: stop\par
+\nl{het kaartje}: ticket\par
+\nl{de bus}: bus\par
+\nl{de tram}: tram\par
+\nl{het vliegtuig}: aeroplane\par
+\nl{de straat}: street\par
+\nl{het plein}: square\par
+\nl{de brug}: bridge\par
+\nl{de winkel}: shop\par
+\nl{de apotheek}: pharmacy\par
+\nl{het gemeentehuis}: town hall\par
+\nl{links}: left\par
+\nl{rechts}: right\par
+\nl{rechtdoor}: straight on\par
+\end{multicols}
+\section*{Body and health}
+\begin{multicols}{3}\raggedright\small
+\nl{het hoofd}: head\par
+\nl{het oog}: eye\par
+\nl{het oor}: ear\par
+\nl{de neus}: nose\par
+\nl{de mond}: mouth\par
+\nl{de tand}: tooth\par
+\nl{de hand}: hand\par
+\nl{de voet}: foot\par
+\nl{de buik}: belly\par
+\nl{de rug}: back\par
+\nl{de koorts}: fever\par
+\nl{de pijn}: pain\par
+\nl{ziek}: ill\par
+\nl{gezond}: healthy\par
+\end{multicols}
+\section*{Work and study}
+\begin{multicols}{3}\raggedright\small
+\nl{het werk}: work\par
+\nl{de baan}: job\par
+\nl{het kantoor}: office\par
+\nl{de baas}: boss\par
+\nl{de collega}: colleague\par
+\nl{het salaris}: salary\par
+\nl{de vergadering}: meeting\par
+\nl{de afspraak}: appointment\par
+\nl{de opleiding}: training\par
+\nl{het examen}: exam\par
+\nl{de les}: lesson\par
+\nl{het huiswerk}: homework\par
+\end{multicols}
+\section*{Weather and nature}
+\begin{multicols}{3}\raggedright\small
+\nl{het weer}: weather\par
+\nl{de regen}: rain\par
+\nl{de zon}: sun\par
+\nl{de wind}: wind\par
+\nl{de sneeuw}: snow\par
+\nl{de wolk}: cloud\par
+\nl{warm}: warm\par
+\nl{koud}: cold\par
+\nl{de boom}: tree\par
+\nl{de bloem}: flower\par
+\nl{de zee}: sea\par
+\nl{het bos}: forest\par
+\end{multicols}
+\section*{Adjectives}
+\begin{multicols}{3}\raggedright\small
+\nl{groot}: big\par
+\nl{klein}: small\par
+\nl{nieuw}: new\par
+\nl{oud}: old\par
+\nl{jong}: young\par
+\nl{mooi}: beautiful\par
+\nl{lelijk}: ugly\par
+\nl{snel}: fast\par
+\nl{langzaam}: slow\par
+\nl{duur}: expensive\par
+\nl{goedkoop}: cheap\par
+\nl{makkelijk}: easy\par
+\nl{moeilijk}: difficult\par
+\nl{vol}: full\par
+\nl{leeg}: empty\par
+\nl{druk}: busy\par
+\end{multicols}
+\section*{Colours}
+\begin{multicols}{3}\raggedright\small
+\nl{rood}: red\par
+\nl{blauw}: blue\par
+\nl{groen}: green\par
+\nl{geel}: yellow\par
+\nl{zwart}: black\par
+\nl{wit}: white\par
+\nl{grijs}: grey\par
+\nl{bruin}: brown\par
+\nl{oranje}: orange\par
+\nl{paars}: purple\par
+\nl{roze}: pink\par
+\end{multicols}
+\section*{Frequency and linking words}
+\begin{multicols}{3}\raggedright\small
+\nl{altijd}: always\par
+\nl{vaak}: often\par
+\nl{soms}: sometimes\par
+\nl{zelden}: rarely\par
+\nl{nooit}: never\par
+\nl{al}: already\par
+\nl{nog}: still\par
+\nl{pas}: only just\par
+\nl{straks}: later on\par
+\nl{meteen}: at once\par
+\nl{vandaag}: today\par
+\nl{morgen}: tomorrow\par
+\nl{gisteren}: yesterday\par
+\nl{ook}: also\par
+\nl{heel}: very\par
+\nl{misschien}: perhaps\par
+\end{multicols}
+\chapter{Index of terms}
+Every term defined in this course.
+\begin{multicols}{2}\raggedright
+Active and passive voice\dotfill p.~\pageref{term:32}\par
+Attributive and predicative\dotfill p.~\pageref{term:17}\par
+Cardinal and ordinal\dotfill p.~\pageref{term:10}\par
+CEFR\dotfill p.~\pageref{term:1}\par
+Clause, V2, inversion\dotfill p.~\pageref{term:15}\par
+Compound, derivation, suffix\dotfill p.~\pageref{term:34}\par
+Conditional\dotfill p.~\pageref{term:24}\par
+Conjunctive adverb\dotfill p.~\pageref{term:27}\par
+Coordinating and subordinating conjunctions\dotfill p.~\pageref{term:25}\par
+Diminutive\dotfill p.~\pageref{term:14}\par
+Direct and indirect object\dotfill p.~\pageref{term:18}\par
+False friend\dotfill p.~\pageref{term:35}\par
+Fossilisation\dotfill p.~\pageref{term:39}\par
+Idiom\dotfill p.~\pageref{term:36}\par
+Infinitive, stem, conjugation, finite verb\dotfill p.~\pageref{term:12}\par
+Input and output\dotfill p.~\pageref{term:4}\par
+IPP: infinitivus pro participio\dotfill p.~\pageref{term:30}\par
+L1, L2, target language\dotfill p.~\pageref{term:2}\par
+Modal particle\dotfill p.~\pageref{term:33}\par
+Modal verb\dotfill p.~\pageref{term:21}\par
+Noun, article, gender\dotfill p.~\pageref{term:13}\par
+Perfect, imperfect, participle, auxiliary\dotfill p.~\pageref{term:22}\par
+Phoneme, IPA\dotfill p.~\pageref{term:5}\par
+Prefix, particle verb\dotfill p.~\pageref{term:20}\par
+Preposition\dotfill p.~\pageref{term:19}\par
+Pronominal adverb (voornaamwoordelijk bijwoord)\dotfill p.~\pageref{term:31}\par
+Red and green order\dotfill p.~\pageref{term:26}\par
+Reflexive\dotfill p.~\pageref{term:29}\par
+Register\dotfill p.~\pageref{term:9}\par
+Relative clause, antecedent, relative pronoun\dotfill p.~\pageref{term:28}\par
+Shadowing\dotfill p.~\pageref{term:38}\par
+Skimming, scanning, intensive and extensive reading\dotfill p.~\pageref{term:37}\par
+Spaced repetition and active recall\dotfill p.~\pageref{term:3}\par
+Subject, verb, object\dotfill p.~\pageref{term:11}\par
+Syllable, open, closed\dotfill p.~\pageref{term:8}\par
+Verbal brace (tangconstructie)\dotfill p.~\pageref{term:16}\par
+Voiced, voiceless, devoicing\dotfill p.~\pageref{term:7}\par
+Vowel, diphthong, schwa\dotfill p.~\pageref{term:6}\par
+Weak and strong verbs\dotfill p.~\pageref{term:23}\par
+\end{multicols}
+\chapter{Answers and corrections}\label{app:sol}
+Compare letter by letter: spelling is part of the answer. Where several answers are possible, one or two models are given. For each mistake, note which rule it broke, then redo the item a day later.
+{\small
+\section*{Chapter 1: Meeting Dutch: spelling and pronunciation}
+\subsection*{Exercise 1.1: Sound sorting}
+\begin{multicols}{2}
+\begin{enumerate}
+\item short
+\item long
+\item diphthong
+\item short
+\item long
+\item diphthong
+\item long
+\item short
+\item diphthong
+\item long
+\item short
+\item diphthong
+\item long (open syllable \nl{ta-})
+\item long (open syllable \nl{lo-})
+\item short (double consonant)
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 1.2: Read aloud, then match}
+\begin{multicols}{2}
+\begin{enumerate}
+\item man / moon
+\item branch / task
+\item bone / boat
+\item fish / dirty
+\item bed / bite
+\item forest / angry
+\item fill / dirty, dirt
+\item sun / son
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 1.3: Spell the plural with -en}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{bomen}
+\item \nl{bommen}
+\item \nl{manen}
+\item \nl{mannen}
+\item \nl{ramen}
+\item \nl{pennen}
+\item \nl{benen}
+\item \nl{bussen}
+\item \nl{muren}
+\item \nl{katten}
+\item \nl{scholen}
+\item \nl{rokken}
+\item \nl{rozen}
+\item \nl{boeken} (\nl{oe} is never reduced)
+\item \nl{deuren} (\nl{eu} is never reduced)
+\item \nl{huizen} (s becomes z)
+\item \nl{brieven} (f becomes v)
+\item \nl{kazen}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 1.4: Final sound}
+\begin{multicols}{2}
+\begin{enumerate}
+\item t
+\item p
+\item t
+\item ch
+\item s
+\item p
+\item f
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 2: First conversations}
+\subsection*{Exercise 2.1: Translate into Dutch}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Goedemorgen.}
+\item \nl{Dank u wel.}
+\item \nl{Dank je wel.}
+\item \nl{Hoe heet je?}
+\item \nl{Hoe heet u?}
+\item \nl{Ik kom uit België.}
+\item \nl{Ik woon in Brussel.}
+\item \nl{Ik begrijp het niet.}
+\item \nl{Tot morgen.}
+\item \nl{Hoe spel je dat?}
+\item \nl{Ik spreek een beetje Nederlands.}
+\item \nl{Mijn zus woont in Frankrijk.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 2.2: Choose je or u}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{je}
+\item \nl{u}
+\item \nl{je}
+\item \nl{u}
+\item \nl{je}
+\item \nl{u}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 2.3: Answer about yourself}
+\begin{enumerate}
+\item \nl{Ik heet Alex.}
+\item \nl{Ik kom uit Frankrijk.}
+\item \nl{Ik woon in Antwerpen.}
+\item \nl{Ik spreek Frans, Engels en een beetje Nederlands.}
+\item \nl{Goed, dank je. En met jou?}
+\item \nl{Ja, ik heb een broer.} / \nl{Nee, ik heb geen broers of zussen.}
+\end{enumerate}
+\subsection*{Exercise 2.4: Family riddles}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{oma (grootmoeder)}
+\item \nl{oom}
+\item \nl{nicht}
+\item \nl{neef}
+\item \nl{ouders}
+\item \nl{zus}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 3: Numbers, time, dates and money}
+\subsection*{Exercise 3.1: Numbers into words}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{zeven}
+\item \nl{twaalf}
+\item \nl{veertien}
+\item \nl{achttien}
+\item \nl{eenentwintig}
+\item \nl{drieëntwintig}
+\item \nl{tweeëndertig}
+\item \nl{achtendertig}
+\item \nl{veertig}
+\item \nl{vijfenveertig}
+\item \nl{vierenvijftig}
+\item \nl{zevenenzestig}
+\item \nl{drieënzeventig}
+\item \nl{tachtig}
+\item \nl{zesentachtig}
+\item \nl{negenennegentig}
+\item \nl{honderdeen}
+\item \nl{honderdvijftien}
+\item \nl{tweehonderddertig}
+\item \nl{driehonderdvijfenveertig}
+\item \nl{vierhonderdachtenzeventig}
+\item \nl{vijfhonderdtwaalf}
+\item \nl{negenhonderdnegenennegentig}
+\item \nl{duizend}
+\item \nl{duizend tweehonderdvijftig}
+\item \nl{tweeduizend zesentwintig}
+\item \nl{drieduizend zeshonderd}
+\item \nl{tienduizend}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 3.2: Words into numbers}
+\begin{multicols}{2}
+\begin{enumerate}
+\item 13
+\item 30
+\item 29
+\item 92
+\item 56
+\item 65
+\item 84
+\item 48
+\item 110
+\item 707
+\item 1999
+\item 5050
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 3.3: Telling the time}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Het is drie uur.}
+\item \nl{Het is vijf over zeven.}
+\item \nl{Het is tien over negen.}
+\item \nl{Het is kwart over twee.}
+\item \nl{Het is tien voor half vier.}
+\item \nl{Het is vijf voor half zes.}
+\item \nl{Het is half vier.}
+\item \nl{Het is vijf over half negen.}
+\item \nl{Het is tien over half elf.}
+\item \nl{Het is kwart voor vijf.}
+\item \nl{Het is tien voor twaalf.}
+\item \nl{Het is vijf voor één.}
+\item \nl{Het is half twee.}
+\item \nl{Het is kwart over zes.}
+\item \nl{Het is half één.}
+\item \nl{Het is tien over half zes.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 3.4: Reading the time}
+\begin{multicols}{2}
+\begin{enumerate}
+\item 4:30
+\item 6:45
+\item 2:20
+\item 9:35
+\item 12:15
+\item 1:50
+\item 10:25
+\item 7:40
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 3.5: Dates and ordinals}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{eerste}
+\item \nl{derde}
+\item \nl{achtste}
+\item \nl{twaalfde}
+\item \nl{eenentwintigste}
+\item \nl{maandag drie mei}
+\item \nl{op vrijdag}
+\item \nl{in oktober}
+\item \nl{vijfentwintig december}
+\item \nl{in de winter}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 3.6: Prices}
+\begin{enumerate}
+\item \nl{twee euro vijftig}
+\item \nl{veertien euro negenennegentig}
+\item \nl{tachtig cent}
+\item \nl{vijfenveertig euro twintig}
+\item \nl{honderdtwintig euro}
+\item \nl{duizend driehonderd euro} (or \nl{dertienhonderd euro})
+\end{enumerate}
+\section*{Chapter 4: Pronouns and the present tense}
+\subsection*{Exercise 4.1: Conjugate (regular and spelling changes)}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{ik werk}
+\item \nl{jij woont}
+\item \nl{hij maakt}
+\item \nl{wij lopen}
+\item \nl{hij zit}
+\item \nl{ik eet}
+\item \nl{zij leven}
+\item \nl{hij reist}
+\item \nl{zij leest}
+\item \nl{ik schrijf}
+\item \nl{hij wordt}
+\item \nl{ik vind}
+\item \nl{jullie praten}
+\item \nl{u zegt}
+\item \nl{zij werken}
+\item \nl{wij zitten}
+\item \nl{ik reis}
+\item \nl{jij wordt}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 4.2: Conjugate (irregular)}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{ik ben}
+\item \nl{hij is}
+\item \nl{wij zijn}
+\item \nl{jij hebt}
+\item \nl{hij heeft}
+\item \nl{ik ga}
+\item \nl{zij gaat}
+\item \nl{hij doet}
+\item \nl{wij doen}
+\item \nl{ik kan}
+\item \nl{jullie kunnen}
+\item \nl{hij wil}
+\item \nl{wij willen}
+\item \nl{jij bent}
+\item \nl{ik heb}
+\item \nl{jullie gaan}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 4.3: Stem only}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{ik loop}
+\item \nl{ik leef}
+\item \nl{ik reis}
+\item \nl{ik pak}
+\item \nl{ik schrijf}
+\item \nl{ik lees}
+\item \nl{ik zeg}
+\item \nl{ik geloof}
+\item \nl{ik verlies}
+\item \nl{ik praat}
+\item \nl{ik sta}
+\item \nl{ik sluit}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 4.4: Disappearing t}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Woon je hier?}
+\item \nl{Woont hij hier?}
+\item \nl{Spreekt u Engels?}
+\item \nl{Word je dokter?}
+\item \nl{Wordt je broer dokter?}
+\item \nl{Vind je het leuk?}
+\item \nl{Heb je tijd?}
+\item \nl{Ben je moe?}
+\item \nl{Zijn jullie klaar?}
+\item \nl{Kun je zwemmen?} (also \nl{Kan je})
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 4.5: Spot the error}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Hij werkt in Gent.}
+\item \nl{Ik woon in Luik.}
+\item \nl{Werk je morgen?}
+\item \nl{Wij zijn thuis.}
+\item \nl{Zij hebben twee katten.}
+\item \nl{Ik lees een boek.}
+\item \nl{Hij zit op een stoel.}
+\item \nl{Hij wordt boos.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 5: Nouns: de, het, plurals and diminutives}
+\subsection*{Exercise 5.1: de or het?}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{het huis}
+\item \nl{de tafel}
+\item \nl{het meisje}
+\item \nl{de woning}
+\item \nl{het boek}
+\item \nl{de vrijheid}
+\item \nl{het museum}
+\item \nl{de fiets}
+\item \nl{het kind}
+\item \nl{de politie}
+\item \nl{het huisje}
+\item \nl{de huizen}
+\item \nl{het water}
+\item \nl{de universiteit}
+\item \nl{het moment}
+\item \nl{de dokter}
+\item \nl{het Nederlands}
+\item \nl{de bakkerij}
+\item \nl{het gevoel}
+\item \nl{de kinderen}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 5.2: Plurals}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{de tafels}
+\item \nl{de meisjes}
+\item \nl{de foto's}
+\item \nl{de kinderen}
+\item \nl{de eieren}
+\item \nl{de steden}
+\item \nl{de schepen}
+\item \nl{de dagen}
+\item \nl{de jongens}
+\item \nl{de kamers}
+\item \nl{de glazen}
+\item \nl{de auto's}
+\item \nl{de woorden}
+\item \nl{de brieven}
+\item \nl{de appels} (or \nl{appelen})
+\item \nl{de leden}
+\item \nl{de baby's}
+\item \nl{de stations}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 5.3: Diminutives}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{huisje}
+\item \nl{boekje}
+\item \nl{stoeltje}
+\item \nl{balletje}
+\item \nl{mannetje}
+\item \nl{boompje}
+\item \nl{koninkje}
+\item \nl{glaasje}
+\item \nl{autootje}
+\item \nl{deurtje}
+\item \nl{ringetje}
+\item \nl{armpje}
+\item \nl{tuintje}
+\item \nl{kopje}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 6: Word order, questions and negation}
+\subsection*{Exercise 6.1: Invert it}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Vandaag werk ik thuis.}
+\item \nl{Morgen komt hij om acht uur.}
+\item \nl{Vanavond eten wij vis.}
+\item \nl{Nu ga je naar school.}
+\item \nl{Helaas kunnen zij niet komen.}
+\item \nl{Soms lees ik de krant.}
+\item \nl{In Nederland regent het vaak.}
+\item \nl{Dit jaar wil ik Nederlands leren.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 6.2: Unscramble}
+\begin{enumerate}
+\item \nl{Morgen ga ik naar Brussel.}
+\item \nl{Ik ga elke dag met de fiets naar mijn werk.}
+\item \nl{Waarom leer je Nederlands?}
+\item \nl{Zij leest een boek in de tuin.}
+\item \nl{Om zeven uur eten wij.}
+\item \nl{Kun je mij helpen?}
+\item \nl{Hij geeft zijn moeder bloemen.}
+\end{enumerate}
+\subsection*{Exercise 6.3: niet or geen}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik heb geen fiets.}
+\item \nl{Ik heb de sleutel niet.}
+\item \nl{Het is niet koud.}
+\item \nl{Zij woont niet in Leiden.}
+\item \nl{Wij hebben geen tijd.}
+\item \nl{Hij kan niet zwemmen.}
+\item \nl{Er zijn geen problemen.}
+\item \nl{Ik ken Jan niet.}
+\item \nl{Dat is geen goed idee.}
+\item \nl{Ik begrijp het niet.}
+\item \nl{Ze drinkt geen melk.}
+\item \nl{Dit is niet mijn jas.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 6.4: Ask the question}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Waar woon je?}
+\item \nl{Wanneer kom je?}
+\item \nl{Wie belt er?}
+\item \nl{Wat eet je?}
+\item \nl{Hoe gaat het?}
+\item \nl{Hoeveel katten heb je?}
+\item \nl{Waarom blijf je thuis?}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 7: Adjectives, comparison, demonstratives and possessives}
+\subsection*{Exercise 7.1: Add -e or not}
+\begin{enumerate}
+\item \nl{een nieuwe auto}
+\item \nl{een nieuw huis}
+\item \nl{het oude huis}
+\item \nl{rood}
+\item \nl{dikke boeken}
+\item \nl{geen mooi weer}
+\item \nl{koud water}
+\item \nl{warme melk}
+\item \nl{elk klein kind}
+\item \nl{mijn lieve broer}
+\item \nl{ons grote huis} (possessive counts as definite)
+\item \nl{een houten tafel}
+\item \nl{die vieze man}
+\item \nl{een slim meisje}
+\end{enumerate}
+\subsection*{Exercise 7.2: Compare}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{goedkoper}
+\item \nl{groter}
+\item \nl{duurder}
+\item \nl{het beste}
+\item \nl{liever}
+\item \nl{minder}
+\item \nl{als}
+\item \nl{de warmste}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 7.3: deze, die, dit, dat}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{dit huis}
+\item \nl{die man}
+\item \nl{deze kinderen}
+\item \nl{dat raam}
+\item \nl{deze straat}
+\item \nl{Dit zijn mijn vrienden.}
+\item \nl{die boeken}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 7.4: Possessives}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{ons huis}
+\item \nl{onze tuin}
+\item \nl{onze kinderen}
+\item \nl{haar fiets}
+\item \nl{zijn moeder}
+\item \nl{hun auto}
+\item \nl{uw naam}
+\item \nl{Anna's boek} / \nl{het boek van Anna}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 8: Object pronouns, prepositions and positions}
+\subsection*{Exercise 8.1: Replace with a pronoun}
+\begin{enumerate}
+\item \nl{Ik zie hem.}
+\item \nl{Ik zie haar.}
+\item \nl{Ik lees het.}
+\item \nl{Ik koop hem.}
+\item \nl{Ik bel ze} (\nl{hen}).
+\item \nl{Hij helpt ons.}
+\item \nl{Dit is voor hem.}
+\item \nl{Zij belt hem.}
+\item \nl{Geef het boek aan haar.}
+\item \nl{Ik geef het aan hem.} / \nl{Ik geef het hem.}
+\end{enumerate}
+\subsection*{Exercise 8.2: Prepositions}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{op}
+\item \nl{aan}
+\item \nl{naar}
+\item \nl{om}
+\item \nl{naar}
+\item \nl{voor}
+\item \nl{van}
+\item \nl{op}
+\item \nl{Na}
+\item \nl{sinds}
+\item \nl{over}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 8.3: staan, liggen, zitten, hangen}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{staat}
+\item \nl{ligt}
+\item \nl{zit}
+\item \nl{hangt}
+\item \nl{staan}
+\item \nl{ligt}
+\item \nl{leg}
+\item \nl{zet}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 9: Separable verbs, modals, imperative and the progressive}
+\subsection*{Exercise 9.1: Separable verbs}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik sta om zeven uur op.}
+\item \nl{De trein komt om drie uur aan.}
+\item \nl{Wij gaan vanavond uit.}
+\item \nl{Neem je je paraplu mee?}
+\item \nl{Hij maakt de keuken schoon.}
+\item \nl{Ik nodig mijn buren uit.}
+\item \nl{Vult u het formulier in.}
+\item \nl{Zij komen morgen terug.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 9.2: Split or not}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{opstaan}
+\item \nl{sta \dots\ op}
+\item \nl{op te staan}
+\item \nl{begrijp}
+\item \nl{vertelt}
+\item \nl{te herhalen}
+\item \nl{haalt \dots\ op}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 9.3: Choose the modal}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik kan niet komen.}
+\item \nl{Je mag hier niet parkeren.}
+\item \nl{Je hoeft niet te betalen.}
+\item \nl{Wij moeten nu vertrekken.}
+\item \nl{Wil ze dansen?}
+\item \nl{Mag ik binnenkomen?}
+\item \nl{Zal ik het raam openen?} (\nl{opendoen})
+\item \nl{Kunt u mij helpen?}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 9.4: Imperative and progressive}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Kom maar binnen!}
+\item \nl{Gaat u zitten.}
+\item \nl{Wees stil!}
+\item \nl{Ik ben aan het koken.}
+\item \nl{Ze staan te wachten.}
+\item \nl{Hij ligt in bed te lezen.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 10: Talking about the past}
+\subsection*{Exercise 10.1: Past participles}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{heeft gewerkt}
+\item \nl{heeft gewoond}
+\item \nl{heeft gemaakt}
+\item \nl{heeft geleefd}
+\item \nl{heeft gereisd}
+\item \nl{heeft gefietst}
+\item \nl{heeft gekookt}
+\item \nl{heeft gelachen}
+\item \nl{heeft gehoord}
+\item \nl{is gestopt}
+\item \nl{heeft gepraat}
+\item \nl{heeft geantwoord}
+\item \nl{heeft gespeeld}
+\item \nl{heeft gehoopt}
+\item \nl{heeft gemist}
+\item \nl{is verhuisd}
+\item \nl{heeft betaald}
+\item \nl{heeft verteld}
+\item \nl{heeft opgebeld}
+\item \nl{heeft schoongemaakt}
+\item \nl{heeft geloofd}
+\item \nl{heeft gedanst}
+\item \nl{heeft gegeten}
+\item \nl{heeft gedronken}
+\item \nl{heeft gelezen}
+\item \nl{heeft geschreven}
+\item \nl{is gekomen}
+\item \nl{is gegaan}
+\item \nl{heeft gezien}
+\item \nl{heeft gedaan}
+\item \nl{heeft genomen}
+\item \nl{heeft gegeven}
+\item \nl{heeft geslapen}
+\item \nl{is gebleven}
+\item \nl{heeft gekocht}
+\item \nl{heeft gedacht}
+\item \nl{heeft gebracht}
+\item \nl{is aangekomen}
+\item \nl{heeft begrepen}
+\item \nl{is geweest}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 10.2: Simple past}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{werkte, werkten}
+\item \nl{woonde, woonden}
+\item \nl{maakte, maakten}
+\item \nl{leefde, leefden}
+\item \nl{reisde, reisden}
+\item \nl{fietste, fietsten}
+\item \nl{kookte, kookten}
+\item \nl{lachte, lachten}
+\item \nl{hoorde, hoorden}
+\item \nl{stopte, stopten}
+\item \nl{praatte, praatten}
+\item \nl{antwoordde, antwoordden}
+\item \nl{speelde, speelden}
+\item \nl{hoopte, hoopten}
+\item \nl{miste, misten}
+\item \nl{verhuisde, verhuisden}
+\item \nl{betaalde, betaalden}
+\item \nl{vertelde, vertelden}
+\item \nl{belde op, belden op}
+\item \nl{maakte schoon, maakten schoon}
+\item \nl{geloofde, geloofden}
+\item \nl{danste, dansten}
+\item \nl{at, aten}
+\item \nl{dronk, dronken}
+\item \nl{gaf, gaven}
+\item \nl{nam, namen}
+\item \nl{sprak, spraken}
+\item \nl{kwam, kwamen}
+\item \nl{ging, gingen}
+\item \nl{stond, stonden}
+\item \nl{zag, zagen}
+\item \nl{keek, keken}
+\item \nl{bleef, bleven}
+\item \nl{schreef, schreven}
+\item \nl{vond, vonden}
+\item \nl{kocht, kochten}
+\item \nl{bracht, brachten}
+\item \nl{viel, vielen}
+\item \nl{sliep, sliepen}
+\item \nl{zei, zeiden}
+\item \nl{vroeg, vroegen}
+\item \nl{hield, hielden}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 10.3: hebben or zijn}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik heb gewerkt.}
+\item \nl{Zij is gekomen.}
+\item \nl{Wij zijn naar huis gegaan.}
+\item \nl{Hij is ziek geworden.}
+\item \nl{Ik heb soep gegeten.}
+\item \nl{Het is snel gebeurd.}
+\item \nl{Jullie zijn lang gebleven.}
+\item \nl{De les is begonnen.}
+\item \nl{Ik heb een uur gezwommen.}
+\item \nl{Ik ben naar de overkant gezwommen.}
+\item \nl{Ze heeft me opgebeld.}
+\item \nl{De trein is vertrokken.}
+\item \nl{Ik heb de rekening betaald.}
+\item \nl{Hij is vroeg opgestaan.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 10.4: Tell the story}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik woonde in Breda.}
+\item \nl{Het regende.}
+\item \nl{Wij waren moe.}
+\item \nl{Hij had honger.}
+\item \nl{Ze ging naar school.}
+\item \nl{Ik kon niet slapen.}
+\item \nl{Jullie dronken thee.}
+\item \nl{Ik las veel.}
+\item \nl{De kinderen speelden buiten.}
+\item \nl{Hij moest werken.}
+\item \nl{Ik wist het niet.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 10.5: Already done}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{De film was al begonnen.}
+\item \nl{Ik had al gegeten.}
+\item \nl{Ze waren al vertrokken.}
+\item \nl{Hij had het boek al gelezen.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 11: Future, conditional and wishes}
+\subsection*{Exercise 11.1: Future}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik ga koken.}
+\item \nl{Ik zal je bellen, dat beloof ik.}
+\item \nl{De trein vertrekt om zes uur.}
+\item \nl{Het gaat regenen.}
+\item \nl{Zullen we dansen?}
+\item \nl{Ze zal wel moe zijn.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 11.2: Hypotheses}
+\begin{enumerate}
+\item \nl{Als ik tijd had, zou ik meer lezen.}
+\item \nl{Als ik jou was, zou ik blijven.}
+\item \nl{Als hij hier woonde, zou hij fietsen.}
+\item \nl{Als we geld hadden, zouden we een huis kopen.}
+\item \nl{Als ik het geweten had, zou ik gebeld hebben.}
+\end{enumerate}
+\subsection*{Exercise 11.3: Make it polite}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Zou je het raam kunnen sluiten?}
+\item \nl{Ik zou graag een kaartje willen.}
+\item \nl{Zou u mij kunnen helpen?}
+\item \nl{Je zou moeten rusten.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 12: Linking clauses: conjunctions and subordinate order}
+\subsection*{Exercise 12.1: Join with the conjunction}
+\begin{enumerate}
+\item \nl{Ik blijf thuis omdat het regent.}
+\item \nl{Ik blijf thuis, want het regent.}
+\item \nl{Ik denk dat hij morgen komt.}
+\item \nl{Ze werkt terwijl hij slaapt.}
+\item \nl{Hij gaat uit hoewel hij moe is.}
+\item \nl{Toen ik klein was, woonde ik in Luik.}
+\item \nl{Als je tijd hebt, bel me.}
+\item \nl{Ik eet voordat ik wegga.}
+\item \nl{Ik spreek langzaam zodat je me begrijpt.}
+\item \nl{Ik weet dat hij gebeld heeft.} (or \nl{heeft gebeld})
+\item \nl{Ze is ziek, dus ze komt niet.}
+\item \nl{Ze is ziek. Daarom komt ze niet.}
+\end{enumerate}
+\subsection*{Exercise 12.2: als, toen or wanneer}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Toen}
+\item \nl{Als}
+\item \nl{Wanneer}
+\item \nl{als} (repeated action)
+\item \nl{Toen}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 12.3: Report it}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Tom zegt dat hij honger heeft.}
+\item \nl{Ze vraagt of je komt.} / \nl{of ik kom}
+\item \nl{Hij vraagt waar het station is.}
+\item \nl{Lisa zegt dat ze niet kan slapen.}
+\item \nl{Ik vraag me af hoe laat het is.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 13: Relative clauses}
+\subsection*{Exercise 13.1: die, dat, wat, wie, waar}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{die}
+\item \nl{dat}
+\item \nl{die}
+\item \nl{wat}
+\item \nl{wie}
+\item \nl{waar}
+\item \nl{wat}
+\item \nl{dat}
+\item \nl{waar}
+\item \nl{wat}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 13.2: Combine}
+\begin{enumerate}
+\item \nl{Ik heb een hond die oud is.}
+\item \nl{Dit is het huis waarin ik woon.}
+\item \nl{Daar is de collega met wie ik gewerkt heb.}
+\item \nl{Het boek dat je me gaf, is goed.}
+\item \nl{De film waar we naar keken, was saai.}
+\end{enumerate}
+\section*{Chapter 14: Reflexives, infinitives and verb stacks}
+\subsection*{Exercise 14.1: Reflexives}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{me}
+\item \nl{je}
+\item \nl{zich}
+\item \nl{ons}
+\item \nl{zich}
+\item \nl{je}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 14.2: te, om te, or nothing}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{te}
+\item --
+\item \nl{om}
+\item --
+\item \nl{te}
+\item --
+\item \nl{te}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 14.3: Double infinitive}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik heb willen komen.}
+\item \nl{Hij heeft niet kunnen slapen.}
+\item \nl{We zijn gaan eten.}
+\item \nl{Ik heb haar zien vertrekken.}
+\item \nl{Ze heeft haar haar laten knippen.}
+\end{enumerate}
+\end{multicols}
+\section*{Chapter 15: The many faces of er}
+\subsection*{Exercise 15.1: Which er?}
+\begin{multicols}{2}
+\begin{enumerate}
+\item existential
+\item quantity
+\item place
+\item pronominal
+\item passive
+\item quantity
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 15.2: Replace the underlined phrase}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ik schrijf ermee.}
+\item \nl{Ik wacht erop.}
+\item \nl{Zij praat er vaak over.}
+\item \nl{Hij houdt ervan.}
+\item \nl{Waar kijk je naar?}
+\item \nl{Ik denk er niet aan.}
+\item \nl{Hier ben ik blij mee.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 15.3: Translate}
+\begin{enumerate}
+\item \nl{Er is een probleem.}
+\item \nl{Er zijn (zitten) twee katten in de tuin.}
+\item \nl{Ik heb er vijf.}
+\item \nl{Ik ben er geweest.}
+\item \nl{Waar heb je het over?} / \nl{Waarover praat je?}
+\end{enumerate}
+\section*{Chapter 16: The passive and reported information}
+\subsection*{Exercise 16.1: Make it passive}
+\begin{enumerate}
+\item \nl{De soep wordt door de kok gemaakt.}
+\item \nl{Het huis werd in 1900 gebouwd.}
+\item \nl{Mijn fiets is gestolen.}
+\item \nl{Het formulier moet ingevuld worden.}
+\item \nl{Hier wordt Frans gesproken.}
+\item \nl{De man was door de politie gearresteerd.}
+\item \nl{De winkel zal gesloten worden.}
+\item \nl{Er werd gelachen.}
+\end{enumerate}
+\section*{Chapter 17: Sounding natural: particles, register and writing}
+\subsection*{Exercise 17.1: Add the particle}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Wacht even.}
+\item \nl{Ga maar zitten.}
+\item \nl{Je komt toch?}
+\item \nl{Het komt wel goed.}
+\item \nl{Geen probleem, hoor.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 17.2: Formal or informal}
+\begin{enumerate}
+\item \nl{Geachte heer/mevrouw, zou u mij kunnen helpen?}
+\item \nl{Groetjes}
+\item \nl{Alvast hartelijk dank.}
+\item \nl{Laat je even weten hoe laat je komt?}
+\end{enumerate}
+\subsection*{Exercise 17.3: Write it}
+\begin{enumerate}
+\item \nl{Geachte mevrouw, meneer, helaas kan ik donderdag om tien uur niet komen, omdat ik moet werken. Zou het mogelijk zijn om een nieuwe afspraak te maken? Volgende week kan ik op maandag en vrijdag. Alvast bedankt. Met vriendelijke groet, Alex Martin}
+\item \nl{Hoi Sam! Heb je zaterdag zin om bij ons te komen eten? Ik ga lasagne maken. Kom maar rond zeven uur. Je hoeft niets mee te nemen, hoor. Laat je even weten of je kunt? Groetjes, Alex}
+\item \nl{Ik sta om zeven uur op en ik ontbijt met een boterham en koffie. Daarna fiets ik naar mijn werk. Om half een eet ik met mijn collega's. Na het werk doe ik boodschappen en kook ik. 's Avonds leer ik Nederlands voordat ik ga slapen.}
+\end{enumerate}
+\section*{Chapter 18: Growing your vocabulary: word building, idioms, false friends}
+\subsection*{Exercise 18.1: Compounds}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{de voordeur}, front door
+\item \nl{het ziekenhuisbed}, hospital bed
+\item \nl{het woordenboek}, dictionary
+\item \nl{de slaapkamer}, bedroom
+\item \nl{de fietsenmaker}, bicycle repairer
+\item \nl{de kinderstoel}, high chair
+\item \nl{het treinkaartje}, train ticket
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 18.2: Build the word}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{de gezondheid}
+\item \nl{drinkbaar}
+\item \nl{dakloos}
+\item \nl{de werkster}
+\item \nl{onmogelijk}
+\item \nl{vriendelijk}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 18.3: kennen or weten, and friends}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Ken}
+\item \nl{weet}
+\item \nl{Ken}
+\item \nl{weet}
+\item \nl{luister}
+\item \nl{haal}
+\item \nl{zoek}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 18.4: False friends}
+\begin{multicols}{2}
+\begin{enumerate}
+\item I'm stuck in a traffic jam.
+\item She is very clever.
+\item I'll phone you tomorrow.
+\item If need be, we can phone.
+\item What a kind man.
+\item The child was well-behaved.
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 18.5: Idioms}
+\begin{enumerate}
+\item \nl{Het regent pijpenstelen.}
+\item \nl{Ik heb het eindelijk onder de knie.}
+\item \nl{Van computers heb ik geen kaas gegeten.}
+\item \nl{We kijken de kat uit de boom.}
+\item \nl{Het examen was een eitje.}
+\end{enumerate}
+\section*{Chapter 19: Reading, listening and keeping going}
+\subsection*{Exercise 19.1: Comprehension A1}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Noor woont in Haarlem.}
+\item \nl{Om half acht (7.30).}
+\item \nl{Thee.}
+\item \nl{Met de fiets.}
+\item \nl{'s Avonds.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 19.2: Comprehension A2}
+\begin{multicols}{2}
+\begin{enumerate}
+\item false: \nl{vorige maand}
+\item true
+\item false: \nl{het regende de hele dag}
+\item true
+\item false: \nl{op de grond}
+\item \nl{Omdat hij nog in de auto stond.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 19.3: Comprehension B1--B2}
+\begin{enumerate}
+\item No; sustained investment in safe cycle paths matters too.
+\item Protests against dangerous traffic.
+\item The paths have become too busy, especially with e-bikes.
+\item The speed of e-bikes.
+\item No, it remains to be seen.
+\item \nl{Er wordt daarom gepraat} (also \nl{is er veel geld uitgegeven}).
+\end{enumerate}
+\section*{Chapter 20: Final review}
+\subsection*{Exercise 20.1: Mixed translation}
+\begin{enumerate}
+\item \nl{Gisteren heb ik een nieuwe fiets gekocht.}
+\item \nl{Ik denk niet dat ze komt.}
+\item \nl{Als het niet geregend had, zouden we gefietst hebben.}
+\item \nl{Het huis dat ze bouwen, is heel groot.}
+\item \nl{Je hoeft het vandaag niet te doen.}
+\item \nl{Waar wacht je op?}
+\item \nl{Ik leer al twee jaar Nederlands.}
+\item \nl{Hij heeft niet kunnen slapen.}
+\item \nl{Er wordt veel werk gedaan.}
+\item \nl{Ze belde me op toen ik aan het eten was.}
+\item \nl{Zou u wat langzamer kunnen spreken, alstublieft?}
+\item \nl{Het is kwart voor drie.}
+\end{enumerate}
+\subsection*{Exercise 20.2: Error hunt}
+\begin{multicols}{2}
+\begin{enumerate}
+\item \nl{Morgen ga ik naar Gent.}
+\item \nl{\dots omdat ik ziek ben.}
+\item \nl{Een groot huis.}
+\item \nl{Ik ben naar huis gegaan.}
+\item \nl{Ik heb geen auto.}
+\item \nl{Het meisje dat daar loopt.}
+\item \nl{Zij is ouder dan ik.}
+\item \nl{Ik heb gewerkt.}
+\item \nl{Ik denk eraan.}
+\item \nl{Kun je helpen?}
+\item \nl{Ik wil slapen.}
+\item \nl{Gisteren heb ik gewerkt.}
+\end{enumerate}
+\end{multicols}
+\subsection*{Exercise 20.3: Transformation chain}
+\begin{enumerate}
+\item \nl{Leest Anna een dik boek?}
+\item \nl{Anna leest geen dik boek.}
+\item \nl{Anna heeft een dik boek gelezen.}
+\item \nl{Vandaag leest Anna een dik boek.}
+\item \nl{Ik zie dat Anna een dik boek leest.}
+\item \nl{Een dik boek wordt door Anna gelezen.}
+\item \nl{Anna leest het.}
+\item \nl{Het boek dat Anna leest, is dik.}
+\end{enumerate}
+}
+\end{document}

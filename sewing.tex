@@ -1,0 +1,2324 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathmorphing}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=2em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small Sewing: From First Stitch to Fitted Garment}
+\fancyfoot[C]{\thepage}
+
+% ---------- Boxes: one colour per purpose ----------
+\tcbset{course/.style={enhanced,breakable,fonttitle=\bfseries,arc=2pt,boxrule=0.6pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=9pt,after skip=9pt}}
+\newtcolorbox{terms}{course,colback=blue!4,colframe=blue!60!black,title={Terminology}}
+\newtcolorbox{nuance}{course,colback=orange!6,colframe=orange!80!black,title={Nuance: it depends}}
+\newtcolorbox{compare}[1]{course,colback=violet!4,colframe=violet!75!black,title={Compare: #1}}
+\newtcolorbox{tip}{course,colback=green!5,colframe=green!45!black,title={Workroom tip}}
+\newtcolorbox{warn}{course,colback=red!4,colframe=red!70!black,title={Watch out}}
+\newtcolorbox{steps}[1]{course,colback=cyan!4,colframe=cyan!45!black,title={Step by step: #1}}
+\newtcolorbox{goals}{course,colback=yellow!8,colframe=yellow!45!black,title={What you will be able to do}}
+
+\newcounter{exset}[chapter]
+\renewcommand{\theexset}{\thechapter.\Alph{exset}}
+\newtcolorbox{exbox}[1]{course,colback=teal!4,colframe=teal!70!black,
+  title={Exercise set \theexset: #1}}
+\newenvironment{exset}[2]{\refstepcounter{exset}\begin{exbox}{#2}\label{ex:#1}}{\end{exbox}}
+\newtcolorbox{drill}[1]{course,colback=brown!7,colframe=brown!80!black,title={Practical drill: #1}}
+\newcommand{\ans}[1]{\subsection*{Set \ref{ex:#1} (page \pageref{ex:#1})}}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\selfcheck}{\par\smallskip\textbf{Self-check (all must pass):}}
+\newcommand{\blank}{\underline{\hspace{2.2cm}}}
+
+\tikzset{lbl/.style={font=\footnotesize},
+  stitch/.style={line width=1.4pt,red!75!black},
+  cloth/.style={line width=2.6pt,blue!55!black},
+  cloth2/.style={line width=2.6pt,teal!65!black},
+  arr/.style={-{Stealth[length=2.2mm]},thin}}
+
+\begin{document}
+
+% ---------- Title page ----------
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Sewing\par}
+\vspace{0.6cm}
+{\LARGE From First Stitch to Fitted Garment\par}
+\vspace{0.4cm}
+{\large A step-by-step course with terminology, comparisons, drills and answer key\par}
+\vspace{2.2cm}
+\begin{tikzpicture}
+  % spool
+  \fill[brown!35] (-3.6,-1.4) rectangle (-1.6,-1.0);
+  \fill[brown!35] (-3.6,1.0) rectangle (-1.6,1.4);
+  \fill[red!65!black] (-3.3,-1.0) rectangle (-1.9,1.0);
+  \foreach \y in {-0.8,-0.6,...,0.8} {\draw[red!40] (-3.3,\y) -- (-1.9,\y+0.1);}
+  % thread
+  \draw[red!65!black,line width=1.2pt] (-1.9,0.3) .. controls (0,2.2) and (0.5,-2.2) .. (2.45,1.55);
+  % needle
+  \draw[line width=3pt,gray!70] (1,-1.6) -- (2.6,1.8);
+  \draw[white,line width=1pt] (2.33,1.23) -- (2.52,1.63);
+\end{tikzpicture}
+\vfill
+{\large December 2026\par}
+\end{titlepage}
+
+% ---------- Blank page ----------
+\thispagestyle{empty}\null\newpage
+
+\pagenumbering{roman}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\chapter*{How to use this course}
+\addcontentsline{toc}{chapter}{How to use this course}
+\markboth{How to use this course}{}
+The course runs in four parts. Each one assumes the ones before it.
+
+\begin{tabularx}{\textwidth}{L{3.2cm}Y}
+\toprule
+\textbf{Part} & \textbf{What it builds}\\
+\midrule
+I. Foundations & Safety, tools, fibres, fabrics, needles, thread and hand stitches.\\
+II. The machine & Running a sewing machine, first seams, pressing, seam finishes, hems.\\
+III. Garments & Patterns, cutting, shaping, closures, components and knits.\\
+IV. Advanced & Fitting, pattern drafting, tailoring, mending, industry practice, projects.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{The learning loop.} Read a section, do the exercise set \emph{without looking back}, check the answers in the key at the end, then do the practical drill on fabric. Reading about a seam and sewing one are different skills; the drills are not optional.
+
+\textbf{Box colours.}
+\begin{itemize}
+\item Blue: terminology. Orange: nuance. Violet: comparisons with pros and cons.
+\item Green: workroom tips. Red: warnings. Cyan: step-by-step procedures.
+\item Teal: written exercises. Brown: practical drills on fabric.
+\end{itemize}
+
+\textbf{Units.} Metric is primary; inches are approximate. A sewing pattern states its own \emph{seam allowance}, and that statement always overrides any default given here.
+
+\textbf{Mastery rule.} Move on when you score at least 80\% on the written sets and your drill passes every point of its self-check. Otherwise repeat the drill on a fresh piece of fabric.
+\part{Foundations}
+
+% =====================================================
+\chapter{Sewing, safety and the toolkit}
+\begin{goals}
+Say what sewing does mechanically, work safely, and choose the right tool for cutting, measuring, marking and holding.
+\end{goals}
+
+\section{What sewing is}
+Sewing joins, finishes, shapes or decorates flexible material by passing thread through it. Almost every task is one of four jobs:
+\begin{itemize}
+\item \term{Join}: hold two or more layers together (a \emph{seam}).
+\item \term{Neaten}: stop a raw edge from fraying (a \emph{finish} or a \emph{hem}).
+\item \term{Shape}: turn flat cloth into a three-dimensional form (\emph{darts}, \emph{gathers}, curved seams).
+\item \term{Embellish or repair}: decoration and mending.
+\end{itemize}
+When you are unsure what to do, ask which of the four jobs you are doing. It narrows the choices immediately.
+
+\begin{terms}
+\term{Sewist}: a person who sews (a modern neutral word). \term{Dressmaker}: makes mainly women's garments to measure. \term{Tailor}: makes structured garments, typically suits and coats. \term{Machinist} or \term{sewing machine operator}: sews in industrial production. \term{Haberdashery} (UK) or \term{notions} (US): small supplies such as zips, buttons, elastic and thread.
+\end{terms}
+
+\section{Safety}
+\begin{itemize}
+\item Keep fingers beside the \term{presser foot}, never in front of the needle's path.
+\item Remove pins \emph{before} they reach the needle. A struck pin can break the needle and throw a fragment.
+\item Switch the machine off before changing a needle or clearing a jam.
+\item Never leave an iron face down. Steam burns faster than you expect.
+\item Cut away from the hand that holds the work, especially with a rotary cutter. Close its blade every time you put it down.
+\item Store needles and pins in a cushion or closed tin; count them if children or pets are around.
+\end{itemize}
+
+\section{The toolkit}
+\begin{longtable}{L{3.6cm}L{7.3cm}L{3.6cm}}
+\toprule
+\textbf{Tool} & \textbf{Purpose} & \textbf{Priority}\\
+\midrule\endhead
+Fabric shears & Cutting cloth only; long blades, offset handle & Essential\\
+Thread snips & Trimming thread ends close & Essential\\
+Pinking shears & Zig-zag edge that slows fraying & Optional\\
+Rotary cutter and mat & Fast, accurate cutting on a flat surface & Optional\\
+Seam ripper (unpicker) & Removing stitches & Essential\\
+Tape measure & Body and curved measurements & Essential\\
+Seam gauge & Short, repeated measurements (hems, allowances) & Essential\\
+Clear ruler, French curve, hip curve & Drafting and altering patterns & Later\\
+Pins and pincushion & Holding layers & Essential\\
+Clips & Holding thick, delicate or unpinnable material & Useful\\
+Tailor's chalk, washable pen & Transferring marks & Essential\\
+Tracing wheel and carbon & Transferring long lines & Useful\\
+Hand needles, thimble & Hand work & Essential\\
+Iron and ironing board & Pressing, half of good sewing & Essential\\
+Pressing cloth & Protecting fabric from shine and scorch & Essential\\
+Tailor's ham, sleeve board, clapper & Pressing curves, tubes and flat crisp seams & Later\\
+Bodkin or safety pin & Threading elastic and cords & Useful\\
+Point turner & Pushing out corners & Useful\\
+\bottomrule
+\end{longtable}
+
+\begin{compare}{Ways to cut fabric}
+\begin{tabularx}{\linewidth}{L{2.6cm}YY}
+\toprule
+ & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Shears & Cheap, no mat, good control on curves & Lifts the fabric, so slippery cloth can shift\\
+Rotary cutter & Fabric stays flat; very clean straight lines; cuts stacks & Needs mat and weights; easy to cut yourself; tight curves are harder\\
+Electric cutter & Fast through many layers & Costly; a production tool, imprecise on one delicate layer\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\begin{compare}{Ways to mark fabric}
+\begin{tabularx}{\linewidth}{L{2.8cm}YY}
+\toprule
+ & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Chalk & Cheap, brushes off & Lines can be thick or fade while handled\\
+Water-soluble pen & Fine, visible line & Heat may set some inks; water may spot silk\\
+Air-erasable pen & No washing & May vanish before you finish\\
+Tracing wheel & Quick, continuous lines & Carbon can stain; wheel marks delicate cloth\\
+Tailor's tacks (thread) & Safe on almost anything, marks both layers & Slow\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\begin{nuance}
+``Never cut paper with fabric shears'' is good practice: paper and its fillers dull a fine edge faster than most cloth. But cloth also dulls blades, and synthetics or gritty denim can be harsh. The real rule is to keep one well-sharpened pair for cloth and expect to have it sharpened.
+\end{nuance}
+
+\begin{exset}{tools1}{Choose the tool}
+Name the best tool for each job.
+\begin{enumerate}
+\item Removing a line of wrong stitches.
+\item Checking a 2 cm hem depth every few centimetres.
+\item Holding two layers of leather together.
+\item Pressing a curved bust dart.
+\item Marking a dart point on white silk organza.
+\item Measuring around the hips.
+\item Threading elastic through a waist casing.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{tools2}{True or false, and justify}
+\begin{enumerate}
+\item It is fine to sew slowly over pins if the machine is a good one.
+\item A rotary cutter is better than shears in every situation.
+\item A water-soluble pen is always safe on any fabric.
+\item Switching off before changing a needle is unnecessary if your foot is off the pedal.
+\item The pattern's seam allowance overrides general advice.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Straight and curved cutting}
+On scrap cotton, rule five straight lines 20 cm long and three circles 8 cm across. Cut all of them with shears, keeping the lower blade resting on the table and not closing the blades fully at the end of each cut.
+\selfcheck
+\begin{itemize}
+\item No edge strays more than 2 mm from its line.
+\item Straight edges have no step or ``saw tooth'' between cuts.
+\item Circles have no corners.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Fibres and fabrics}
+\begin{goals}
+Separate \emph{fibre} from \emph{construction}, find the grain, predict how a cloth behaves, and prepare it before cutting.
+\end{goals}
+
+\section{Fibre, yarn, fabric}
+\term{Fibres} are twisted into \term{yarns}; yarns are woven or knitted into \term{fabric}. Fibres can also be matted directly into non-wovens such as felt. A fabric name usually describes \emph{construction}, not fibre: satin may be silk or polyester, jersey may be cotton, wool or viscose.
+
+\begin{longtable}{L{2.4cm}L{2.8cm}L{4.7cm}L{4.7cm}}
+\toprule
+\textbf{Fibre} & \textbf{Family} & \textbf{Strengths} & \textbf{Weaknesses}\\
+\midrule\endhead
+Cotton & Natural, plant & Easy to sew, breathable, takes heat & Creases, shrinks, slow to dry\\
+Linen (flax) & Natural, plant & Strong, cool, ages well & Creases heavily, frays\\
+Wool & Natural, animal & Warm, springy, mouldable with steam & Can felt and shrink; moths\\
+Silk & Natural, animal & Strong for its fineness, lustre, drape & Water spots, slippery, cost\\
+Viscose/rayon & Regenerated cellulose & Fluid drape, absorbent & Weak when wet, frays, shrinks\\
+Lyocell, modal & Regenerated cellulose & Drape, softness, better wet strength & Surface may pill or fibrillate\\
+Polyester & Synthetic & Durable, crease-resistant, cheap & Static, low breathability, hard to press\\
+Nylon (polyamide) & Synthetic & Very strong, light & Heat-sensitive, slippery\\
+Elastane (spandex) & Synthetic & High stretch and recovery & Damaged by heat and chlorine\\
+\bottomrule
+\end{longtable}
+
+\begin{compare}{Natural versus synthetic}
+Natural fibres generally press sharply and feel breathable, but shrink and crease. Synthetics resist creasing and wear and cost less, but melt under a hot iron and hold a press poorly. \textbf{Blends} trade off: polyester--cotton creases less than cotton and breathes less than cotton. Neither family is ``better''; a rain shell and a summer shirt want different things. Environmental impact is also mixed: cotton needs land and often much water, synthetics come from fossil feedstock and shed microfibres.
+\end{compare}
+
+\section{Weave and knit}
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+% plain weave
+\foreach \i in {0,...,5} {
+  \foreach \j in {0,...,5} {
+    \pgfmathparse{int(mod(\i+\j,2))}
+    \ifnum\pgfmathresult=0 \fill[blue!45] (\i,\j) rectangle ++(1,1);
+    \else \fill[orange!45] (\i,\j) rectangle ++(1,1);\fi
+    \draw[white] (\i,\j) rectangle ++(1,1);}}
+\node[lbl] at (3,-0.8) {Plain weave};
+% twill
+\begin{scope}[xshift=8cm]
+\foreach \i in {0,...,5} {
+  \foreach \j in {0,...,5} {
+    \pgfmathparse{int(mod(\i-\j+8,4))}
+    \ifnum\pgfmathresult<2 \fill[blue!45] (\i,\j) rectangle ++(1,1);
+    \else \fill[orange!45] (\i,\j) rectangle ++(1,1);\fi
+    \draw[white] (\i,\j) rectangle ++(1,1);}}
+\node[lbl] at (3,-0.8) {2/2 twill (diagonal rib)};
+\end{scope}
+% knit loops
+\begin{scope}[xshift=16cm]
+\foreach \y in {0.6,2,3.4,4.8} {
+  \foreach \x in {0,1.5,3,4.5} {
+    \draw[blue!60!black,line width=1.6pt] (\x,\y) .. controls (\x+0.9,\y+0.1) and (\x-0.2,\y+1.6) .. (\x+0.75,\y+1.6)
+      .. controls (\x+1.7,\y+1.6) and (\x+0.6,\y+0.1) .. (\x+1.5,\y);}}
+\node[lbl] at (3,-0.8) {Weft knit (interlocked loops)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{terms}
+\term{Warp}: lengthwise yarns held on the loom. \term{Weft} (filling): crosswise yarns. \term{Selvedge}: the finished long edge. \term{Lengthwise grain}: parallel to the selvedge. \term{Crosswise grain}: selvedge to selvedge. \term{Bias}: any diagonal; \term{true bias} is $45^\circ$. \term{Drape}: how cloth falls. \term{Hand}: how it feels. \term{GSM}: grams per square metre, a measure of weight. \term{Nap}: a surface that looks or feels different by direction (velvet, corduroy). \term{Right side (RS)} is the face shown outside; \term{wrong side (WS)} is the reverse.
+\end{terms}
+
+\section{Grain}
+\begin{center}
+\begin{tikzpicture}
+\fill[blue!8] (0,0) rectangle (7,4);
+\draw[line width=3pt,blue!60!black] (0,0) -- (0,4) (7,0) -- (7,4);
+\draw[{Stealth}-{Stealth},thick] (1.2,0.4) -- (1.2,3.6) node[midway,right,lbl,align=left] {lengthwise\\(least stretch)};
+\draw[{Stealth}-{Stealth},thick] (3.2,0.8) -- (6.6,0.8) node[midway,above,lbl] {crosswise (slight give)};
+\draw[{Stealth}-{Stealth},thick,red!70!black] (3.6,1.7) -- (5.4,3.5) node[midway,right,lbl] {true bias $45^\circ$ (most stretch)};
+\node[lbl,rotate=90] at (-0.3,2) {selvedge};
+\node[lbl,rotate=90] at (7.3,2) {selvedge};
+\end{tikzpicture}
+\end{center}
+
+Garments are usually cut with the lengthwise grain running vertically, because it is the most stable. Bias-cut garments use the diagonal for fluid drape, at the price of stretching out, uneven hems and more fabric.
+
+\begin{compare}{Woven versus knit}
+\begin{tabularx}{\linewidth}{L{2.7cm}YY}
+\toprule
+ & \textbf{Woven} & \textbf{Knit}\\
+\midrule
+Structure & Interlaced yarns & Interlocked loops\\
+Stretch & Little, except on bias or with elastane & Usually considerable\\
+Fraying & Frays at raw edges & Rarely frays; may curl or ladder\\
+Fit method & Darts, seams, ease & Often stretch and negative ease\\
+Stitch needed & Straight lockstitch is fine & A stitch that can stretch\\
+Beginner view & Stable, easy to control & Forgiving to fit, trickier to sew\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\section{Common fabrics}
+\begin{longtable}{L{3cm}L{3cm}L{4.5cm}L{4.1cm}}
+\toprule
+\textbf{Fabric} & \textbf{Structure} & \textbf{Typical use} & \textbf{Difficulty}\\
+\midrule\endhead
+Quilting cotton, poplin & Plain weave & Bags, shirts, quilts & Easy\\
+Canvas, duck & Heavy plain weave & Totes, aprons & Easy, but bulky seams\\
+Denim & Usually warp-faced twill & Jeans, jackets & Medium (thickness)\\
+Lawn, voile & Light plain weave & Blouses, linings & Medium\\
+Flannel & Brushed weave & Shirts, pyjamas & Easy\\
+Satin, charmeuse & Satin weave & Evening wear & Hard (slips, shows marks)\\
+Chiffon, georgette & Sheer plain weave, twisted yarns & Overlays & Hard\\
+Jersey & Single weft knit & T-shirts & Medium (curls)\\
+Interlock & Double knit & Baby clothes, tops & Easy to medium\\
+Rib & Alternating knit and purl columns & Cuffs, necklines & Medium\\
+Fleece & Brushed knit & Jackets, blankets & Easy\\
+Velvet & Pile weave or knit & Formal wear & Hard (nap, crushes)\\
+\bottomrule
+\end{longtable}
+
+\section{Preparing fabric}
+\begin{steps}{pre-treatment}
+\begin{enumerate}
+\item Read the care label or bolt end.
+\item Finish the cut ends (zig-zag) if the cloth frays badly.
+\item Wash and dry it the way the finished item will be cleaned. Dry-clean-only wool can be steamed instead.
+\item Press flat.
+\item Square the grain: make sure the fold lies with both selvedges aligned and no diagonal wrinkles. Pulling on the bias can correct mild skew.
+\end{enumerate}
+\end{steps}
+\begin{nuance}
+Pre-washing prevents shrinkage surprises, but some quilters skip it for a crinkled antique look or to keep pre-cut pieces in size. That is acceptable only if every fabric in the item behaves alike and colours will not bleed.
+\end{nuance}
+
+\begin{exset}{fab1}{Fibre or construction?}
+Label each word F (fibre), C (construction), or B (a trade name or word used for both a fibre type and fabrics made of it).
+\begin{enumerate}
+\item satin \item linen \item twill \item polyester \item jersey \item silk \item velvet \item wool
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{fab2}{Grain}
+\begin{enumerate}
+\item Which direction normally stretches least?
+\item At what angle is true bias?
+\item A skirt hem sags unevenly after a week on a hanger. What is the likely reason?
+\item You have a cut piece with no selvedge. How can you find the grain?
+\item Why must all pieces of a corduroy garment usually face the same way?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{fab3}{Pick a fabric (multiple choice)}
+\begin{enumerate}
+\item First tote bag: (a) chiffon (b) cotton canvas (c) stretch velvet.
+\item Close-fitting T-shirt: (a) poplin (b) cotton--elastane jersey (c) duck.
+\item Bias-cut evening dress: (a) viscose or silk satin (b) heavy denim (c) fleece.
+\item Hot-weather shirt: (a) polyester satin (b) linen or cotton lawn (c) coating wool.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Fabric swatch book}
+Collect six different fabrics. For each, staple a $10\times10$\,cm swatch to a card and record: woven or knit; guessed fibre; stretch in cm when 10\,cm is pulled gently lengthwise, crosswise and on the bias; how far it frays after rubbing; iron setting.
+\selfcheck
+\begin{itemize}
+\item Every woven stretches most on the bias (unless it contains elastane).
+\item Your stretch figures are converted to percent: $\dfrac{\text{stretched}-10}{10}\times100$.
+\item Fibre guesses are compared with the label wherever one exists.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Needles and thread}
+\begin{goals}
+Read needle and thread sizes and match needle, thread and stitch to the fabric.
+\end{goals}
+
+\section{Machine needle anatomy}
+\begin{center}
+\begin{tikzpicture}
+\fill[gray!55] (0,0) rectangle (2,0.55);
+\fill[gray!40] (2,0.12) rectangle (7.4,0.43);
+\fill[gray!40] (7.4,0.12) -- (8.4,0.275) -- (7.4,0.43) -- cycle;
+\draw[white,line width=1.8pt] (6.7,0.275) -- (7.3,0.275);
+\draw[gray!80] (2.2,0.33) -- (6.7,0.33);
+\draw[arr] (1,1.3) node[above,lbl] {shank (flat side on domestic needles)} -- (1,0.6);
+\draw[arr] (3.4,-0.8) node[below,lbl] {blade with long groove} -- (4,0.1);
+\draw[arr] (7,1.3) node[above,lbl] {eye} -- (7,0.45);
+\draw[arr] (6.3,-0.8) node[below,lbl] {scarf} -- (6.4,0.1);
+\draw[arr] (8.3,-0.8) node[below,lbl] {point} -- (8.3,0.2);
+\end{tikzpicture}
+\end{center}
+The \term{long groove} shelters the thread on the way down. The \term{scarf} is a hollow that lets the hook pass close and catch the thread loop. A bent or blunt needle misses that loop, which appears as \term{skipped stitches}.
+
+\section{Needle size and type}
+Sizes are often written as \texttt{80/12}: 80 is the metric number (blade diameter in hundredths of a millimetre, so 0.80\,mm) and 12 is the Singer number. Bigger number, thicker needle.
+
+\begin{tabularx}{\textwidth}{L{2cm}YL{2cm}Y}
+\toprule
+\textbf{Size} & \textbf{Fabric} & \textbf{Size} & \textbf{Fabric}\\
+\midrule
+60/8 & Chiffon, organza & 90/14 & Canvas, light denim\\
+70/10 & Lawn, silk, lining & 100/16 & Heavy denim, coating\\
+80/12 & Poplin, quilting cotton & 110/18 & Very heavy canvas, upholstery\\
+\bottomrule
+\end{tabularx}
+
+\begin{longtable}{L{3cm}L{6cm}L{5.6cm}}
+\toprule
+\textbf{Type} & \textbf{Point or eye} & \textbf{Use}\\
+\midrule\endhead
+Universal & Slightly rounded sharp & General wovens, some knits\\
+Sharp / Microtex & Very fine, slim point & Microfibre, silk, precise topstitching\\
+Jersey / ballpoint & Rounded point that parts yarns & Most knits\\
+Stretch & Rounded, with shape that reduces skipping & Elastane-rich knits, swimwear\\
+Jeans / denim & Strong, acute point & Dense wovens\\
+Leather & Wedge cutting point & Real leather only; cuts permanent holes\\
+Topstitch & Large eye, deep groove & Heavy decorative thread\\
+Quilting & Tapered, sharp & Several layers with batting\\
+Twin & Two needles on one shank & Parallel rows, knit hems\\
+\bottomrule
+\end{longtable}
+
+\begin{tip}
+Start each project with a fresh needle, and replace it after roughly 6--8 hours of sewing, or immediately after hitting a pin. Treat the hours as a guide: dense synthetics wear a needle sooner.
+\end{tip}
+
+\section{Thread}
+\begin{terms}
+\term{Spun polyester}: many short fibres twisted; matte, economical. \term{Core-spun}: a filament core wrapped in fibre; strong. \term{Filament}: continuous strand; smooth, lustrous. \term{Mercerised cotton}: treated for strength and sheen. \term{Ply}: number of strands twisted together. \term{Tex}: grams per 1000\,m (higher is \emph{thicker}). \term{Weight (wt)} and \term{ticket number}: count-based labels where higher is generally \emph{finer}.
+\end{terms}
+
+An approximate relation for ticket numbers is $\text{Ticket}\approx 3000/\text{Tex}$. So Tex 30 is about ticket 100. Brands do not all label alike, so compare actual strands.
+
+\begin{compare}{Cotton versus polyester thread}
+\begin{tabularx}{\linewidth}{L{2.4cm}YY}
+\toprule
+ & \textbf{Cotton} & \textbf{Polyester}\\
+\midrule
+Stretch & Very little & A little, so seams survive movement\\
+Heat & Tolerates a hot iron & Can melt at very high heat\\
+Look & Matte, traditional & Matte or shiny\\
+Good for & Quilting cotton, heirloom work, dyeing & General sewing, knits, outdoor items\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\begin{nuance}
+The old rule ``natural thread for natural fabric'' is only partly right. The useful idea is that the thread should not be far stronger than the fabric, so that under strain the stitches break before the cloth tears. A good polyester thread is nevertheless a sound default for cotton clothing. Bargain thread with a fuzzy, uneven surface causes lint, breaks and tension trouble whatever its fibre.
+\end{nuance}
+
+\begin{exset}{need1}{Match needle to fabric}
+Give a size and type.
+\begin{enumerate}
+\item Silk chiffon.
+\item Cotton poplin.
+\item Cotton jersey.
+\item Heavy denim.
+\item Genuine leather.
+\item Swimwear lycra.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{need2}{Numbers}
+\begin{enumerate}
+\item What blade diameter is a 90/14 needle?
+\item Which is thicker: Tex 25 or Tex 80?
+\item Estimate the ticket number of a Tex 60 thread.
+\item A thread weighs 0.12\,g per 4\,m. What is its Tex?
+\item Which is normally finer, a 50\,wt or a 30\,wt thread?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{need3}{Diagnose}
+Give the most likely needle or thread fault.
+\begin{enumerate}
+\item Skipped stitches on a T-shirt hem with a universal needle.
+\item A ``popping'' sound as the needle enters denim.
+\item Thread shreds when using thick topstitching thread in an 80/12.
+\item Pulled threads and a run beside a seam in fine satin.
+\end{enumerate}
+\end{exset}
+% =====================================================
+\chapter{Hand sewing}
+\begin{goals}
+Thread and knot securely, sew the core hand stitches, choose between them, and attach fasteners.
+\end{goals}
+
+\section{Starting and finishing}
+\begin{steps}{a secure start and end}
+\begin{enumerate}
+\item Cut thread about 45--60\,cm long. Longer thread tangles and wears.
+\item Thread the needle. For a \term{single thread} knot one end; for a \term{double thread} knot both together.
+\item Make a knot by wrapping the end two or three times round the needle and pulling the needle through the wraps (\term{quilter's knot}).
+\item To finish, take a small stitch on the wrong side, pass the needle through the loop twice, pull snug, bury the tail between layers and trim.
+\end{enumerate}
+\end{steps}
+\begin{terms}
+\term{Waxing}: running thread through beeswax to strengthen it and reduce tangling. \term{Thimble}: cap that protects the pushing finger. \term{Basting} (tacking): long temporary stitches. \term{Permanent} stitches stay in the finished item. \term{Sharps}, \term{betweens} and \term{milliners} are hand needles that are medium, short and long respectively.
+\end{terms}
+
+\section{The core stitches}
+In each diagram, the solid red line is thread seen on top and the dashed line is thread hidden beneath or inside the cloth.
+
+\begin{center}
+\begin{tikzpicture}
+% running
+\node[lbl,anchor=west] at (0,0) {\textbf{Running}};
+\foreach \x in {0,1,2,3,4,5} {\draw[stitch] (3+\x,0) -- (3.55+\x,0); \draw[stitch,dashed,thin] (3.55+\x,0) -- (4+\x,0);}
+\draw[arr] (3,0.45) -- (5,0.45) node[right,lbl] {direction};
+% backstitch
+\node[lbl,anchor=west] at (0,-1.1) {\textbf{Backstitch}};
+\foreach \x in {0,0.75,...,5.25} {\draw[stitch] (3+\x,-1.1) -- (3.72+\x,-1.1); \fill (3+\x,-1.1) circle (1.3pt);}
+\node[lbl] at (6,-1.5) {stitches touch end to end; thread overlaps underneath};
+% whip
+\node[lbl,anchor=west] at (0,-2.4) {\textbf{Whipstitch}};
+\draw[cloth] (3,-2.6) -- (9,-2.6);
+\foreach \x in {0,0.6,...,5.4} {\draw[stitch] (3+\x,-2.85) -- (3.35+\x,-2.2); \draw[stitch,dashed,thin] (3.35+\x,-2.2) -- (3.6+\x,-2.85);}
+% ladder
+\node[lbl,anchor=west] at (0,-3.9) {\textbf{Ladder (slip)}};
+\draw[cloth] (3,-3.6) -- (9,-3.6);
+\draw[cloth2] (3,-4.3) -- (9,-4.3);
+\draw[stitch] (3.1,-3.55) -- (3.6,-3.55) -- (3.6,-4.35) -- (4.4,-4.35) -- (4.4,-3.55) -- (5.2,-3.55) -- (5.2,-4.35) -- (6,-4.35) -- (6,-3.55) -- (6.8,-3.55) -- (6.8,-4.35) -- (7.6,-4.35) -- (7.6,-3.55) -- (8.4,-3.55);
+\node[lbl] at (6,-4.7) {pull tight and the rungs vanish};
+% blanket
+\node[lbl,anchor=west] at (0,-5.7) {\textbf{Blanket}};
+\draw[cloth] (3,-6.2) -- (9,-6.2);
+\foreach \x in {0,0.75,...,4.5} {\draw[stitch] (3.3+\x,-5.4) -- (3.3+\x,-6.2) -- (4.05+\x,-6.2);}
+\node[lbl] at (6,-6.55) {loop catches under the needle and lies on the edge};
+% catch
+\node[lbl,anchor=west] at (0,-7.6) {\textbf{Catch stitch}};
+\draw[stitch] (3,-7.9) -- (4,-7.2) -- (5,-7.9) -- (6,-7.2) -- (7,-7.9) -- (8,-7.2) -- (9,-7.9);
+\foreach \x in {4,6,8} {\draw[stitch] (\x-0.18,-7.2) -- (\x+0.18,-7.2);}
+\foreach \x in {5,7} {\draw[stitch] (\x-0.18,-7.9) -- (\x+0.18,-7.9);}
+\node[lbl] at (6,-8.25) {worked left to right, small bites taken right to left};
+\end{tikzpicture}
+\end{center}
+
+\begin{longtable}{L{2.8cm}L{4.2cm}L{3.8cm}L{3.6cm}}
+\toprule
+\textbf{Stitch} & \textbf{Best for} & \textbf{Pros} & \textbf{Cons}\\
+\midrule\endhead
+Running & Gathering, quick joins, quilting & Fast, little thread & Weak; can pull out\\
+Basting & Fitting, holding slippery layers & Easy to remove & Not structural\\
+Backstitch & Strong hand seams, repairs & Strongest common hand seam & Slow, uses thread\\
+Whipstitch & Joining folded edges, appliqu\'e & Simple & Visible slanted threads\\
+Ladder / slip & Closing a turning gap, hems & Nearly invisible & Needs folded edges\\
+Blanket & Raw edges of felt, fleece & Decorative and protective & Bulky look\\
+Buttonhole & Hand buttonholes & Knotted, hard-wearing & Slow; needs practice\\
+Catch / herringbone & Hems, facings, stretch areas & Flexible, flat & Thread can snag\\
+Blind hem & Invisible hems & Barely shows & Weak if caught by a heel\\
+Tailor's tack & Transferring marks & Safe on delicate cloth & Temporary only\\
+\bottomrule
+\end{longtable}
+
+\begin{compare}{Blanket stitch and buttonhole stitch}
+They look alike. A \term{blanket stitch} lays one thread along the edge with spaced uprights. A \term{buttonhole stitch} wraps the thread so that a \emph{knot} sits on the edge, and the stitches are packed closely. The knot resists wear; the price is time.
+\end{compare}
+
+\section{Buttons, snaps, hooks}
+\begin{steps}{sewing a flat button with a shank}
+\begin{enumerate}
+\item Mark the position through the buttonhole.
+\item Anchor doubled thread at the mark.
+\item Lay a matchstick on the button and sew over it, 4--6 passes through the holes.
+\item Remove the stick, lift the button, and wrap the thread tightly round the threads under it to form a \term{shank}.
+\item Pass to the wrong side and fasten off.
+\end{enumerate}
+\end{steps}
+The shank creates space for the other fabric layer; without it the buttoned front puckers. Thin shirt fabric needs little or no shank; a coat needs a long one. \term{Snaps} have a ball half (usually on the overlap) and a socket half. \term{Hooks and eyes} close edges under strain; stitch around each loop and also across the hook's neck.
+
+\begin{nuance}
+Hand sewing is not merely the slow substitute for a machine. Invisible hems, pad stitching and fine finishing are often better by hand, and a well-sewn backstitch is perfectly serviceable. A machine wins on long, even, repeated seams.
+\end{nuance}
+
+\begin{exset}{hand1}{Which stitch?}
+\begin{enumerate}
+\item Closing the turning gap of a cushion invisibly.
+\item Repairing a split seam by hand where strength matters.
+\item Holding a fitted bodice together for a try-on.
+\item Edging a felt patch decoratively.
+\item Gathering a ruffle by hand.
+\item Hemming a jersey-like flexible facing flat.
+\item Marking dart points on velvet.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{hand2}{Fill in the blank}
+\begin{enumerate}
+\item Temporary long stitching is called \blank\ or tacking.
+\item The thread stem under a button is the \blank.
+\item Running thread through \blank\ reduces tangles.
+\item A buttonhole stitch differs from a blanket stitch by the \blank\ on the edge.
+\item Thread longer than about \blank\ cm tends to tangle.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{hand3}{Put in order}
+Order these button-sewing actions: (a) wrap the shank; (b) anchor the thread; (c) fasten off behind; (d) mark the position; (e) stitch over a spacer; (f) remove the spacer.
+\end{exset}
+
+\begin{drill}{Hand stitch sampler}
+On firm cotton, draw eight parallel lines 15\,cm long. Sew one line each of running, basting, backstitch, whipstitch (on a folded edge), ladder, blanket, catch, and one row of four buttons.
+\selfcheck
+\begin{itemize}
+\item Running and back stitches are 3--4\,mm and vary by no more than 1\,mm.
+\item Backstitch shows no gaps and survives a firm tug.
+\item Ladder stitches are not visible from 50\,cm away.
+\item No knot or tail shows on the right side.
+\item Buttons turn freely and the cloth does not pucker.
+\end{itemize}
+\end{drill}
+
+\part{The sewing machine}
+
+% =====================================================
+\chapter{Meet the machine}
+\begin{goals}
+Name the parts, thread top and bobbin, set stitch length, width and tension, and compare machine types.
+\end{goals}
+
+\section{Anatomy}
+\begin{center}
+\begin{tikzpicture}
+\fill[gray!20,draw=black] (0,0) rectangle (10,1);
+\fill[gray!20,draw=black] (8,1) rectangle (10,5);
+\fill[gray!20,draw=black] (1.2,3.6) rectangle (8,5);
+\fill[gray!20,draw=black] (1.2,2.6) rectangle (2.6,3.6);
+\draw[line width=2pt] (1.8,2.6) -- (1.8,1.35);
+\draw[line width=2pt] (2.2,2.6) -- (2.2,1.2) -- (1.6,1.2);
+\fill[gray!60] (1.3,1) rectangle (2.7,1.1);
+\draw (9,3) circle (0.45);
+\draw (10,4.1) rectangle (10.35,4.9);
+\draw (6.5,5) -- (6.5,5.8); \fill[red!65!black] (6.25,5.1) rectangle (6.75,5.6);
+\draw (9,2) circle (0.3);
+\draw[arr] (-0.6,4.4) node[left,lbl] {take-up lever} -- (1.6,4.4);
+\draw[arr] (-0.6,2.3) node[left,lbl] {needle} -- (1.75,2);
+\draw[arr] (-0.6,1.6) node[left,lbl] {presser foot} -- (1.6,1.2);
+\draw[arr] (3.8,1.8) node[right,lbl] {throat plate and feed dogs} -- (2.6,1.08);
+\draw[arr] (4,6) node[left,lbl] {spool pin} -- (6.4,5.7);
+\draw[arr] (11,5.6) node[above,lbl] {handwheel} -- (10.3,4.8);
+\draw[arr] (11,3) node[right,lbl] {stitch selector} -- (9.5,3);
+\draw[arr] (11,2) node[right,lbl] {length dial} -- (9.35,2);
+\node[lbl] at (5,0.5) {bed (bobbin sits under the throat plate)};
+\end{tikzpicture}
+\end{center}
+
+\begin{terms}
+\term{Presser foot}: holds fabric down. \term{Feed dogs}: toothed bars that move fabric. \term{Throat plate}: the plate with the needle hole and guide lines. \term{Bobbin}: small spool of lower thread. \term{Hook}: rotating or oscillating part that catches the top thread. \term{Take-up lever}: controls thread supply and tightens each stitch. \term{Tension discs}: squeeze the top thread. \term{Handwheel}: turn it \emph{towards you}.
+\end{terms}
+
+\section{How a lockstitch forms}
+The needle carries the top thread down; as it rises, a small loop bulges behind the eye; the hook catches it and carries it around the bobbin thread; the take-up lever pulls the loop up, locking the two threads inside the fabric.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\foreach \dx/\k/\name in {0/0/Balanced, 5.4/0.34/{Top too tight}, 10.8/-0.34/{Top too loose}} {
+  \begin{scope}[xshift=\dx cm]
+  \fill[blue!10] (0,-0.5) rectangle (4,0.5);
+  \draw[gray] (0,-0.5) rectangle (4,0.5);
+  \draw[stitch] (0,0.6) -- (0.85,0.6) -- (0.85,\k-0.12) -- (1.15,\k-0.12) -- (1.15,0.6) -- (2.85,0.6) -- (2.85,\k-0.12) -- (3.15,\k-0.12) -- (3.15,0.6) -- (4,0.6);
+  \draw[line width=1.4pt,black] (0,-0.6) -- (1,-0.6) -- (1,\k+0.04) -- (1,-0.6) -- (3,-0.6) -- (3,\k+0.04) -- (3,-0.6) -- (4,-0.6);
+  \node[lbl] at (2,-1.1) {\name};
+  \end{scope}}
+\end{tikzpicture}
+
+\footnotesize Red: top thread. Black: bobbin thread. When the top is too tight the lock is dragged up; when too loose it is pushed to the underside.
+\end{center}
+
+\section{Threading}
+\begin{steps}{threading and first stitches}
+\begin{enumerate}
+\item Raise the needle to its highest point with the handwheel, and \emph{raise the presser foot} (this opens the tension discs).
+\item Thread the top path exactly in the manual's order, including the take-up lever.
+\item Thread the needle, usually front to back on domestic machines.
+\item Wind the bobbin evenly and insert it in the direction your manual shows.
+\item Holding the top thread, turn the handwheel one full turn and draw up the bobbin thread.
+\item Put both tails behind the foot, lower it over fabric, and sew.
+\end{enumerate}
+\end{steps}
+\begin{warn}
+A ``bird's nest'' of loops \emph{under} the fabric usually means the \emph{top} thread is mis-threaded, not that the bobbin is wrong. Re-thread from the start with the presser foot up before touching any dial.
+\end{warn}
+
+\section{Settings}
+\begin{itemize}
+\item \term{Stitch length} (mm): about 2.5 general; 1.5--2 for fine cloth or tight curves; 3--3.5 for topstitching; 4--5 for basting and gathering.
+\item \term{Stitch width}: the side-to-side swing of zig-zag and decorative stitches; also needle position for straight stitch.
+\item \term{Top tension}: a middle setting (often around 4) suits most sewing. Change it in small steps.
+\item \term{Presser-foot pressure}: lower for knits and lofty layers, if your machine allows.
+\end{itemize}
+Industry often counts \term{SPI} (stitches per inch): $\text{SPI}=25.4/\text{length in mm}$. A 2.5\,mm stitch is about 10 SPI.
+
+\section{Presser feet}
+\begin{tabularx}{\textwidth}{L{3.4cm}YL{3.4cm}Y}
+\toprule
+\textbf{Foot} & \textbf{Use} & \textbf{Foot} & \textbf{Use}\\
+\midrule
+Standard / zig-zag & General sewing & Walking (even-feed) & Quilts, slippery or bulky layers\\
+Zipper & Close to teeth or piping & Teflon / roller & Vinyl, leather\\
+Invisible zipper & Holds coil open & Blind hem & Guides fold\\
+Buttonhole & Sizes and sews holes & Rolled hem & Narrow curled hem\\
+\bottomrule
+\end{tabularx}
+
+\section{Machine types}
+\begin{compare}{Mechanical versus computerised}
+\begin{tabularx}{\linewidth}{L{2.6cm}YY}
+\toprule
+ & \textbf{Mechanical} & \textbf{Computerised}\\
+\midrule
+Pros & Simple, often cheaper to repair, direct dial control & Speed limit, needle stop up/down, automatic buttonholes, consistent settings\\
+Cons & Fewer conveniences & Electronics cost more to fix; menus can distract\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\begin{compare}{Domestic lockstitch, industrial, overlocker, coverstitch}
+\begin{tabularx}{\linewidth}{L{2.9cm}YY}
+\toprule
+\textbf{Machine} & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Domestic & Versatile, portable, many stitches & Slower; limited on heavy work\\
+Industrial straight & Very fast and durable, superb straight seam & Usually one stitch type, heavy, needs table and space\\
+Overlocker (serger) & Sews, trims and wraps edges at once; stretchy seams & Cannot replace a sewing machine for zips or topstitching; more threading\\
+Coverstitch & Professional stretch hems & Narrow purpose, extra cost\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+
+\begin{nuance}
+A beginner does not need an overlocker. A reliable straight and zig-zag stitch with even feeding matters far more than the count of decorative stitches. A second-hand, serviced machine can beat a new flimsy one.
+\end{nuance}
+
+\begin{exset}{mach1}{Name the part}
+\begin{enumerate}
+\item Toothed bars that advance the cloth.
+\item Small spool carrying the lower thread.
+\item Lever that moves up and down and tightens each stitch.
+\item Wheel used to move the needle by hand.
+\item Part that catches the loop of top thread.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{mach2}{Settings and calculations}
+\begin{enumerate}
+\item Choose a length for basting.
+\item Choose a length for a tight curve in lawn.
+\item Convert 2\,mm to SPI.
+\item Convert 8 SPI to millimetres.
+\item Which way should the handwheel turn?
+\item Why raise the presser foot while threading?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{mach3}{Fault finding}
+\begin{enumerate}
+\item Loops under the fabric.
+\item The \emph{bobbin} thread shows as dots on the top surface. Which tension change?
+\item Fabric does not move.
+\item Needle breaks at a thick denim hem.
+\item Seam puckers on fine cloth.
+\item Thread keeps breaking just after a new spool is fitted.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Threading speed run}
+Unthread the machine completely. Thread top and bobbin, draw up the bobbin thread and sew 10\,cm. Repeat five times, timing each.
+\selfcheck
+\begin{itemize}
+\item No skipped guide on any attempt.
+\item The stitch looks identical on both sides (use different colours to see).
+\item Your fifth attempt is faster than your first, without errors.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{First seams and machine control}
+\begin{goals}
+Sew straight, curved and pivoted seams at an exact allowance, and use the main kinds of visible and hidden stitching.
+\end{goals}
+
+\section{The plain seam}
+\begin{terms}
+\term{Seam line}: where the stitching goes. \term{Seam allowance (SA)}: fabric between stitching and cut edge. \term{RST}: right sides together. \term{WST}: wrong sides together. \term{Backstitch} or \term{lock off}: securing ends. \term{Pivot}: needle down, foot up, turn. \term{Easing}: joining a slightly longer edge to a shorter one without folds.
+\end{terms}
+\begin{center}
+\begin{tikzpicture}
+\draw[cloth] (0,0.12) -- (5,0.12); \draw[cloth2] (0,-0.12) -- (5,-0.12);
+\draw[stitch] (3.7,0.35) -- (3.7,-0.35);
+\draw[{Stealth}-{Stealth}] (3.7,-0.6) -- (5,-0.6) node[midway,below,lbl] {seam allowance};
+\node[lbl] at (3.7,0.6) {stitching};
+\node[lbl] at (1.5,0.55) {two layers, right sides together};
+\draw[arr] (5.8,0) -- (6.8,0) node[midway,above,lbl] {open};
+\draw[cloth] (7.4,0) -- (10,0) -- (10,-0.55);
+\draw[cloth2] (12.8,0) -- (10.2,0) -- (10.2,-0.55);
+\draw[cloth] (10,-0.55) -- (9.1,-0.55); \draw[cloth2] (10.2,-0.55) -- (11.1,-0.55);
+\node[lbl] at (10.1,0.4) {pressed open};
+\end{tikzpicture}
+\end{center}
+Common allowances: 1.5\,cm (5/8 in) in many dressmaking patterns, 1\,cm in many independent and commercial production patterns, 6\,mm (1/4 in) in quilting. Some patterns include none.
+
+\begin{steps}{a plain seam}
+\begin{enumerate}
+\item Place pieces RST with notches and ends matched.
+\item Pin at ends, notches, then between; or clip.
+\item Align the raw edge with the throat-plate guide for your SA.
+\item Lower the needle, backstitch a few stitches, sew forward.
+\item Watch the \emph{guide}, not the needle. Guide the fabric; do not pull it.
+\item Backstitch at the end, trim threads, press flat as sewn, then press open or to one side.
+\end{enumerate}
+\end{steps}
+
+\section{Corners and curves}
+\begin{itemize}
+\item \term{Corner}: stop one SA from the edge, needle down, lift foot, turn, lower, continue. Trim the corner diagonally before turning out.
+\item \term{Curve}: slow down, sew short stitches, pivot in tiny steps.
+\item \term{Convex to concave seam} (princess seam): staystitch the concave piece, clip its allowance up to the staystitching, pin with the clipped piece on top.
+\end{itemize}
+
+\section{Stitching with a job}
+\begin{longtable}{L{3cm}L{6.5cm}L{5cm}}
+\toprule
+\textbf{Technique} & \textbf{What and where} & \textbf{Why}\\
+\midrule\endhead
+Staystitching & Single layer, just inside SA, on curved or bias edges & Prevents stretching\\
+Edgestitching & About 1--3\,mm from an edge or seam & Crisp, secures layers\\
+Topstitching & On the right side, usually 5--10\,mm in & Decoration and strength\\
+Understitching & Facing to seam allowances, close to seam & Stops facing rolling outward\\
+Stitch in the ditch & Exactly in the groove of an existing seam & Secures hidden layer invisibly\\
+Basting & Long removable stitches & Trial joins\\
+Gathering & Long rows, no backstitch at one or both ends & Fullness\\
+Bar tack & Dense short zig-zag & Reinforces stress points\\
+\bottomrule
+\end{longtable}
+
+\begin{compare}{Edgestitch, topstitch, understitch}
+The first two are visible from outside and differ mainly in distance from the edge and in intent (edgestitching secures, topstitching also decorates). Understitching is done on the facing side only and is hidden in wear.
+\end{compare}
+
+\begin{compare}{Pins, clips, basting, weights}
+Pins are precise but mark fine or coated cloth and distort thick stacks. Clips suit leather and bulk but hold only at the edge. Hand basting is the most secure and slowest. Pattern weights keep flat cutting undistorted but hold nothing while sewing.
+\end{compare}
+
+\begin{nuance}
+Backstitching is not always right. At dart points and on sheer cloth it makes a hard lump; there, shorten the stitch for the last centimetre or tie the threads by hand. Seam ends that will be crossed by another seam are already secured by it.
+\end{nuance}
+
+\begin{exset}{seam1}{Name the stitching}
+\begin{enumerate}
+\item A row on a curved neckline, one layer, before assembly.
+\item Keeps a neckline facing from peeking out.
+\item Visible jeans rows 6\,mm from the seam.
+\item Sinks into a seam groove to catch a waistband lining.
+\item Dense reinforcement at a pocket corner.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{seam2}{Seam arithmetic}
+\begin{enumerate}
+\item Two panels are cut 30\,cm wide with 1.5\,cm SA. After joining them side by side, what is the total finished width including the two outer allowances?
+\item Same panels: what is it if you do not count the outer allowances?
+\item A rectangle should finish $40\times30$\,cm with 1\,cm SA all round. Cut size?
+\item A skirt has four panels, each contributing 20\,cm finished waist. Each panel has 1.5\,cm SA on both sides. What is the finished waist? What is the sum of the cut widths at the waist?
+\item You sew a 1.2\,cm SA instead of 1.5\,cm on both sides of those four seams (the skirt is a closed tube). How much too big is it?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{seam3}{True or false}
+\begin{enumerate}
+\item You should pull the fabric from behind to help the feed dogs.
+\item Pivot with the needle down.
+\item Watching the needle is the best way to sew straight.
+\item Staystitching is done after joining the pieces.
+\item A convex and a concave curve can be joined flat without any clipping or easing in all cases.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Machine control circuit}
+Unthreaded, stitch holes into printed or hand-drawn sheets of: straight lines, a zig-zag path with corners, concentric circles, an S-curve. Then thread the machine and repeat on fabric.
+\selfcheck
+\begin{itemize}
+\item Straight: within 1\,mm of the line over 20\,cm.
+\item Corners: the needle turns exactly on the vertex.
+\item Curves: smooth, no angular segments.
+\item Seam allowance measured at five places varies by at most 2\,mm.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Pressing}
+\begin{goals}
+Distinguish pressing from ironing, choose heat and steam safely, and use pressing tools to shape.
+\end{goals}
+\begin{terms}
+\term{Ironing}: sliding the iron to remove creases. \term{Pressing}: lowering, holding, lifting, so that nothing is stretched. \term{Press as you go}: press each seam before another crosses it. \term{Press open}, \term{press to one side}. \term{Seat the stitches}: first press along the seam as sewn.
+\end{terms}
+
+\begin{tabularx}{\textwidth}{L{2.2cm}L{3cm}Y}
+\toprule
+\textbf{Iron dots} & \textbf{Max sole temp.} & \textbf{Typical fibres}\\
+\midrule
+One & $110\,^\circ$C & Nylon, acrylic, elastane blends; steam with caution\\
+Two & $150\,^\circ$C & Polyester, wool, silk (viscose often here or a little higher)\\
+Three & $200\,^\circ$C & Cotton, linen\\
+\bottomrule
+\end{tabularx}
+
+For a blend, set the heat for the \emph{most delicate} fibre. Always test on a scrap.
+
+\begin{compare}{Seams pressed open or to one side}
+\textbf{Open}: flatter, less bulk, good for tailoring and thick cloth; but stitches carry the whole load. \textbf{To one side}: stronger and hides the stitching better, needed for flat-felled and overlocked seams; but makes a ridge.
+\end{compare}
+
+\begin{tip}
+Use a \term{tailor's ham} for darts and princess seams, a sleeve board or seam roll for tubes, and a \term{clapper} (a hardwood block) to hold steam in thick seams until cool. Put strips of card under seam allowances to stop them printing through.
+\end{tip}
+\begin{nuance}
+Steam is powerful but not universal: it spots some silks, flattens velvet and pile, and shrinks untreated wool. Velvet is often pressed face down on a needle board or another piece of velvet, barely touching.
+\end{nuance}
+
+\begin{exset}{press1}{Pressing decisions}
+\begin{enumerate}
+\item Heat for a linen apron.
+\item Heat for a 65\% polyester, 35\% cotton shirt.
+\item Which tool for a bust dart?
+\item Why press a seam before crossing it with another?
+\item Open or to one side: a flat-felled seam?
+\item A dark wool turns shiny. Cause and prevention?
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Press comparison}
+Sew four identical seams on cotton. Treat them: unpressed; ironed with sliding; pressed as sewn then open; same plus clapper.
+\selfcheck
+\begin{itemize}
+\item The third and fourth lie visibly flatter than the first two.
+\item The sliding sample has not grown longer than the others.
+\item No shine or seam print-through on the right side.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Seams and seam finishes}
+\begin{goals}
+Build the main seam types, neaten raw edges, and reduce bulk correctly.
+\end{goals}
+A \term{seam} is the join; a \term{seam finish} is the treatment of its raw edges. Some seams enclose their own edges and need no separate finish.
+
+\section{Seam types}
+\begin{center}
+\begin{tikzpicture}
+% French
+\node[lbl,anchor=west] at (0,1) {\textbf{French seam}};
+\draw[cloth] (0,0.1) -- (3.6,0.1) -- (3.6,-0.3) -- (2.9,-0.3);
+\draw[cloth2] (0,-0.1) -- (3.4,-0.1) -- (3.4,-0.5) -- (2.9,-0.5);
+\draw[stitch] (2.9,0.3) -- (2.9,-0.7);
+\node[lbl] at (1.8,-1) {raw edges enclosed};
+% flat felled
+\begin{scope}[xshift=5.6cm]
+\node[lbl,anchor=west] at (0,1) {\textbf{Flat-felled}};
+\draw[cloth] (0,0.2) -- (2.8,0.2) -- (2.8,-0.2) -- (1.7,-0.2);
+\draw[cloth2] (4.2,-0.4) -- (1.4,-0.4) -- (1.4,0) -- (2.5,0);
+\draw[stitch] (1.7,0.45) -- (1.7,-0.65); \draw[stitch] (2.55,0.45) -- (2.55,-0.65);
+\node[lbl] at (2.1,-1) {interlocked folds, two rows};
+\end{scope}
+% bound
+\begin{scope}[xshift=11.6cm]
+\node[lbl,anchor=west] at (0,1) {\textbf{Bound edge}};
+\draw[cloth] (0,0) -- (3,0);
+\draw[orange!90!black,line width=2pt] (2.4,0.22) -- (3.15,0.22) -- (3.15,-0.22) -- (2.4,-0.22);
+\draw[stitch] (2.55,0.45) -- (2.55,-0.45);
+\node[lbl] at (1.8,-1) {binding wraps the edge};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{longtable}{L{2.8cm}L{4cm}L{3.9cm}L{3.7cm}}
+\toprule
+\textbf{Seam} & \textbf{Use} & \textbf{Pros} & \textbf{Cons}\\
+\midrule\endhead
+Plain & Nearly everything & Fast, flexible, alterable & Edges need finishing\\
+French & Sheers, light blouses, lingerie & Clean inside, no extra supplies & Bulky in thick cloth, awkward on tight curves\\
+Flat-felled & Jeans, shirts, sportswear & Very strong, clean both sides & Slow, rows visible\\
+Mock French & Where a French seam is awkward & Clean look, adjustable & Less secure enclosure\\
+Welt & Coats, thick cloth & Strong, decorative, flatter than felled & One edge still needs care\\
+Lapped & Leather, felt, vinyl & Very flat & Visible; unsuited to fraying cloth\\
+Piped & Cushions, garment accents & Defines line & Extra step and bulk\\
+Stretch (overlocked or narrow zig-zag) & Knits & Stretches with cloth & Harder to let out\\
+\bottomrule
+\end{longtable}
+
+\begin{steps}{French seam within a 1.5\,cm allowance}
+\begin{enumerate}
+\item Pin pieces \emph{wrong} sides together.
+\item Stitch 6\,mm from the raw edges.
+\item Trim the allowance to 3\,mm and press.
+\item Turn so that \emph{right} sides are together, the seam exactly on the fold.
+\item Stitch 9\,mm from the fold. This falls on the original seam line since $6+9=15$\,mm.
+\item Check that no whiskers poke through; press to one side.
+\end{enumerate}
+\end{steps}
+
+\begin{steps}{flat-felled seam}
+\begin{enumerate}
+\item Stitch a plain seam (WST if the fell is to show outside).
+\item Press allowances to one side.
+\item Trim the under allowance to about half.
+\item Fold the wider allowance around the trimmed one.
+\item Edgestitch the fold down through all layers.
+\end{enumerate}
+\end{steps}
+
+\section{Finishes}
+\begin{longtable}{L{3.4cm}L{6cm}L{5cm}}
+\toprule
+\textbf{Finish} & \textbf{Pros} & \textbf{Cons}\\
+\midrule\endhead
+Pinked & Very fast, flat, no thread & Limited fray resistance\\
+Zig-zag or overcast & Any zig-zag machine can do it & Can tunnel fine edges\\
+Overlocked & Neat, fast, durable & Needs an overlocker\\
+Turned and stitched & Tidy, no special tools & Extra bulk; difficult on curves\\
+Bound & Beautiful, robust & Time and binding\\
+Hong Kong (bound with a bias strip, one raw edge left flat underneath) & Couture look, less bulk than double binding & Slow\\
+\bottomrule
+\end{longtable}
+
+\section{Reducing bulk}
+\begin{terms}
+\term{Trim}: shorten an allowance. \term{Grade}: trim layers to different widths, keeping the widest nearest the outer face. \term{Clip}: snip towards the stitching on a \emph{concave} curve so the edge can spread. \term{Notch}: remove small wedges on a \emph{convex} curve so the edge can close without folds.
+\end{terms}
+\begin{center}
+\begin{tikzpicture}
+\draw[cloth] (0,0) arc (180:0:2);
+\draw[stitch] (0.5,0) arc (180:0:1.5);
+\foreach \a in {30,60,90,120,150} {\fill[white] ($(2,0)+(\a:2.1)$) -- ($(2,0)+(\a:1.62)$) -- ($(2,0)+(\a+7:2.1)$) -- cycle; \draw ($(2,0)+(\a:2.06)$) -- ($(2,0)+(\a:1.62)$) -- ($(2,0)+(\a+7:2.06)$);}
+\node[lbl] at (2,-0.4) {convex: \textbf{notch} (allowance outside the stitching)};
+\begin{scope}[xshift=8cm]
+\draw[cloth] (0.5,0) arc (180:0:1.5);
+\draw[stitch] (0,0) arc (180:0:2);
+\foreach \a in {30,60,90,120,150} {\draw[line width=1pt] ($(2,0)+(\a:1.45)$) -- ($(2,0)+(\a:1.9)$);}
+\node[lbl] at (2,-0.4) {concave: \textbf{clip} (allowance inside the stitching)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{warn}
+Stop 1--2\,mm short of the stitching. One snip through a stitch weakens the seam.
+\end{warn}
+\begin{nuance}
+``Most professional'' depends on the garment. An overlocked inside is standard in quality ready-to-wear; a bound finish suits an unlined jacket; a French seam on heavy tweed would be a mistake. Choose by fraying, weight, visibility, wear and whether you may need to alter later.
+\end{nuance}
+
+\begin{exset}{fin1}{Choose a seam and finish}
+State your choice and one reason.
+\begin{enumerate}
+\item Chiffon blouse side seam.
+\item Children's denim dungarees inner leg.
+\item Unlined linen jacket.
+\item Cotton jersey T-shirt.
+\item Wool felt bag.
+\item First practice skirt on a zig-zag machine.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{fin2}{Clip, notch, grade or trim?}
+\begin{enumerate}
+\item The allowance inside an armhole-like inward curve.
+\item The outer edge of a round collar before turning.
+\item Three layers stacked at a waistband.
+\item The corner of a bag before turning.
+\item The first stitching of a French seam.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{fin3}{French seam maths}
+\begin{enumerate}
+\item With a 1.5\,cm SA, you stitch the first pass at 7\,mm. Where must the second pass be to keep the original seam line?
+\item With a 1\,cm SA, give a workable pair of pass distances and a trim width.
+\item What happens to the garment size if you sew the passes at 6\,mm then 12\,mm on a 1.5\,cm SA?
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Seam library}
+Make $10\times20$\,cm samples of plain (with three different finishes), French, flat-felled, welt, lapped, and a curved seam that is clipped and notched. Label each.
+\selfcheck
+\begin{itemize}
+\item No raw edge visible in the French or felled samples.
+\item Parallel rows are equidistant.
+\item Curves turn smoothly without points or puckers.
+\item No clip reaches the stitching.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Hems and edge finishes}
+\begin{goals}
+Mark, fold and stitch common hems, handle curved hems, and make and apply bias binding.
+\end{goals}
+\begin{terms}
+\term{Hem allowance}: fabric reserved for the hem. \term{Hem depth}: the finished turn-up. \term{Single fold} and \term{double fold}. \term{Facing}: a separate shaped piece that finishes an edge from inside. \term{Binding}: a strip that wraps an edge. \term{Casing}: a channel for elastic or cord.
+\end{terms}
+
+\begin{center}
+\begin{tikzpicture}
+\node[lbl] at (1.5,1.2) {\textbf{Double-fold}};
+\draw[cloth] (0,0) -- (3,0) -- (3,-0.5) -- (1.8,-0.5) -- (1.8,-0.25) -- (2.6,-0.25);
+\draw[stitch] (2,0.25) -- (2,-0.75);
+\begin{scope}[xshift=4.5cm]
+\node[lbl] at (1.5,1.2) {\textbf{Blind hem}};
+\draw[cloth] (0,0) -- (3,0) -- (3,-0.45) -- (1.2,-0.45);
+\draw[stitch,dashed] (1.5,0) -- (1.5,-0.45);
+\fill[red!75!black] (1.5,0) circle (1.5pt);
+\end{scope}
+\begin{scope}[xshift=9cm]
+\node[lbl] at (1.5,1.2) {\textbf{Faced}};
+\draw[cloth] (0,0) -- (3,0);
+\draw[cloth2] (3,-0.18) -- (1,-0.18);
+\draw[black] (3,0) arc (90:-90:0.09);
+\draw[stitch] (1.3,0.25) -- (1.3,-0.45);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{longtable}{L{3cm}L{4.3cm}L{3.7cm}L{3.4cm}}
+\toprule
+\textbf{Hem} & \textbf{Use} & \textbf{Pros} & \textbf{Cons}\\
+\midrule\endhead
+Double-fold & Woven shirts, skirts, curtains & Fully encloses edge & Bulky on thick cloth\\
+Narrow / rolled & Sheers, scarves, frills & Light, discreet & Fiddly\\
+Blind (hand or machine) & Trousers, formal skirts & Nearly invisible & Snags, less robust\\
+Faced & Curved or shaped edges & Smooth on any shape & More cutting and sewing\\
+Bias-bound & Curves, unlined coats & Flexible, decorative & Visible strip unless turned in\\
+Twin-needle or coverstitch & Knits & Stretches & Twin rows may tunnel\\
+Raw / frayed & Denim, felt, some knits & No work & Only for suitable cloth and styles\\
+\bottomrule
+\end{longtable}
+
+\begin{steps}{a level skirt or trouser hem}
+\begin{enumerate}
+\item Let bias or circular skirts hang for at least 24 hours.
+\item Try on with the intended shoes and underwear.
+\item Have a helper mark at a fixed height from the floor (or measure from the waist for trousers).
+\item Trim the allowance evenly.
+\item Press the first fold, then the second, using a card template for depth.
+\item Stitch from the inside, starting at an inconspicuous seam.
+\end{enumerate}
+\end{steps}
+\begin{tip}
+On a curved hem keep the depth \emph{narrow}. To control fullness, sew a long easing stitch near the raw edge and draw it up gently before folding.
+\end{tip}
+
+\section{Bias binding}
+Strips cut at $45^\circ$ stretch and so wrap curves smoothly. Join strips on the straight grain so the diagonal seam spreads the bulk.
+\begin{itemize}
+\item \term{Single-layer tape} (both edges folded to the centre): cut width about $4\times$ finished width.
+\item \term{Double-layer (French) binding}: cut width about $6\times$ finished width, plus a little for thick cloth.
+\item Continuous strip from a square of side $s$ and strip width $w$: length $\approx s^2/w$ (less for joins and waste).
+\end{itemize}
+
+\begin{compare}{Facing, binding, hem}
+A \term{hem} folds the garment's own cloth. A \term{facing} adds a hidden shaped piece, so the outline can be any shape. A \term{binding} is visible on both sides and adds no depth to the pattern edge, so the seam allowance there must be \emph{removed} before binding.
+\end{compare}
+
+\begin{exset}{hem1}{Choose a hem}
+\begin{enumerate}
+\item Silk scarf. \item Jeans. \item Wool suit trousers. \item Scalloped neckline. \item Jersey dress. \item Lined curtain of medium cotton.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{hem2}{Hem and binding calculations}
+\begin{enumerate}
+\item A double-fold hem uses first fold 1\,cm, second 2.5\,cm. What hem allowance is needed?
+\item Trousers hang 4\,cm below the wanted finished length. The hem will be 3\,cm deep with a 1\,cm first fold. How much do you trim?
+\item Cut width for 6\,mm finished single-layer bias tape.
+\item Cut width for 6\,mm finished French binding.
+\item About how long a strip of width 4\,cm comes from a 50\,cm square?
+\item A round tablecloth is 120\,cm in finished diameter. Approximate binding length with 30\,cm extra for joining.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Five hems}
+Hem five strips: double-fold, narrow, hand blind, faced curve, bias-bound curve.
+\selfcheck
+\begin{itemize}
+\item Depth varies by no more than 1\,mm.
+\item No twisting or diagonal drag lines.
+\item Blind hem catches show only as tiny dots on the right side.
+\item Binding lies flat on the curve with even width both sides.
+\end{itemize}
+\end{drill}
+\part{Making garments}
+
+% =====================================================
+\chapter{Measuring, patterns and cutting}
+\begin{goals}
+Take body measurements, choose a size by measurement, read pattern symbols, lay out and cut.
+\end{goals}
+
+\section{Measuring the body}
+Measure over close-fitting clothes, tape level and snug but not digging in, standing naturally.
+\begin{itemize}
+\item \term{High bust}: under the arms, above the bust.
+\item \term{Full bust} or chest: around the fullest point.
+\item \term{Waist}: the natural waist, where the body bends sideways.
+\item \term{Hip}: fullest part of the seat.
+\item \term{Back waist length}: nape bone to waist.
+\item \term{Inseam}, \term{outseam}, \term{rise}: inside leg, outside leg, and crotch depth.
+\end{itemize}
+
+\section{Ease}
+\term{Ease} is the difference between garment and body measurement:
+\[\text{ease} = \text{finished garment measurement} - \text{body measurement}.\]
+\term{Wearing ease} lets you move and breathe. \term{Design ease} creates a style (a loose coat). \term{Negative ease} means the garment is smaller than the body and stretches to fit.
+
+\begin{compare}{Pattern size and shop size}
+Pattern sizes follow each company's chart and often differ from shop labels. Choose by \emph{measurements} and then by \emph{finished garment measurements}. If you fall between sizes, \term{grade between sizes}: blend smoothly from one size line at the bust to another at the hip.
+\end{compare}
+
+\section{Reading a pattern}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) -- (5,0) -- (5,4) .. controls (4,4.3) and (3.5,4.8) .. (3.4,5.4) -- (1.6,6) .. controls (1.5,5) and (1,4.6) .. (0,4.5) -- cycle;
+\draw[{Stealth}-{Stealth},thick] (1,1.4) -- (1,4) node[midway,right,lbl] {grainline};
+\draw (0,1) -- (-0.45,1) -- (-0.45,3.5) -- (0,3.5);
+\node[lbl,anchor=east,align=right] at (-0.6,2.25) {place on\\fold};
+\fill (5,1.3) -- (5.22,1.42) -- (5,1.54) -- cycle;
+\draw[arr] (5.9,1.42) node[right,lbl] {notch (match point)} -- (5.3,1.42);
+\draw (5,2.9) -- (2.8,2.5) -- (5,2.4); \fill (2.8,2.5) circle (2pt);
+\draw[arr] (5.9,2.55) node[right,lbl] {dart and apex dot} -- (4.6,2.65);
+\draw (1,0.6) -- (4,0.6); \draw (1,0.8) -- (4,0.8);
+\node[lbl] at (2.5,0.3) {lengthen / shorten lines};
+\draw (3.4,3.6) circle (2.5pt);
+\draw[arr] (5.9,3.6) node[right,lbl] {circle: placement mark} -- (3.6,3.6);
+\end{tikzpicture}
+\end{center}
+\begin{terms}
+\term{Sloper} or \term{block}: a basic fitted template without style details or often without SA. \term{Toile} or \term{muslin}: trial garment in cheap cloth. \term{Notches}: matching marks. \term{Lay plan}: diagram of how pieces sit on fabric. \term{Cutting line} and \term{stitching line}. \term{Cut 2} usually means a mirrored pair when fabric is folded.
+\end{terms}
+
+\section{Layout and yardage}
+\begin{steps}{layout and cutting}
+\begin{enumerate}
+\item Fold fabric as the lay plan shows, usually RST with selvedges together.
+\item Place large pieces first. Measure both ends of every grainline to the selvedge; they must be equal.
+\item Respect nap, one-way prints and stripe matching.
+\item Pin or weight; cut without lifting the fabric much.
+\item Cut notches outward or snip 3\,mm inward.
+\item Transfer all marks before removing the paper.
+\end{enumerate}
+\end{steps}
+Commercial patterns are laid out for given widths (often about 115 and 150\,cm). Buy extra for shrinkage, matching and mistakes.
+
+\begin{compare}{Paper, PDF and self-drafted patterns}
+\textbf{Printed tissue}: ready to use, but fragile. \textbf{PDF}: instant and reprintable, but you must print at 100\% and verify the test square, then tape pages. \textbf{Self-drafted}: fits your measurements, but demands skill and several toiles. \textbf{Copied from a garment}: keeps a fit you like, but hidden shaping is easy to miss, and copying a protected design to sell it may break the law.
+\end{compare}
+\begin{nuance}
+A measurement chart cannot describe posture or proportion. Two people with identical bust, waist and hip can need very different pieces. The size you choose is a starting point; the toile is the evidence.
+\end{nuance}
+
+\begin{exset}{pat1}{Ease calculations}
+\begin{enumerate}
+\item Body hip 98\,cm, finished hip 104\,cm. Ease?
+\item Body chest 92\,cm, knit top finished 86\,cm. Ease, and as a percentage of body?
+\item Waist 74\,cm, desired ease 2\,cm. Finished waist?
+\item A trouser pattern has four hip quarters each 27\,cm between stitching lines. Body hip 100\,cm. Total ease?
+\item You need 8\,cm of ease and your hip is 112\,cm. Sizes offer finished hips of 114, 120 and 126\,cm. Which is closest?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{pat2}{Symbols and terms}
+\begin{enumerate}
+\item What does a double-headed arrow mean?
+\item What does a bracket pointing to the edge mean?
+\item Why transfer notches?
+\item What is a toile for?
+\item A PDF test square should be 5\,cm but measures 4.7\,cm. What went wrong?
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Measure and verify}
+Measure one willing person twice, on two separate occasions, for bust, waist, hip and back waist length. Then lay one small pattern piece on grain.
+\selfcheck
+\begin{itemize}
+\item Repeat measurements agree within 1\,cm.
+\item Grainline ends are equidistant from the selvedge within 1\,mm.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Shaping: darts, gathers, pleats and more}
+\begin{goals}
+Turn flat cloth into shape and choose the method that suits fabric and design.
+\end{goals}
+
+\section{Darts}
+\begin{center}
+\begin{tikzpicture}
+\fill[blue!8] (0,0) rectangle (4,4);
+\draw[stitch] (4,2.6) -- (1.2,2) -- (4,1.4);
+\draw[dashed] (4,2) -- (1.2,2);
+\node[lbl,anchor=east] at (1.15,2) {apex (point)};
+\node[lbl,anchor=west] at (4.1,2.6) {leg};
+\node[lbl,anchor=west] at (4.1,1.4) {leg};
+\node[lbl,anchor=west] at (4.1,2) {intake between legs};
+\node[lbl] at (2,0.3) {fold on dashed line, match legs};
+\end{tikzpicture}
+\end{center}
+\begin{terms}
+\term{Legs}: the two stitching lines. \term{Intake}: width removed at the base. \term{Apex} or \term{point}. \term{Single-pointed}; \term{double-pointed} (fisheye) dart, tapered at both ends, for waists.
+\end{terms}
+\begin{steps}{a smooth dart}
+\begin{enumerate}
+\item Mark legs and point; fold RST, matching leg marks.
+\item Stitch from the wide end toward the point.
+\item Make the last 1\,cm nearly parallel to the fold, shortening the stitch.
+\item Run off the edge; leave tails and knot them, without a bulky backstitch.
+\item Press flat as sewn, then over a ham: horizontal bust darts downward, vertical darts toward the centre.
+\end{enumerate}
+\end{steps}
+
+\section{Gathers, pleats, tucks, shirring}
+\term{Gathering} draws up a longer edge to fit a shorter one. Sew two long rows either side of the seam line, pull both bobbin threads, distribute, then stitch between. \term{Fullness ratio} $=$ flat length $\div$ finished length (about 1.5 soft, 2 full, 3 very full).
+
+\begin{center}
+\begin{tikzpicture}
+\node[lbl] at (1.8,1) {\textbf{Knife pleats}};
+\draw[cloth,line width=2pt] (0,0) -- (1.3,0) -- (0.7,-0.25) -- (2.3,-0.25) -- (1.7,-0.5) -- (3.5,-0.5);
+\begin{scope}[xshift=5cm]
+\node[lbl] at (2,1) {\textbf{Box pleat}};
+\draw[cloth] (0,-0.3) -- (1.6,-0.3) -- (0.9,0) -- (3.2,0) -- (2.5,-0.3) -- (4.1,-0.3);
+\end{scope}
+\begin{scope}[xshift=11cm]
+\node[lbl] at (1.6,1) {\textbf{Inverted pleat}};
+\draw[cloth] (0,0) -- (1.6,0) -- (0.9,-0.3) -- (1.55,-0.55);
+\draw[cloth] (3.3,0) -- (1.7,0) -- (2.4,-0.3) -- (1.75,-0.55);
+\end{scope}
+\end{tikzpicture}
+
+\footnotesize Cross-sections through the folds.
+\end{center}
+A full knife pleat uses \emph{three} thicknesses of width: finished length plus $2\times$ pleat depth per pleat. \term{Tucks} are small stitched folds. \term{Shirring} uses elastic thread in the bobbin, in parallel rows.
+
+\section{Shaped seams and inserts}
+\term{Princess seams} run shaping through long curved seams. A \term{yoke} is a shaped top panel. A \term{godet} is a wedge inserted for flare. A \term{gusset} is an insert that gives movement, commonly at the underarm or crotch.
+
+\begin{compare}{Methods of shaping}
+\begin{tabularx}{\linewidth}{L{2.7cm}YY}
+\toprule
+\textbf{Method} & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Darts & Precise, economical on fabric & Point may dimple; interrupts prints\\
+Princess seams & Excellent, adjustable fit & More pieces and curved sewing\\
+Gathers & Forgiving, soft volume & Bulk; less tailored\\
+Pleats & Controlled, structured volume & Accurate marking and pressing; more fabric\\
+Elastic / shirring & Comfortable, size-tolerant & Elastic ages; less crisp\\
+Stretch knit & Little construction needed & Depends on recovery\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+Darts are not old-fashioned and princess seams are not always superior. A crisp check fabric may look best with one dart, and a heavily fitted bodice may need the multiple points of adjustment a princess seam gives.
+\end{nuance}
+
+\begin{exset}{shape1}{Shaping maths}
+\begin{enumerate}
+\item A dart has 3\,cm intake at the fabric level. A garment half has two such darts. How much is removed from the full garment?
+\item A skirt waist is 70\,cm, ratio 2. Flat length of the gathered panel?
+\item A 200\,cm frill is gathered to 80\,cm. Ratio?
+\item Finished 60\,cm with 10 knife pleats, each 3\,cm deep. Flat length before pleating?
+\item A dart is 4\,cm wide and folded on its centre. How far is each leg from the fold at the base?
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{shape2}{Fix the fault}
+\begin{enumerate}
+\item A dimple at the dart point.
+\item Gathering thread snaps while being drawn up.
+\item Gathers bunch in one place.
+\item Pleats open unevenly at the hem.
+\item A gusset corner has a small hole.
+\end{enumerate}
+\end{exset}
+
+\begin{drill}{Shaping samples}
+Sew a single dart, a fisheye dart, a gathered strip at ratio 2, three knife pleats, a box pleat and a square gusset.
+\selfcheck
+\begin{itemize}
+\item Dart points dissolve smoothly, with both sides mirrored.
+\item Gathered strip finishes within 3\,mm of target.
+\item Pleats are equal and parallel.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Closures: zippers, buttonholes and others}
+\begin{goals}
+Choose a closure and insert zippers and buttonholes accurately.
+\end{goals}
+
+\section{Zipper anatomy}
+\begin{center}
+\begin{tikzpicture}
+\fill[gray!20] (0,0) rectangle (0.8,5); \fill[gray!20] (1.2,0) rectangle (2,5);
+\foreach \y in {0.5,0.75,...,3} {\fill[gray!70] (0.8,\y) rectangle (1.05,\y+0.13); \fill[gray!70] (0.95,\y+0.12) rectangle (1.2,\y+0.25);}
+\draw[line width=2pt,gray!70] (0.9,3.6) -- (0.55,4.7) (1.1,3.6) -- (1.45,4.7);
+\fill[gray!80] (0.7,3.2) rectangle (1.3,3.7);
+\fill[black] (0.9,2.7) rectangle (1.1,3.2);
+\fill (0.8,0.3) rectangle (1.2,0.5);
+\fill (0.35,4.7) rectangle (0.65,4.85); \fill (1.35,4.7) rectangle (1.65,4.85);
+\draw[arr] (3,4.8) node[right,lbl] {top stops} -- (1.7,4.8);
+\draw[arr] (3,3.5) node[right,lbl] {slider} -- (1.35,3.45);
+\draw[arr] (3,2.8) node[right,lbl] {pull tab} -- (1.15,2.9);
+\draw[arr] (3,1.6) node[right,lbl] {teeth or coil} -- (1.25,1.6);
+\draw[arr] (3,0.4) node[right,lbl] {bottom stop} -- (1.25,0.4);
+\draw[arr] (-1,2) node[left,lbl] {tape} -- (0.3,2);
+\end{tikzpicture}
+\end{center}
+\begin{compare}{Zipper materials and ends}
+\textbf{Nylon coil}: flexible, can be shortened and sewn across, heals if it splits; less rugged in grit. \textbf{Metal}: durable and a classic look; heavy, hard on needles. \textbf{Moulded plastic}: chunky, weather-friendly; a lost tooth is permanent. \textbf{Closed-end} for trousers and dresses, \textbf{open-end} (separating) for jackets, \textbf{two-way} for long coats.
+\end{compare}
+\begin{compare}{Insertion methods}
+\begin{tabularx}{\linewidth}{L{2.4cm}L{3cm}YY}
+\toprule
+\textbf{Method} & \textbf{Use} & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Exposed & Sporty design, bags & Easy, forgiving & Always visible\\
+Centred & Back seams, cushions & Simple, symmetrical & Two visible rows\\
+Lapped & Skirts, side seams & Hides teeth well & Flap must be even\\
+Invisible & Dresses & Looks like a seam & Needs special foot; weaker under strain\\
+Fly front & Trousers, jeans & Strong, classic & Most complex\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+\begin{steps}{centred zipper}
+\begin{enumerate}
+\item Interface or staystitch the edges if the cloth is soft.
+\item Sew the seam below the opening with a normal stitch; baste the opening closed.
+\item Press the seam open.
+\item Centre the zipper face down on the allowances over the basted line; baste.
+\item From the right side, using the zipper foot, stitch down one side, across, and on the other side \emph{from the same direction} to avoid skew (top to bottom, twice).
+\item Lower the slider partway, move it past the foot as needed, then remove basting.
+\end{enumerate}
+\end{steps}
+\begin{warn}
+When shortening a zipper, make a new bottom stop with a dense bar tack \emph{before} cutting, and never pull the slider off the open end.
+\end{warn}
+
+\section{Buttonholes and buttons}
+\[\text{buttonhole length} \approx \text{button diameter} + \text{button thickness}.\]
+Add a few millimetres for domed or rough buttons and always test. Interface the area. Orient horizontally where there is sideways strain (it keeps the button anchored), vertically on narrow plackets and bands. By convention, womenswear usually laps right over left, menswear left over right; this is custom, not function.
+
+\begin{terms}
+\term{Placket}: a finished opening strip. \term{Overlap} and \term{underlap}. \term{Extension}: width beyond centre front. \term{Bound buttonhole}: lips of fabric, tailoring finish. \term{Welt buttonhole}. \term{Keyhole buttonhole}: rounded end for a thick shank. \term{Hook-and-loop} tape, \term{toggles}, \term{frogs}, \term{drawstrings}, \term{eyelets}.
+\end{terms}
+
+\begin{exset}{clos1}{Choose the closure}
+\begin{enumerate}
+\item A rain jacket front. \item A silk evening dress back. \item Jeans. \item Baby bodysuit crotch. \item Cushion cover. \item Elderly wearer with limited grip.
+\end{enumerate}
+\end{exset}
+\begin{exset}{clos2}{Calculations}
+\begin{enumerate}
+\item Button 18\,mm wide, 4\,mm thick. Buttonhole length?
+\item Button 11\,mm wide, 2\,mm thick.
+\item Six buttonholes are spaced evenly with first and last 45\,cm apart. Spacing?
+\item Extension from centre front is often at least half the button diameter plus a little. Suggest one for a 2\,cm button.
+\end{enumerate}
+\end{exset}
+\begin{drill}{Closure board}
+Insert a centred, a lapped and an invisible zipper; make five buttonholes.
+\selfcheck
+\begin{itemize}
+\item Zips run freely and seam ends meet with no step or bubble.
+\item No teeth visible in the invisible insertion from the front.
+\item Buttonholes are equal, on grain, and each button passes snugly.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Garment components and structure}
+\begin{goals}
+Use interfacing and lining, and construct pockets, facings, waistbands, collars, sleeves and cuffs.
+\end{goals}
+
+\section{Support layers}
+\begin{terms}
+\term{Interfacing}: support in selected areas (collars, plackets, waistbands). \term{Underlining}: a second layer cut like the fashion fabric and handled as one with it. \term{Lining}: a separate inner shell that hides construction. \term{Interlining}: added layer for warmth.
+\end{terms}
+\begin{compare}{Fusible versus sew-in interfacing}
+Fusible is fast and stable but can bubble, stiffen, delaminate after washing, or mark delicate and pile fabrics. Sew-in gives a softer, more natural hand and suits heat-sensitive cloth, but takes more work. Both come in woven (grain matters), knit (stretches) and non-woven (cut any direction, less drape) forms.
+\end{compare}
+\begin{compare}{Lining, underlining, facing}
+A lining hangs inside and hides seams. Underlining changes the behaviour of the outer cloth (opacity, body) but hides nothing by itself. A facing finishes only an edge.
+\end{compare}
+
+\section{Pockets}
+\term{Patch} pockets sit on the outside: easy, but any crookedness shows. \term{In-seam} pockets hide in a side seam: simple and discreet, but can gape. \term{Slant} or \term{front-hip} pockets are comfortable and shaped. \term{Welt} pockets are clean slits with lips: elegant and demanding, since the cloth is cut.
+
+\section{Waistbands and facings}
+A \term{straight waistband} is economical but can dig or gape on curved bodies; a \term{contoured waistband} follows the body but has bias-like areas that need stabilising; an \term{elastic casing} is comfortable and simple but bulkier. A neckline facing is sewn RST, clipped or graded, \emph{understitched}, turned and pressed.
+
+\section{Collars}
+Collar types: \term{flat} (Peter Pan), \term{stand} (mandarin), \term{shirt collar with stand}, \term{shawl} and \term{notched lapel}.
+\begin{steps}{a pointed shirt collar}
+\begin{enumerate}
+\item Interface one layer. Trim 2--3\,mm from the under collar's outer edges so it rolls underneath (\term{turn of cloth}).
+\item Stitch RST around outer edges; take one short stitch across each point.
+\item Grade and trim points closely.
+\item Turn with a point turner, rolling the seam slightly to the underside; press.
+\item Edgestitch, attach to the stand, then the stand to the neckline.
+\end{enumerate}
+\end{steps}
+
+\section{Sleeves}
+\begin{terms}
+\term{Armscye}: the armhole. \term{Sleeve cap} or head: curved top of the sleeve. \term{Cap ease}: extra cap length eased into the armscye. \term{Set-in}, \term{raglan} (diagonal seam to neckline), \term{kimono} or \term{dolman} (cut in one with the body), \term{dropped shoulder}.
+\end{terms}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) -- (0.6,2.2) .. controls (1.6,2.2) and (1.8,3.8) .. (3,3.8) .. controls (4.2,3.8) and (4.4,2.6) .. (5.4,2.2) -- (6,0) -- cycle;
+\fill (3,3.8) circle (2pt) node[above,lbl] {shoulder point};
+\draw[{Stealth}-{Stealth},dashed] (0.6,2.2) -- (5.4,2.2) node[midway,below,lbl] {bicep line};
+\draw[{Stealth}-{Stealth}] (3,2.2) -- (3,3.75) node[midway,right,lbl] {cap height};
+\node[lbl] at (0.6,3.3) {back cap}; \node[lbl] at (5.4,3.3) {front cap};
+\node[lbl] at (3,0.3) {wrist end};
+\end{tikzpicture}
+\end{center}
+\begin{compare}{Set in the round versus flat}
+\textbf{In the round}: sew body side seams and sleeve seam first, then insert. Better cap shape and drape, but fiddly, especially small sizes. \textbf{Flat}: attach sleeve before side seams, then sew side and underarm in one pass. Fast and easy, good for shirts and knits with low caps, weaker for high tailored caps.
+\end{compare}
+\term{Cuffs}: band, turn-back, or buttoned with a \term{placket} (continuous bound or tower placket).
+\begin{nuance}
+Cap ease is not a fixed number. A tailored wool sleeve can absorb several centimetres; a crisp poplin shirt wants little or none. If it puckers, first check the pattern pieces against each other before blaming your sewing.
+\end{nuance}
+
+\begin{exset}{comp1}{Name it}
+\begin{enumerate}
+\item The curved top of a sleeve.
+\item The layer that hides all inner seams of a coat.
+\item A second layer sewn as one with the outer fabric.
+\item A sleeve whose seams run to the neckline.
+\item Making the under collar slightly smaller accommodates this.
+\end{enumerate}
+\end{exset}
+\begin{exset}{comp2}{Decide and justify}
+\begin{enumerate}
+\item Interfacing for a sequinned or heat-sensitive waistband.
+\item Pocket for a beginner's skirt.
+\item Sleeve method for a child's jersey top.
+\item A white dress is see-through: lining or underlining?
+\item A neckline facing keeps flipping out: which step was likely omitted?
+\end{enumerate}
+\end{exset}
+\begin{exset}{comp3}{Order of construction}
+Order for a simple unlined shirt: (a) attach sleeves flat; (b) sew shoulder seams; (c) attach collar; (d) sew side and underarm seams; (e) make front plackets; (f) hem and buttonholes.
+\end{exset}
+\begin{drill}{Component samples}
+Make one patch pocket, one in-seam pocket, one faced neckline and one collar on half-scale pieces.
+\selfcheck
+\begin{itemize}
+\item Patch pocket is symmetrical and on grain.
+\item Facing is invisible from outside.
+\item Collar points match in length within 1\,mm and no seam shows on top.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Sewing knits and stretch fabrics}
+\begin{goals}
+Measure stretch and recovery, choose stitches that survive stretching, and finish necklines and hems.
+\end{goals}
+\begin{terms}
+\term{Stretch}: how far fabric extends. \term{Recovery}: how well it returns. \term{Two-way stretch}: one direction; \term{four-way}: both (usage varies between sellers, so test). \term{Stretch percentage} $=\dfrac{\text{stretched}-\text{original}}{\text{original}}\times100$. \term{Neckband}: band cut shorter than the opening.
+\end{terms}
+\begin{compare}{Stitches for knits}
+\begin{tabularx}{\linewidth}{L{3.6cm}YY}
+\toprule
+\textbf{Stitch} & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Narrow zig-zag & On nearly any machine, stretchy & Slight ridge; edges separate\\
+Triple stretch (lightning or straight) & Strong & Slow, hard to unpick\\
+4-thread overlock & Secure, neat, one pass & Needs serger\\
+Twin needle hem & Looks ready-made & Can tunnel or skip\\
+Plain straight stitch & Fine in non-stretch areas (stabilised shoulders) & Snaps where fabric stretches\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+\begin{steps}{a knit neckband}
+\begin{enumerate}
+\item Measure the neck opening along the seam line.
+\item Cut a band about 80--90\% of that length (more stretch and recovery allows shorter; verify).
+\item Join into a loop; fold lengthwise WST.
+\item Divide band and neckline into quarters; match marks.
+\item Sew with band on top, stretching only the band to fit.
+\item Press the seam toward the body and topstitch with a stretch method.
+\end{enumerate}
+\end{steps}
+\begin{tip}
+Use a ballpoint or stretch needle, a walking foot or reduced pressure, and stabilise shoulders with clear elastic or stable tape. Do not let the fabric's weight drag off the table.
+\end{tip}
+\begin{nuance}
+Stretch alone does not decide fit. A fabric with high stretch but poor recovery bags at knees and elbows. Patterns drafted for knits assume a specific stretch; using a woven, or a much less stretchy knit, can make the garment unwearable.
+\end{nuance}
+\begin{exset}{knit1}{Stretch and bands}
+\begin{enumerate}
+\item 10\,cm stretches to 16\,cm. Percentage?
+\item A pattern needs at least 40\% stretch. Your 10\,cm reaches 13.5\,cm. Suitable?
+\item Neck opening 60\,cm, band at 85\%. Finished band length before adding SA?
+\item Same band with 1\,cm SA at each end. Cut length?
+\item Which needle and why?
+\end{enumerate}
+\end{exset}
+\begin{exset}{knit2}{Troubleshoot}
+\begin{enumerate}
+\item Wavy, stretched-out hem.
+\item Neckband stands away from the body.
+\item Seam pops when pulled.
+\item Ridge between the twin-needle rows.
+\item Jersey edge rolls up while you sew.
+\end{enumerate}
+\end{exset}
+\begin{drill}{Knit tests}
+On jersey, sew a seam with a straight stitch, a narrow zig-zag and a stretch stitch; stretch each to the fabric's limit. Then make a neckband on a circular practice opening.
+\selfcheck
+\begin{itemize}
+\item The straight stitch sample shows you where it fails.
+\item The chosen stitch stretches without popping and recovers flat.
+\item The neckband lies flat with even width.
+\end{itemize}
+\end{drill}
+\part{Advanced practice}
+
+% =====================================================
+\chapter{Fitting and alterations}
+\begin{goals}
+Read drag lines on a toile, make the common pattern adjustments, and alter ready-made clothes.
+\end{goals}
+\section{Reading a toile}
+Sew the toile with long stitches, mark centre front, bust, waist and hip lines, and have it worn as the real garment will be. \term{Drag lines} are diagonal or straight creases that show strain or excess. As a first rule, \emph{tight lines point toward where more room is needed}, while loose folds show cloth to be removed.
+\begin{longtable}{L{4.5cm}L{4.7cm}L{5.3cm}}
+\toprule
+\textbf{Symptom} & \textbf{Likely cause} & \textbf{Adjustment}\\
+\midrule\endhead
+Pulls radiating to bust point; front hem rides up & Not enough bust room or length & Full bust adjustment (FBA)\\
+Excess cloth above bust, gaping armscye & Too much bust room & Small bust adjustment (SBA); close the gape\\
+Horizontal folds at lower back & Back too long for posture & Swayback adjustment\\
+Creases pulling across upper back & Back too narrow or rounded & Broad or round back adjustment\\
+Diagonal lines from neck to underarm & Shoulder slope mismatch & Change shoulder slope\\
+Smiles (upward folds) at crotch front & Often crotch too tight or short & Adjust crotch length or depth\\
+Skirt hem tilts up at back & More seat room needed & Full seat adjustment\\
+\bottomrule
+\end{longtable}
+
+\section{Core adjustments}
+\begin{terms}
+\term{Slash and spread}: cut the pattern and open it to add. \term{Slash and overlap}: close to remove. \term{Pivot point}: hinge that stays still. \term{True up}: redraw lines smoothly and make joining seams equal in length.
+\end{terms}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (3,4); \draw[dashed] (0,2) -- (3,2);
+\node[lbl] at (1.5,-0.4) {1. cut on the line};
+\begin{scope}[xshift=4.5cm]
+\draw[thick] (0,0) rectangle (3,2); \draw[thick] (0,2.7) rectangle (3,4.7);
+\fill[yellow!30] (0,2) rectangle (3,2.7);
+\node[lbl] at (1.5,2.35) {added paper};
+\node[lbl] at (1.5,-0.4) {2. spread to lengthen};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[thick] (0,0) rectangle (3,3.4); \fill[red!15] (0,1.6) rectangle (3,2.1);
+\node[lbl] at (1.5,1.85) {overlap};
+\node[lbl] at (1.5,-0.4) {3. overlap to shorten};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{steps}{swayback}
+\begin{enumerate}
+\item Pinch out the horizontal excess on the toile and measure its depth at centre back.
+\item On the back pattern draw a line from centre back to the side seam, above the waist.
+\item Fold out a wedge of that depth at centre back, tapering to zero at the side.
+\item Straighten the centre back line and check seam lengths.
+\end{enumerate}
+\end{steps}
+\begin{steps}{full bust adjustment on a darted bodice (outline)}
+\begin{enumerate}
+\item Mark the bust apex.
+\item Draw a line from mid-armscye to apex, then down to the hem parallel to centre front; draw a second line along the dart centre to the apex.
+\item Cut these, leaving hinges at the armscye and dart.
+\item Spread at the apex by \emph{half} of the total bust increase wanted (the front piece is one side only).
+\item Lengthen the centre front section to level the hem; redraw the now larger dart.
+\end{enumerate}
+\end{steps}
+
+\section{Altering ready-made garments}
+\term{Take in}: remove width, usually easy. \term{Let out}: add width, only possible with spare allowance, and old stitch marks may show. Shortening is easier than lengthening. Alter shoulders last or never on tailored jackets: it is difficult.
+\begin{compare}{Sizing up and altering down, or the reverse}
+If in doubt on a toile, cut larger: removing cloth is easy, adding it is not. On a knit, however, oversizing changes the intended negative ease, so trust the finished measurements.
+\end{compare}
+\begin{nuance}
+One wrinkle can have several causes, and bodies are asymmetrical. Change one thing at a time, then re-try. Perfect stillness is not the goal: sit, reach and walk in the toile. A garment can look flawless standing and be unwearable seated.
+\end{nuance}
+\begin{exset}{fit1}{Diagnose}
+\begin{enumerate}
+\item Back waist has a horizontal roll.
+\item Buttons strain at the bust.
+\item The armscye gapes in front.
+\item Trousers pull when sitting at the back.
+\item One hip line is snug, the other loose.
+\end{enumerate}
+\end{exset}
+\begin{exset}{fit2}{Adjustment maths}
+\begin{enumerate}
+\item Total bust increase wanted 4\,cm. How much to spread on the half-front pattern piece?
+\item Hip needs 6\,cm more on a skirt with four side-seam edges (two front, two back). Add how much at each edge?
+\item Sleeve must be 3\,cm shorter, split between two lines. Overlap at each?
+\item Waist must lose 5\,cm over two side seams (four edges).
+\end{enumerate}
+\end{exset}
+\begin{drill}{Toile and adjust}
+Make a toile of a simple skirt or bodice. Photograph front, side, back. Make one adjustment, sew again and photograph.
+\selfcheck
+\begin{itemize}
+\item Side seams hang vertical.
+\item Hem is level.
+\item Wearer can sit and raise arms comfortably.
+\item Seams that join still match in length.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Pattern drafting and manipulation}
+\begin{goals}
+Move darts, add fullness and draft simple skirts using geometry.
+\end{goals}
+\begin{terms}
+\term{Flat pattern cutting}: changing a paper block. \term{Draping}: shaping cloth directly on a form. \term{Dart manipulation}: moving shaping without changing fit. \term{Grading}: deriving other sizes.
+\end{terms}
+\begin{compare}{Flat drafting versus draping}
+Flat drafting is precise, repeatable and cheap in cloth, but you imagine the shape. Draping shows the result immediately and excels with bias and soft forms, but needs a form and is harder to reproduce. Many designers combine them.
+\end{compare}
+\section{Moving a dart}
+\begin{steps}{slash-and-close dart transfer}
+\begin{enumerate}
+\item Trace the block and mark the apex.
+\item Draw the new dart position to the apex.
+\item Cut along it, leaving a hinge at the apex.
+\item Close the old dart; the new line opens by the same angle.
+\item Shorten the new point 2--3\,cm from the apex and redraw the fold shape.
+\end{enumerate}
+\end{steps}
+The \emph{angle} is preserved; the intake width varies with the length of the leg.
+
+\section{Adding fullness}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0) rectangle (3,3);
+\foreach \x in {0.75,1.5,2.25} {\draw[dashed] (\x,0) -- (\x,3);}
+\node[lbl] at (1.5,-0.4) {slash lines};
+\draw[arr] (3.7,1.5) -- (4.9,1.5);
+\begin{scope}[xshift=7.8cm,yshift=3cm]
+\foreach \a in {-30,-10,10,30} {\begin{scope}[rotate=\a]\draw[thick,fill=blue!7] (-0.36,-3) rectangle (0.36,0);\end{scope}}
+\node[lbl] at (0,-3.6) {spread at hem only: flare};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Spread equally at both ends for gathers; at one end only for flare.
+
+\section{Circle skirts}
+For a finished waist $W$ (including any ease) the waist radius $r$ is:
+\[\text{full circle: } r=\frac{W}{2\pi},\qquad \text{half: } r=\frac{W}{\pi},\qquad \text{quarter: } r=\frac{2W}{\pi}.\]
+The outer radius is $R=r+L+\text{hem allowance}$, where $L$ is skirt length.
+\begin{center}
+\begin{tikzpicture}
+\fill[blue!8] (0,0) -- (4,0) arc (0:90:4) -- cycle;
+\fill[white] (0,0) -- (1.2,0) arc (0:90:1.2) -- cycle;
+\draw[thick] (1.2,0) -- (4,0) arc (0:90:4) -- (0,1.2) arc (90:0:1.2);
+\draw[arr] (0,0) -- (45:1.2) node[midway,above,lbl] {$r$};
+\draw[{Stealth}-{Stealth}] (1.2,-0.3) -- (4,-0.3) node[midway,below,lbl] {length $L$};
+\node[lbl,anchor=west] at (2.9,3.2) {quarter pattern piece};
+\end{tikzpicture}
+\end{center}
+Example: $W=70$\,cm, full circle: $r=70/(2\pi)\approx11.1$\,cm. Waist edges stretch on the bias, so staystitch and draft slightly conservatively.
+
+\section{A basic straight skirt block}
+\begin{steps}{half-front draft}
+\begin{enumerate}
+\item Draw a rectangle: width $=$ hip$/4$ + ease share; height $=$ skirt length.
+\item Draw the hip line about 20\,cm below the waist (use your own measurement).
+\item At the waist, mark waist$/4$ + ease share + dart intake.
+\item Raise the side waist about 1\,cm and curve down to the hip point.
+\item Place the dart roughly midway along the waist, 9--11\,cm long.
+\item Repeat for the back, usually with a longer dart and more intake; add SA last.
+\end{enumerate}
+\end{steps}
+\begin{nuance}
+Formulas produce a first draft, not a fit. Divisions such as hip$/4$ assume front and back are equal, which many bodies are not. The toile remains the test.
+\end{nuance}
+\begin{exset}{draft1}{Circle skirt maths (use $\pi\approx3.1416$)}
+\begin{enumerate}
+\item Full circle, $W=66$\,cm. Find $r$.
+\item Half circle, $W=80$\,cm. Find $r$.
+\item Quarter circle, $W=75$\,cm. Find $r$.
+\item Full circle, $W=72$\,cm, $L=60$\,cm, hem allowance 1\,cm. Find $R$.
+\item Approximate finished hem circumference of item 4.
+\end{enumerate}
+\end{exset}
+\begin{exset}{draft2}{Block and manipulation}
+\begin{enumerate}
+\item Hip 96\,cm, total ease 4\,cm. Quarter block width?
+\item Waist 72\,cm, total ease 2\,cm, one 2.5\,cm dart per quarter. Quarter waist including dart?
+\item Moving a dart to the shoulder changes the fit: true or false?
+\item Where does the new dart point stop?
+\item You want gathers, not flare. How do you spread?
+\end{enumerate}
+\end{exset}
+\begin{drill}{Paper manipulation}
+On a half-scale bodice block, move the side dart to shoulder, waist and neckline. Draft a half-scale quarter-circle skirt.
+\selfcheck
+\begin{itemize}
+\item Each version folds up into the same three-dimensional shape.
+\item The skirt's waist arc, measured with a tape, equals $W/4$ for the quarter piece of a full circle.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Tailoring, couture and difficult materials}
+\begin{goals}
+Understand structural hand techniques and handle sheers, slippery, pile, patterned and leather materials.
+\end{goals}
+\section{Tailoring and couture}
+\begin{terms}
+\term{Canvas}: woven interfacing (often with hair fibre) giving a jacket its body. \term{Pad stitching}: rows of small diagonal stitches that shape canvas, building a curve into collar and lapel. \term{Roll line}: where a lapel folds. \term{Stay tape}: narrow tape that stops stretching. \term{Thread tracing}: hand marking of stitch lines. \term{Bespoke}: cut and fitted individually. \term{Made-to-measure}: adapts a base pattern. \term{Ready-to-wear (RTW)}: standard sizes. \term{Haute couture}: in France a legally protected designation granted to approved houses. \term{Boning}: supports in corsetry. \term{Horsehair braid}: hem stiffener.
+\end{terms}
+\begin{compare}{Full canvas, half canvas, fused}
+\textbf{Full canvas}: moulds to the wearer and drapes well; costly and slow. \textbf{Half canvas}: a sensible compromise. \textbf{Fused}: quick, cheap, crisp; can bubble and feels stiffer. Good modern fusing can outperform poor canvas work.
+\end{compare}
+\section{Difficult materials}
+\begin{longtable}{L{2.8cm}L{6cm}L{5.7cm}}
+\toprule
+\textbf{Material} & \textbf{Trouble} & \textbf{Handling}\\
+\midrule\endhead
+Chiffon, georgette & Slips, stretches & Cut single layer over paper; 60/8; French seams\\
+Satin & Marks, slides & Pins in allowance only; sharp needle; press with cloth\\
+Velvet & Creeps, crushes & One-way layout; walking foot; baste\\
+Sequins & Break needles, scratch & Remove sequins from allowances; bind or line\\
+Leather, suede & Holes are permanent & Clips; leather needle; longer stitch; no hot direct iron\\
+Vinyl, oilcloth & Sticks to foot & Teflon foot; tissue on top\\
+Plaids, stripes & Mismatch & Match at \emph{stitching lines}; cut singly; buy extra\\
+Fleece, faux fur & Bulk, fluff & Long stitch; cut fur from back through backing only\\
+\bottomrule
+\end{longtable}
+\begin{nuance}
+Stabilisers (spray starch, tissue, soluble film) make slippery cloth manageable but may leave residue or stain. Test on a scrap, always.
+\end{nuance}
+\section{Quilting and embroidery in brief}
+A quilt has three layers: \term{top}, \term{batting} (wadding) and \term{backing}. \term{Piecing} joins the top, usually with 6\,mm seams; \term{quilting} stitches through all layers; \term{binding} closes the edge. \term{Appliqu\'e} applies shapes to a base; \term{embroidery} decorates with thread.
+\begin{compare}{Hand, domestic and longarm quilting}
+Hand: portable, soft look, slow. Domestic machine: fast, but a large quilt is heavy to feed. Longarm: handles large quilts smoothly; expensive or a paid service.
+\end{compare}
+\begin{exset}{tail1}{Match the term}
+Match 1--6 with a--f. Terms: 1 canvas, 2 pad stitching, 3 batting, 4 bespoke, 5 stay tape, 6 thread tracing.
+\begin{enumerate}[label=(\alph*)]
+\item Middle layer of a quilt.
+\item Hand marking of stitch lines.
+\item Made individually from the wearer's own pattern.
+\item Stops an edge stretching.
+\item Diagonal stitches that build shape.
+\item Woven support giving a jacket body.
+\end{enumerate}
+\end{exset}
+\begin{exset}{tail2}{Material problem solving}
+\begin{enumerate}
+\item Stripes match at the cut edge but not after sewing. Why?
+\item A wrong stitch line in leather: can you unpick it invisibly?
+\item Velvet seam layers end up 1\,cm out of line.
+\item Vinyl will not feed.
+\item Satin shows pin holes.
+\end{enumerate}
+\end{exset}
+\begin{drill}{Difficult fabric trials}
+Sew one seam in a sheer and one in a slippery fabric with and without stabiliser. Pad stitch a small rectangle of canvas to wool over your hand.
+\selfcheck
+\begin{itemize}
+\item Ends of the two layers meet within 3\,mm.
+\item Pad-stitched sample holds a curve when laid down.
+\item Stitches barely dimple the right side of the wool.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Mending, care and sustainability}
+\begin{goals}
+Repair holes, tears and hems, and decide between invisible and visible mending.
+\end{goals}
+\begin{terms}
+\term{Darning}: rebuilding cloth by interweaving thread over a hole. \term{Patching}: covering or backing a hole. \term{Sashiko}: Japanese running-stitch tradition used for reinforcement and decoration. \term{Visible mending}: repair as design. \term{Upcycling}: remaking into something of higher value.
+\end{terms}
+\begin{compare}{Repair methods}
+\begin{tabularx}{\linewidth}{L{2.6cm}YY}
+\toprule
+\textbf{Method} & \textbf{Pros} & \textbf{Cons}\\
+\midrule
+Hand darn & Flexible, ideal for knits and socks & Slow, textured\\
+Machine darn & Fast, strong on wovens & Stiffer, shows rows\\
+Sewn patch & Very strong & Adds bulk, visible\\
+Iron-on patch & Fastest & May peel; stiff\\
+Re-seaming & Invisible on split seams & Only for split seams\\
+\bottomrule
+\end{tabularx}
+\end{compare}
+\begin{steps}{woven darn}
+\begin{enumerate}
+\item Support the area (darning mushroom or hoop) without stretching.
+\item Start in sound cloth beyond the hole.
+\item Lay parallel threads across the hole.
+\item Weave over and under them at right angles, extending into sound cloth.
+\item Secure without hard knots.
+\end{enumerate}
+\end{steps}
+\begin{nuance}
+Sewing your own clothes is not automatically sustainable. A frequently worn, well-made bought garment may beat a hand-made one that stays in the wardrobe. Repairing, altering and using what you already own usually matter more than the label ``handmade''.
+\end{nuance}
+\begin{exset}{mend1}{Choose a repair}
+\begin{enumerate}
+\item Small hole in a wool sock heel.
+\item Split trouser seam.
+\item Torn knee on children's jeans.
+\item Moth hole in a plain dress suit.
+\item A stain on a favourite shirt front.
+\end{enumerate}
+\end{exset}
+\begin{drill}{Mend three things}
+Darn a hole, patch a tear and re-sew a split seam.
+\selfcheck
+\begin{itemize}
+\item The repair extends at least 1\,cm into sound cloth.
+\item It flexes like the surrounding fabric without puckering.
+\item It survives a wash.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{How the industry works}
+\begin{goals}
+Read the vocabulary of production: stitch and seam classes, documents and costing.
+\end{goals}
+\section{From design to product}
+Design $\to$ tech pack $\to$ pattern $\to$ sample $\to$ fit approval $\to$ grading $\to$ marker $\to$ spreading and cutting $\to$ assembly $\to$ finishing and pressing $\to$ quality control $\to$ packing.
+\begin{terms}
+\term{Tech pack}: specification with drawings, measurements, materials and construction. \term{BOM} (bill of materials). \term{POM} (point of measure). \term{Tolerance}: permitted deviation. \term{Marker}: efficient arrangement of all pieces for cutting. \term{Fabric utilisation}: share of cloth that ends up in pieces. \term{CMT}: cut, make and trim service. \term{MOQ}: minimum order quantity. \term{SAM/SMV}: standard minutes to make an operation or garment. \term{AQL}: acceptable quality limit used in sampling inspection. \term{PP sample}: pre-production sample.
+\end{terms}
+\section{Standard classifications}
+\term{ISO 4915} classifies stitch types; \term{ISO 4916} classifies seam types.
+
+\begin{tabularx}{\textwidth}{L{2cm}YL{4.5cm}}
+\toprule
+\textbf{Class} & \textbf{Stitch family} & \textbf{Example}\\
+\midrule
+100 & Single-thread chain & 101, 103 blind stitch\\
+200 & Stitches originating as hand stitches & running-type\\
+300 & Lockstitch & 301 straight, 304 zig-zag\\
+400 & Multi-thread chain & 401 double chain, 406 coverstitch\\
+500 & Overedge and safety & 504 three-thread, 514 four-thread\\
+600 & Covering chain & 605 flat seam\\
+\bottomrule
+\end{tabularx}
+
+Seam classes include superimposed (class 1, which covers the plain seam), lapped (class 2), bound (class 3), flat (class 4), decorative (class 5) and edge neatening (class 6).
+\begin{compare}{Lockstitch 301 and chainstitch 401}
+301 is compact, looks the same both sides and resists unravelling, but stops for bobbin changes and stretches little. 401 runs from cones without bobbins and stretches more, but can unravel from the end if unsecured.
+\end{compare}
+\section{Work systems}
+\term{Make-through}: one person builds the whole garment, flexible and satisfying but slow. \term{Progressive bundle} and \term{modular} systems divide operations: faster and specialised, but repetitive, with work-in-progress to manage. Working conditions and pay are real quality questions in this industry, not only speed.
+\begin{exset}{ind1}{Terms and costing}
+\begin{enumerate}
+\item What does a tech pack contain?
+\item A garment has SAM 12. At 100\% efficiency, how many per operator in an 8-hour day?
+\item The same at 75\% efficiency.
+\item Pieces occupy 1.7\,m$^2$ of a 2.0\,m$^2$ marker. Utilisation?
+\item Chest POM is 100\,cm with tolerance $\pm1$\,cm. Is 101.3\,cm acceptable?
+\item Which stitch class is a lockstitch?
+\end{enumerate}
+\end{exset}
+\begin{drill}{Write a mini tech pack}
+For a tote bag, write a sketch, BOM, four POMs with tolerances and ordered operations. Ask someone else to make it from your sheet alone.
+\selfcheck
+\begin{itemize}
+\item The maker had no unanswered questions.
+\item All POMs are within tolerance.
+\end{itemize}
+\end{drill}
+
+% =====================================================
+\chapter{Capstone projects}
+Work through these in order. Each adds skills to the last.
+\begin{longtable}{L{3.2cm}L{6.3cm}L{5cm}}
+\toprule
+\textbf{Project} & \textbf{New skills} & \textbf{Pass mark}\\
+\midrule\endhead
+1. Pincushion & Seam, corners, turning, ladder stitch & Square corners, hidden closure\\
+2. Envelope cushion & Hems, accurate size & Within 5\,mm of target\\
+3. Lined tote & Boxed corners, straps, lining & Holds 3\,kg without failure\\
+4. Elastic trousers & Curved crotch seam, casing & Comfortable sitting\\
+5. Darted skirt & Darts, invisible zip, facing & Hangs level, zip smooth\\
+6. Knit T-shirt & Knit seams, neckband, hems & Neckband lies flat\\
+7. Collared shirt & Plackets, collar, cuffs, felled seams & Symmetrical collar and cuffs\\
+8. Fitted dress or jacket & Toile, fitting, lining or tailoring & Passes the fit checklist\\
+\bottomrule
+\end{longtable}
+\begin{steps}{project 1, pincushion}
+\begin{enumerate}
+\item Cut two $12\times12$\,cm squares (1\,cm SA, finished $10\times10$\,cm).
+\item Sew RST round the edge, leaving a 4\,cm gap.
+\item Trim corners, turn, push out points, press.
+\item Fill firmly and close with ladder stitch.
+\end{enumerate}
+\end{steps}
+\begin{steps}{project 3, boxed lined tote (outline)}
+\begin{enumerate}
+\item Cut two outer and two lining panels $40\times45$\,cm, two straps $10\times60$\,cm, 1\,cm SA.
+\item Make straps: fold long edges to the centre, fold again, edgestitch both sides.
+\item Sew outer sides and base; sew lining the same, leaving a base gap.
+\item Box corners: flatten side seam onto base seam, stitch across a line 8\,cm long.
+\item Baste straps to the outer bag; put it inside the lining RST; stitch round the top.
+\item Turn through the gap, close it, topstitch the top edge.
+\end{enumerate}
+\end{steps}
+\begin{exset}{cap1}{Integrated questions}
+\begin{enumerate}
+\item For project 1, why leave a gap?
+\item For project 3, each side loses 1\,cm SA. Flat finished width and height of the outer panel before boxing?
+\item After boxing with 8\,cm lines, what is the base depth, and roughly the base width?
+\item For project 5, list the construction order: hem, darts, zip, side seams, facing.
+\item For project 7, name three places to interface.
+\end{enumerate}
+\end{exset}
+
+\begin{exset}{cap2}{Mixed final review}
+\begin{enumerate}
+\item Define ease.
+\item Where is stretch greatest in a woven?
+\item Which stitching keeps a facing hidden?
+\item Name a seam that encloses its own edges and suits sheers.
+\item Difference between clipping and notching?
+\item What does Tex measure?
+\item First thing to do when loops form under the fabric?
+\item Which pocket type is easiest to hide in a skirt?
+\item What is recovery?
+\item Which document tells a factory how to make a garment?
+\end{enumerate}
+\end{exset}
+
+\appendix
+\chapter{Troubleshooting reference}
+\begin{longtable}{L{4cm}L{10.5cm}}
+\toprule
+\textbf{Problem} & \textbf{Check, in this order}\\
+\midrule\endhead
+Bird's nest underneath & Re-thread top with foot up; take-up lever; bobbin seating\\
+Skipped stitches & New needle; correct type; larger size; reduce speed; stabilise\\
+Thread breaks & Threading; spool snagging; needle size; thread quality; tension\\
+Puckered seam & Shorter stitch; finer needle and thread; less tension; do not stretch\\
+Stretched seam & Staystitch; less foot pressure; walking foot; do not pull\\
+Uneven layers & Pin or clip more; walking foot; sew with longer layer underneath to ease\\
+Broken needle & Pin strike; pulling fabric; too fine for thickness; loose needle\\
+Machine stiff or noisy & Unplug; clean lint; oil only where the manual says; service\\
+\bottomrule
+\end{longtable}
+
+\chapter{Glossary}
+\begin{description}[style=nextline,leftmargin=1cm]
+\item[Apex] Tip of a dart; also the fullest bust point on a pattern.
+\item[Armscye] Armhole.
+\item[Backtack] Short reverse stitching to secure.
+\item[Bar tack] Dense reinforcement.
+\item[Basting] Temporary long stitching.
+\item[Bias] Diagonal to the grain.
+\item[Block, sloper] Basic template for drafting.
+\item[Casing] Channel for elastic or cord.
+\item[Dart] Stitched wedge that shapes.
+\item[Ease] Garment minus body measurement.
+\item[Facing] Shaped edge finish turned inward.
+\item[Feed dogs] Parts that move fabric.
+\item[Grading] Trimming layers to different widths; also making other sizes of a pattern.
+\item[Grain] Direction of the yarns.
+\item[GSM] Grams per square metre.
+\item[Interfacing] Support layer.
+\item[Nap] Directional surface.
+\item[Placket] Finished opening.
+\item[Seam allowance] Fabric between seam and edge.
+\item[Selvedge] Finished side edge of woven cloth.
+\item[Staystitch] Stabilising row on one layer.
+\item[Toile, muslin] Trial garment.
+\item[Understitch] Holds a facing inward.
+\item[Yoke] Shaped upper panel.
+\end{description}
+\chapter{Answer key}
+Where several answers are defensible, a good answer gives a reason. Mark yourself correct if your reasoning matches.
+
+\ans{tools1}
+\begin{enumerate}
+\item Seam ripper. \item Seam gauge. \item Clips (pins leave permanent holes). \item Tailor's ham. \item Tailor's tacks. \item Tape measure. \item Bodkin or safety pin.
+\end{enumerate}
+\ans{tools2}
+\begin{enumerate}
+\item False: any machine can strike a pin and break a needle. \item False: tight curves and no mat favour shears. \item False: test first; some inks set with heat and water can spot silk. \item False: switch off; a touched pedal can start the machine. \item True.
+\end{enumerate}
+\ans{fab1}
+\begin{enumerate}
+\item C. \item B (linen is flax fibre, and ``linen'' also names the cloth and household textiles). \item C. \item F. \item C. \item F (also used loosely for the cloth). \item C. \item F (also used for cloth; B is acceptable).
+\end{enumerate}
+\ans{fab2}
+\begin{enumerate}
+\item Lengthwise. \item $45^\circ$. \item Bias areas stretched under gravity; hang before hemming. \item Pull gently in both directions and follow a yarn; the direction with least give is usually lengthwise, and pulling a thread reveals the grain line. \item The pile reflects light differently by direction, so reversed pieces look a different shade.
+\end{enumerate}
+\ans{fab3}
+\begin{enumerate}
+\item b. \item b. \item a. \item b.
+\end{enumerate}
+\ans{need1}
+\begin{enumerate}
+\item 60/8 Microtex. \item 80/12 universal. \item 70/10--80/12 jersey. \item 100/16 jeans. \item Leather needle, 90/14 or 100/16 by thickness. \item 75/11 stretch.
+\end{enumerate}
+\ans{need2}
+\begin{enumerate}
+\item 0.90\,mm. \item Tex 80. \item $3000/60=50$. \item $0.12/4\times1000=30$, so Tex 30. \item 50\,wt.
+\end{enumerate}
+\ans{need3}
+\begin{enumerate}
+\item Wrong point or worn needle: use a new jersey or stretch needle. \item Blunt or too fine needle. \item Eye too small: use a topstitch needle, 90/14 or larger. \item Damaged or too coarse needle.
+\end{enumerate}
+\ans{hand1}
+\begin{enumerate}
+\item Ladder. \item Backstitch. \item Basting. \item Blanket. \item Running (two rows). \item Catch stitch. \item Tailor's tacks.
+\end{enumerate}
+\ans{hand2}
+\begin{enumerate}
+\item Basting. \item Shank. \item Beeswax. \item Knot. \item 60.
+\end{enumerate}
+\ans{hand3}
+d, b, e, f, a, c.
+
+\ans{mach1}
+\begin{enumerate}
+\item Feed dogs. \item Bobbin. \item Take-up lever. \item Handwheel. \item Hook.
+\end{enumerate}
+\ans{mach2}
+\begin{enumerate}
+\item 4--5\,mm. \item About 1.5--2\,mm. \item $25.4/2=12.7$ SPI. \item $25.4/8=3.2$\,mm. \item Towards you. \item It opens the tension discs so the thread seats between them.
+\end{enumerate}
+\ans{mach3}
+\begin{enumerate}
+\item Re-thread the top with the foot up. \item The top thread is too tight relative to the bobbin: lower the top tension (after checking threading). \item Feed dogs lowered, foot not down, stitch length 0 or too little pressure. \item Use a 100/16 jeans needle, sew slowly, hammer or level the hump, use the handwheel. \item Finer needle and thread, shorter stitch, slightly less tension, stabilise. \item Thread snagging on the spool notch: check spool orientation and cap; also threading.
+\end{enumerate}
+\ans{seam1}
+\begin{enumerate}
+\item Staystitching. \item Understitching. \item Topstitching. \item Stitch in the ditch. \item Bar tack.
+\end{enumerate}
+\ans{seam2}
+\begin{enumerate}
+\item The join uses 1.5\,cm from each panel: $60-3=57$\,cm. \item Remove the two outer allowances: $57-3=54$\,cm. \item $42\times32$\,cm. \item Finished 80\,cm; each cut width is 23\,cm, total 92\,cm. \item Each seam gains $2\times0.3=0.6$\,cm; four seams give 2.4\,cm.
+\end{enumerate}
+\ans{seam3}
+\begin{enumerate}
+\item False. \item True. \item False: watch the edge against the guide. \item False: before, on the single layer. \item False: it usually needs clipping or careful easing.
+\end{enumerate}
+\ans{press1}
+\begin{enumerate}
+\item Three dots. \item Two dots (the polyester limits it). \item Tailor's ham. \item The crossed area cannot be opened properly afterwards. \item To one side. \item Too much direct heat and pressure: press from the wrong side with a press cloth.
+\end{enumerate}
+\ans{fin1}
+\begin{enumerate}
+\item French: clean and light. \item Flat-felled: strength. \item Hong Kong or bound: inside is visible. \item Overlock or narrow zig-zag: must stretch. \item Lapped: no fraying, flat. \item Plain seam, zig-zag finish: simple and alterable.
+\end{enumerate}
+\ans{fin2}
+\begin{enumerate}
+\item Clip. \item Notch. \item Grade. \item Trim diagonally. \item Trim.
+\end{enumerate}
+\ans{fin3}
+\begin{enumerate}
+\item $15-7=8$\,mm from the fold. \item For example 4\,mm, trim to 2\,mm, then 6\,mm. \item The second line is 3\,mm inside the seam line on each piece, so each such seam removes 6\,mm of garment width.
+\end{enumerate}
+\ans{hem1}
+\begin{enumerate}
+\item Hand-rolled or machine narrow. \item Double-fold topstitched. \item Hand blind hem (often with a small cuff or none). \item Facing. \item Twin needle or coverstitch. \item Double-fold, machine blind or straight stitched.
+\end{enumerate}
+\ans{hem2}
+\begin{enumerate}
+\item 3.5\,cm. \item Nothing: the $3+1=4$\,cm hem uses exactly the 4\,cm excess. \item About 2.4\,cm. \item About 3.6\,cm (plus a little for thickness). \item $2500/4=625$\,cm, somewhat less in practice. \item $\pi\times120+30\approx407$\,cm.
+\end{enumerate}
+\ans{pat1}
+\begin{enumerate}
+\item 6\,cm. \item $-6$\,cm, about $-6.5\%$. \item 76\,cm. \item $4\times27=108$, ease 8\,cm. \item Desired 120\,cm: choose 120.
+\end{enumerate}
+\ans{pat2}
+\begin{enumerate}
+\item Grainline: parallel to the selvedge unless stated. \item Place on fold. \item To align pieces exactly. \item Testing fit and construction before cutting good cloth. \item It was printed scaled; set 100\% or ``actual size''.
+\end{enumerate}
+\ans{shape1}
+\begin{enumerate}
+\item Two per half, two halves: $4\times3=12$\,cm. \item 140\,cm. \item 2.5. \item $60+10\times2\times3=120$\,cm. \item 2\,cm.
+\end{enumerate}
+\ans{shape2}
+\begin{enumerate}
+\item Taper the last centimetre along the fold and do not backstitch. \item Use stronger thread in the bobbin, longer stitch, pull from both ends. \item Divide into quarters, match marks, wind threads on pins and spread. \item Inaccurate marking or grain; re-mark, baste, press with a template. \item Stitch precisely to the corner marks, pivot, reinforce the corner before clipping.
+\end{enumerate}
+\ans{clos1}
+\begin{enumerate}
+\item Open-end moulded or water-resistant zip. \item Invisible zip. \item Fly zip or buttons with a shank button. \item Snaps. \item Invisible or centred zip, or envelope overlap. \item Large buttons, hook-and-loop, magnetic snaps or a zip with a ring pull (avoid magnets for people with implanted medical devices).
+\end{enumerate}
+\ans{clos2}
+\begin{enumerate}
+\item 22\,mm. \item 13\,mm. \item Five gaps: 9\,cm. \item About 1.3--1.5\,cm.
+\end{enumerate}
+\ans{comp1}
+\begin{enumerate}
+\item Sleeve cap. \item Lining. \item Underlining. \item Raglan. \item Turn of cloth.
+\end{enumerate}
+\ans{comp2}
+\begin{enumerate}
+\item Sew-in. \item Patch or in-seam. \item Flat: quick and small openings are awkward in the round. \item Underlining (or lining); underlining if you want one layer behaving as one. \item Understitching.
+\end{enumerate}
+\ans{comp3}
+e, b, c, a, d, f. (Some methods attach the collar before or after sleeves; b must precede c and a, and a precede d.)
+
+\ans{knit1}
+\begin{enumerate}
+\item 60\%. \item No: 35\%. \item 51\,cm. \item 53\,cm. \item Ballpoint or stretch: it parts loops without cutting them.
+\end{enumerate}
+\ans{knit2}
+\begin{enumerate}
+\item Fabric was stretched or foot pressure too high; use walking foot and steam gently. \item Band too long or recovery poor; shorten. \item Use a stretch stitch. \item Loosen tension, add stabiliser or wooly nylon bobbin thread. \item Use a light spray stabiliser or clips and sew with the curl underneath or inside.
+\end{enumerate}
+\ans{fit1}
+\begin{enumerate}
+\item Swayback. \item FBA or a larger front. \item Too much length at the armscye or too little bust shaping under it; often dart it out and rotate the dart. \item Back crotch length too short or seat too tight. \item Adjust sides separately (asymmetry).
+\end{enumerate}
+\ans{fit2}
+\begin{enumerate}
+\item 2\,cm. \item 1.5\,cm. \item 1.5\,cm. \item 1.25\,cm.
+\end{enumerate}
+\ans{draft1}
+\begin{enumerate}
+\item 10.5\,cm. \item 25.5\,cm. \item 47.7\,cm. \item $r=11.46$, $R\approx72.5$\,cm. \item $2\pi(11.46+60)\approx449$\,cm.
+\end{enumerate}
+\ans{draft2}
+\begin{enumerate}
+\item $(96+4)/4=25$\,cm. \item $(72+2)/4+2.5=21$\,cm. \item False, if done correctly. \item About 2--3\,cm short of the apex. \item Equally at both ends (parallel).
+\end{enumerate}
+\ans{tail1}
+a--3, b--6, c--4, d--5, e--2, f--1.
+
+\ans{tail2}
+\begin{enumerate}
+\item They were matched at the raw edges or layers crept; match on the seam line and baste. \item No, the holes remain. \item Baste, use a walking foot, sew with the pile direction. \item Teflon foot, tissue, longer stitch. \item Pin only within the allowance or use fine pins and weights.
+\end{enumerate}
+\ans{mend1}
+\begin{enumerate}
+\item Hand darn. \item Re-seam, with stretch stitch if stretch fabric. \item Patch behind or over, stitched densely. \item Professional reweaving or careful darn with drawn threads. \item Try cleaning first; then cover with embroidery or appliqu\'e.
+\end{enumerate}
+\ans{ind1}
+\begin{enumerate}
+\item Drawings, measurements and tolerances, BOM, construction and finishing details. \item $480/12=40$. \item 30. \item 85\%. \item No: outside 99--101\,cm. \item 300.
+\end{enumerate}
+\ans{cap1}
+\begin{enumerate}
+\item To turn it right side out and fill it. \item Width $40-2=38$\,cm; height $45-2=43$\,cm (the top seam uses 1\,cm, as does the base). \item Depth 8\,cm; base width about $38-8=30$\,cm. \item Darts, side seams (with zip opening), zip, facing, hem. Many patterns insert the zip into the seam before closing the other side. \item Collar, collar stand, cuffs, button plackets (any three).
+\end{enumerate}
+\ans{cap2}
+\begin{enumerate}
+\item Finished garment measurement minus body measurement. \item On the true bias. \item Understitching. \item French seam. \item Clipping snips concave curves; notching removes wedges from convex ones. \item Grams per 1000\,m of thread. \item Re-thread the top with the presser foot up. \item In-seam. \item Ability to return to size after stretching. \item Tech pack.
+\end{enumerate}
+
+\section*{Scoring and what to redo}
+\addcontentsline{toc}{section}{Scoring and what to redo}
+\begin{tabularx}{\textwidth}{L{3cm}Y}
+\toprule
+\textbf{Score} & \textbf{Next step}\\
+\midrule
+90--100\% & Continue; revisit in a week to check retention.\\
+80--89\% & Continue after rewriting the missed answers from memory.\\
+60--79\% & Reread the sections for missed items and redo the set in two days.\\
+Below 60\% & Reread the chapter and do its drill before retrying.\\
+\bottomrule
+\end{tabularx}
+
+\end{document}

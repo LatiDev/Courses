@@ -1,0 +1,1940 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,textcomp,microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings,breakable}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\pgfplotsset{every axis/.append style={scaled ticks=false}}
+\setlist{itemsep=3pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\emergencystretch=2em
+\newcommand{\eur}[1]{\texteuro #1}
+
+% ---------- coloured boxes, one colour per purpose ----------
+\tcbset{course/.style={enhanced,breakable,fonttitle=\bfseries,boxrule=0.6pt,arc=2mm,left=3mm,right=3mm}}
+\newtcolorbox{term}[1]{course,colback=blue!4,colframe=blue!60!black,title={Term: #1}}
+\newtcolorbox{example}[1]{course,colback=green!4,colframe=green!45!black,title={Worked example: #1}}
+\newtcolorbox{nuance}{course,colback=orange!6,colframe=orange!75!black,title={Nuance: it depends}}
+\newtcolorbox{pitfall}{course,colback=red!4,colframe=red!65!black,title={Pitfall}}
+\newtcolorbox{compare}[1]{course,colback=violet!4,colframe=violet!75!black,title={Compare: #1}}
+\newtcolorbox{takeaway}{course,colback=teal!5,colframe=teal!70!black,title={Key takeaways}}
+\newtcolorbox{formula}[1]{course,colback=gray!7,colframe=gray!70!black,title={Formula: #1}}
+\newtcolorbox{drill}[1]{course,colback=yellow!7,colframe=yellow!45!black,title={Exercises: #1}}
+
+% ---------- IDE style code boxes ----------
+\definecolor{idebg}{HTML}{1E1E1E}
+\definecolor{idebar}{HTML}{333333}
+\definecolor{idefg}{HTML}{D4D4D4}
+\definecolor{idekw}{HTML}{569CD6}
+\definecolor{idestr}{HTML}{CE9178}
+\definecolor{idecom}{HTML}{6A9955}
+\lstdefinestyle{ide}{basicstyle=\ttfamily\footnotesize\color{idefg},
+  keywordstyle=\color{idekw}\bfseries,stringstyle=\color{idestr},
+  commentstyle=\color{idecom}\itshape,numbers=left,numberstyle=\tiny\color{gray},
+  numbersep=7pt,showstringspaces=false,breaklines=true,columns=fullflexible,keepspaces=true}
+\lstdefinelanguage{sheet}{morekeywords={FV,PV,PMT,NPER,RATE,EFFECT,SUM,IF,MAX,MIN,NPV},
+  comment=[l]{//},morestring=[b]"}
+\newtcblisting{pycode}[1]{enhanced,breakable,listing only,colback=idebg,colframe=idebar,
+  coltitle=white,fonttitle=\ttfamily\small,title={\textcolor{red!70}{$\bullet$}\,\textcolor{yellow!80}{$\bullet$}\,\textcolor{green!70}{$\bullet$}\quad #1 \hfill Python},
+  left=7mm,listing options={style=ide,language=Python}}
+\newtcblisting{sheetcode}[1]{enhanced,breakable,listing only,colback=white,colframe=green!35!black,
+  coltitle=white,fonttitle=\ttfamily\small,title={#1 \hfill Spreadsheet},left=7mm,
+  listing options={style=ide,language=sheet,basicstyle=\ttfamily\footnotesize\color{black},
+  keywordstyle=\color{green!40!black}\bfseries,commentstyle=\color{gray}\itshape}}
+
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{4cm}
+{\Huge\bfseries Money\par}\vspace{6mm}
+{\LARGE\bfseries Making it, Saving it, Investing it\par}\vspace{8mm}
+{\large A step-by-step course from first principles to advanced concepts,\\ with drills and worked corrections\par}
+\vfill
+\begin{tikzpicture}[node distance=12mm,every node/.style={draw,rounded corners,minimum width=25mm,minimum height=10mm,font=\bfseries},>=Stealth]
+\node (e) {Earn}; \node[right=of e] (s) {Save}; \node[right=of s] (i) {Invest}; \node[right=of i] (p) {Protect};
+\draw[->] (e)--(s); \draw[->] (s)--(i); \draw[->] (i)--(p);
+\end{tikzpicture}
+\vfill
+{\large December 2026\par}
+\end{titlepage}
+\newpage\thispagestyle{empty}\mbox{}\newpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{How to use this course}
+\addcontentsline{toc}{chapter}{How to use this course}
+The course goes from the core ideas to advanced ones. Each chapter builds on the previous one, so read in order the first time.
+\begin{enumerate}
+\item Read the chapter. \textbf{Term} boxes define industry vocabulary.
+\item Do the exercises \emph{with pen, paper and a calculator} before looking at the answers.
+\item Check yourself against the worked solutions at the back (Appendix~\ref{app:sol}). Exercise numbers are the same there.
+\item Redo any drill you missed two days later, then a week later (\emph{spaced repetition}).
+\end{enumerate}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Box colour} & \textbf{Meaning}\\\midrule
+Blue & Definition of an industry term\\
+Green & Worked example\\
+Orange & Nuance: where the simple rule stops being true\\
+Red & Common and expensive mistake\\
+Purple & Side-by-side comparison, pros and cons\\
+Grey & Formula\\
+Teal & Chapter summary\\
+Yellow & Exercises\\\bottomrule
+\end{tabularx}
+
+\begin{pitfall}
+This is education, not personal financial, tax or legal advice. Tax rules, account types, protection limits and interest rates differ by country and change often. All rates and returns in the examples are \textbf{illustrative assumptions}, not forecasts. Check current local rules before acting.
+\end{pitfall}
+
+\section*{The order of the whole course in one picture}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,every node/.style={draw,rounded corners,text width=95mm,align=center,minimum height=8mm},>=Stealth]
+\node (a) {1. Know your numbers: cash flow and net worth};
+\node[below=of a] (b) {2. Spend less than you earn, and raise what you earn};
+\node[below=of b] (c) {3. Small emergency buffer, then clear expensive debt};
+\node[below=of c] (d) {4. Full emergency fund and essential insurance};
+\node[below=of d] (e) {5. Capture free money (employer match, tax shelters)};
+\node[below=of e] (f) {6. Invest for long-term goals, diversified and cheaply};
+\node[below=of f] (g) {7. Optimise: taxes, allocation, advanced tools (optional)};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[->] (\x)--(\y);
+\end{tikzpicture}
+\end{center}
+
+\part{Foundations}
+\chapter{The core: what money does and where yours goes}
+\section{What money is for}
+Money does three jobs: a \textbf{medium of exchange} (you trade it for things), a \textbf{unit of account} (prices are expressed in it) and a \textbf{store of value} (you can keep it for later). The third job is the weak one: cash slowly loses value when prices rise. Most of this course follows from that fact.
+
+\section{Income, expenses, cash flow}
+\begin{term}{Income and expenses}
+\textbf{Income} is money coming in (salary, fees, profit, interest, dividends, rent). \textbf{Expenses} are money going out. \textbf{Gross} income is before taxes and deductions; \textbf{net} income (take-home pay) is after.
+\end{term}
+\begin{term}{Cash flow}
+Cash flow $=$ money in $-$ money out, over a period. Positive cash flow is a \textbf{surplus}; negative is a \textbf{deficit} (you are burning savings or borrowing).
+\end{term}
+Expenses come in two useful pairs:
+\begin{itemize}
+\item \textbf{Fixed} (same each month: rent, subscriptions) versus \textbf{variable} (groceries, fuel, leisure).
+\item \textbf{Essential} (needs) versus \textbf{discretionary} (wants).
+\end{itemize}
+\begin{nuance}
+``Need'' and ``want'' is a spectrum. A phone may be a need; the newest flagship phone is mostly a want. The point is not to shame spending but to make the trade-off visible.
+\end{nuance}
+
+\section{Balance sheet: assets, liabilities, net worth}
+\begin{term}{Asset, liability, net worth}
+An \textbf{asset} is something you own that has value. A \textbf{liability} is something you owe. \textbf{Net worth} $=$ assets $-$ liabilities.
+\end{term}
+\begin{example}{a simple balance sheet}
+Assets: cash \eur{3000}, investments \eur{7000}, car \eur{8000}. Total \eur{18000}.\\
+Liabilities: car loan \eur{5000}, card balance \eur{1000}. Total \eur{6000}.\\
+Net worth $= 18000 - 6000 =$ \eur{12000}.
+\end{example}
+\begin{compare}{cash flow versus net worth}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{Cash flow} & \textbf{Net worth}\\\midrule
+Measures & Movement over a period & Position on one date\\
+Analogy & Water flowing into a tank & Water level in the tank\\
+Strength & Shows habits quickly & Shows real progress\\
+Blind spot & High income can hide zero wealth & Includes assets you cannot easily sell\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+Some books say ``an asset puts money in your pocket, a liability takes it out''. That is a useful investing slogan, not the accounting definition. A home you live in is an asset in accounting terms even though it costs money every month.
+\end{nuance}
+
+\section{Inflation, purchasing power, real versus nominal}
+\begin{term}{Inflation}
+A general rise in prices over time, usually measured with a \textbf{Consumer Price Index (CPI)}. \textbf{Deflation} is falling prices; \textbf{disinflation} is inflation that is slowing (prices still rise).
+\end{term}
+\begin{term}{Purchasing power, nominal and real}
+\textbf{Purchasing power} is what your money can buy. A \textbf{nominal} value is the number on the statement. A \textbf{real} value is adjusted for inflation.
+\end{term}
+\begin{formula}{real return (Fisher relation)}
+\[ r_{\text{real}}=\frac{1+r_{\text{nominal}}}{1+i}-1 \approx r_{\text{nominal}}-i \]
+\end{formula}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=6cm,xlabel=Years,ylabel={Buying power of \eur{100}},ymin=0,ymax=105,domain=0:30,legend pos=south west,grid=major]
+\addplot[thick,blue]{100/1.02^x}; \addlegendentry{2\% inflation}
+\addplot[thick,orange]{100/1.04^x}; \addlegendentry{4\% inflation}
+\addplot[thick,red]{100/1.07^x}; \addlegendentry{7\% inflation}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section{Opportunity cost and time preference}
+\begin{term}{Opportunity cost}
+The value of the best alternative you give up. Spending \eur{1000} today also gives up what that \eur{1000} could have become.
+\end{term}
+\begin{nuance}
+Opportunity cost is not an argument for never spending. Money exists to serve a life. The goal is to spend deliberately on what you value and cut what you do not.
+\end{nuance}
+\begin{takeaway}
+\begin{itemize}
+\item Track two things: cash flow (habits) and net worth (progress).
+\item Think in \emph{real} terms: a 3\% return with 4\% inflation is a loss.
+\item Every euro has more than one possible job.
+\end{itemize}
+\end{takeaway}
+\section{Exercises}\label{ex:1}
+Solutions: page~\pageref{sol:1}.
+\begin{drill}{Drill A: cash flow and savings rate}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=1,leftmargin=*]
+\item Take-home pay \eur{2{,}000}, expenses \eur{1{,}700}. Find the monthly cash flow and savings rate.
+\item Take-home pay \eur{3{,}200}, expenses \eur{2{,}400}. Find the monthly cash flow and savings rate.
+\item Take-home pay \eur{1{,}800}, expenses \eur{1{,}950}. Find the monthly cash flow and savings rate.
+\item Take-home pay \eur{4{,}500}, expenses \eur{2{,}700}. Find the monthly cash flow and savings rate.
+\item Take-home pay \eur{2{,}600}, expenses \eur{2{,}600}. Find the monthly cash flow and savings rate.
+\item Take-home pay \eur{5{,}200}, expenses \eur{3{,}900}. Find the monthly cash flow and savings rate.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: net worth}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=7,leftmargin=*]
+\item Assets: cash \eur{1{,}000}, investments \eur{0}, car \eur{6{,}000}. Debts: loan \eur{4{,}000}, card \eur{500}. Net worth?
+\item Assets: cash \eur{5{,}000}, investments \eur{12{,}000}, car \eur{9{,}000}. Debts: loan \eur{3{,}000}, card \eur{0}. Net worth?
+\item Assets: cash \eur{800}, investments \eur{200}, car \eur{3{,}000}. Debts: loan \eur{7{,}000}, card \eur{2{,}500}. Net worth?
+\item Assets: cash \eur{15{,}000}, investments \eur{40{,}000}, car \eur{0}. Debts: loan \eur{0}, card \eur{1{,}200}. Net worth?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: inflation and real return}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=11,leftmargin=*]
+\item Your savings earn 3.0\% while inflation is 2.0\%. Find the exact real return.
+\item Your savings earn 1.0\% while inflation is 4.0\%. Find the exact real return.
+\item Your savings earn 7.0\% while inflation is 3.0\%. Find the exact real return.
+\item Your savings earn 5.0\% while inflation is 5.0\%. Find the exact real return.
+\item Your savings earn 12.0\% while inflation is 9.0\%. Find the exact real return.
+\item Your savings earn 0.0\% while inflation is 2.0\%. Find the exact real return.
+\item Something costs \eur{100} today. With 2.0\% inflation, what will it cost in 10 years?
+\item Something costs \eur{1{,}000} today. With 3.0\% inflation, what will it cost in 20 years?
+\item Something costs \eur{250} today. With 5.0\% inflation, what will it cost in 8 years?
+\item What will \eur{10{,}000} kept as cash be able to buy, in today's money, after 15 years of 2.0\% inflation?
+\item What will \eur{5{,}000} kept as cash be able to buy, in today's money, after 5 years of 6.0\% inflation?
+\end{enumerate}
+\end{drill}
+\begin{drill}{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=22,leftmargin=*]
+\item A high salary means high net worth.
+\item Disinflation means prices are falling.
+\item Repaying \eur{500} of loan principal with cash leaves net worth unchanged.
+\item A positive nominal return can be a real loss.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Sort and explain}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=26,leftmargin=*]
+\item Classify as asset or liability: mortgage, shares, unpaid tax bill, savings account, money a friend owes you.
+\item Classify as fixed or variable: rent, electricity, streaming plan, restaurant meals.
+\item You spend a free Saturday painting your flat instead of a paid shift worth \eur{120}; a painter charges \eur{200}. What is the opportunity cost, and what did you gain?
+\end{enumerate}
+\end{drill}
+
+\chapter{The mathematics of money}
+\section{Percentages and percentage points}
+A change from 4\% to 5\% is \textbf{+1 percentage point} but a \textbf{+25\% relative} increase. In finance, 1 \textbf{basis point (bp)} is 0.01 percentage point, so 50 bp $=0.50$ points.
+\begin{pitfall}
+Losses and gains are not symmetric. After $-50\%$ you need $+100\%$ to get back to where you started. In general the recovery needed after a loss $L$ is $\dfrac{L}{1-L}$.
+\end{pitfall}
+
+\section{Simple and compound interest}
+\begin{term}{Principal, interest, rate, term}
+\textbf{Principal} is the starting amount. \textbf{Interest} is the price of using money. The \textbf{rate} is interest per period as a percentage. The \textbf{term} is how long.
+\end{term}
+\begin{formula}{simple and compound}
+\[ \text{Simple: } A=P(1+rt) \qquad \text{Compound: } A=P\left(1+\frac{r}{m}\right)^{mt} \]
+$P$ principal, $r$ annual rate, $t$ years, $m$ compounding periods per year.
+\end{formula}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=6cm,xlabel=Years,ylabel={Value of \eur{1000} at 7\%},domain=0:40,legend pos=north west,grid=major]
+\addplot[thick,blue]{1000*(1+0.07*x)}; \addlegendentry{simple}
+\addplot[thick,red]{1000*1.07^x}; \addlegendentry{compound}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{term}{Rule of 72}
+Years to double $\approx 72 / \text{annual rate in \%}$. At 6\%, about 12 years. It is an approximation that works best between roughly 4\% and 12\%.
+\end{term}
+
+\section{APR, APY and the effective rate}
+\begin{compare}{APR versus APY / EAR}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{APR} (annual percentage rate) & \textbf{APY / AER / EAR} (effective annual)\\\midrule
+Includes compounding & No & Yes\\
+Usually quoted on & Loans (often with certain fees) & Savings\\
+Use it to & Read a loan contract & Compare products honestly\\
+\end{tabularx}
+\end{compare}
+\begin{formula}{effective annual rate}
+\[ \text{EAR}=\left(1+\frac{r}{m}\right)^{m}-1 \]
+\end{formula}
+\begin{nuance}
+The legal meaning of APR differs between jurisdictions. In the EU the advertised loan figure (\emph{APRC}) is an effective rate that includes compounding and mandatory fees; the US APR does not compound. Always check what the number includes.
+\end{nuance}
+
+\section{Present value and future value}
+\begin{term}{Time value of money, discounting}
+A euro today is worth more than a euro later, because it can earn a return. \textbf{Future value (FV)} moves money forward; \textbf{present value (PV)} moves it back. Moving back is called \textbf{discounting}, and the rate used is the \textbf{discount rate}.
+\end{term}
+\begin{formula}{FV and PV}
+\[ FV=PV(1+r)^n \qquad PV=\frac{FV}{(1+r)^n} \]
+\end{formula}
+
+\section{Regular payments: annuities}
+\begin{term}{Annuity}
+A series of equal payments at equal intervals. \textbf{Ordinary annuity}: paid at the end of each period. \textbf{Annuity due}: paid at the start.
+\end{term}
+\begin{formula}{annuities}
+\[ FV=C\,\frac{(1+r)^n-1}{r} \qquad PV=C\,\frac{1-(1+r)^{-n}}{r} \qquad \text{Annuity due: multiply by }(1+r) \]
+\end{formula}
+\begin{example}{\eur{200} a month for 10 years at 6\% a year}
+$r=0.06/12=0.005$, $n=120$. $FV=200\times\frac{1.005^{120}-1}{0.005}\approx$ \eur{32776}. You paid in \eur{24000}; the rest is growth.
+\end{example}
+
+\section{Doing it with a computer}
+\begin{pycode}{compound.py}
+def future_value(principal, monthly, rate, years):   # define the function and its inputs
+    balance = principal                              # start with the lump sum
+    r = rate / 12                                    # convert the annual rate to monthly
+    for month in range(years * 12):                  # repeat once per month
+        balance = balance * (1 + r) + monthly        # grow, then add deposit
+    return balance                                   # give back the final amount
+
+result = future_value(0, 200, 0.06, 10)              # 200 per month, 6 percent, 10 years
+print(round(result))                                 # show the result: 32776
+\end{pycode}
+\begin{sheetcode}{the same calculations in Excel / LibreOffice / Google Sheets}
+=FV(6%/12, 120, -200, 0)       // future value of 200 a month; minus = money you pay out
+=PV(5%, 10, 0, -10000)         // today's value of 10000 received in 10 years
+=PMT(4%/12, 240, -150000)      // monthly payment on a 150000 loan over 20 years
+=NPER(7%, 0, -1000, 2000)      // years needed to double 1000 at 7 percent
+=RATE(5, 0, -1000, 1500)       // yearly rate that turns 1000 into 1500 in 5 years
+=EFFECT(12%, 12)               // effective annual rate of 12 percent compounded monthly
+\end{sheetcode}
+\begin{takeaway}
+\begin{itemize}
+\item Compounding rewards time more than cleverness.
+\item The same compounding works \emph{against} you on debt and fees.
+\item Compare products with effective rates, never with headline rates.
+\end{itemize}
+\end{takeaway}
+\section{Exercises}\label{ex:2}
+Solutions: page~\pageref{sol:2}.
+\begin{drill}{Drill A: compound growth}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=1,leftmargin=*]
+\item \eur{1{,}000} at 5.0\% a year for 3 years, compounded yearly. Future value?
+\item \eur{2{,}500} at 4.0\% a year for 10 years, compounded yearly. Future value?
+\item \eur{10{,}000} at 7.0\% a year for 20 years, compounded yearly. Future value?
+\item \eur{500} at 8.0\% a year for 30 years, compounded yearly. Future value?
+\item \eur{7{,}500} at 2.0\% a year for 5 years, compounded yearly. Future value?
+\item \eur{3{,}000} at 10.0\% a year for 7 years, compounded yearly. Future value?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: run it backwards (present value, rate, time)}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=7,leftmargin=*]
+\item How much must you invest today at 4.0\% to have \eur{5{,}000} in 5 years?
+\item How much must you invest today at 6.0\% to have \eur{20{,}000} in 10 years?
+\item How much must you invest today at 5.0\% to have \eur{100{,}000} in 25 years?
+\item \eur{1{,}000} became \eur{1{,}500} in 5 years. What was the yearly compound rate?
+\item \eur{4{,}000} became \eur{8{,}000} in 9 years. What was the yearly compound rate?
+\item \eur{10{,}000} became \eur{9{,}000} in 3 years. What was the yearly compound rate?
+\item How many years to double at 3\%? Give the rule of 72 and the exact value.
+\item How many years to double at 6\%? Give the rule of 72 and the exact value.
+\item How many years to double at 9\%? Give the rule of 72 and the exact value.
+\item How many years to double at 12\%? Give the rule of 72 and the exact value.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: effective rates}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=17,leftmargin=*]
+\item A rate of 6.0\% compounded twice a year. Effective annual rate?
+\item A rate of 8.0\% compounded quarterly. Effective annual rate?
+\item A rate of 12.0\% compounded monthly. Effective annual rate?
+\item A rate of 24.0\% compounded monthly. Effective annual rate?
+\item A rate of 5.0\% compounded daily. Effective annual rate?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill D: regular payments}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=22,leftmargin=*]
+\item Save \eur{100} a month for 10 years at 5.0\% a year (monthly compounding, end of month). Final value and total paid in?
+\item Save \eur{300} a month for 20 years at 6.0\% a year (monthly compounding, end of month). Final value and total paid in?
+\item Save \eur{50} a month for 40 years at 7.0\% a year (monthly compounding, end of month). Final value and total paid in?
+\item Save \eur{500} a month for 5 years at 3.0\% a year (monthly compounding, end of month). Final value and total paid in?
+\item You want \eur{10{,}000} in 3 years at 3.0\% (monthly). What monthly deposit is needed?
+\item You want \eur{50{,}000} in 10 years at 5.0\% (monthly). What monthly deposit is needed?
+\item You want \eur{250{,}000} in 30 years at 6.0\% (monthly). What monthly deposit is needed?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill E: percentages and recovery}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=29,leftmargin=*]
+\item An investment falls 10\%. What gain is needed to recover?
+\item An investment falls 20\%. What gain is needed to recover?
+\item An investment falls 33\%. What gain is needed to recover?
+\item An investment falls 60\%. What gain is needed to recover?
+\item An investment falls 80\%. What gain is needed to recover?
+\item A rate rises from 2\% to 3\%. Express the change in points, basis points and relative terms.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Spot the error}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=35,leftmargin=*]
+\item ``12\% a year is 1\% a month, so a card at 1\% a month costs 12\% a year.''
+\item ``\eur{1000} at 10\% for 3 years compound is \eur{1300}.''
+\item A person uses $n=10$ and $r=6\%/12$ for ten years of monthly deposits.
+\end{enumerate}
+\end{drill}
+
+\part{Making Money}
+\chapter{Earning: your income engine}
+\section{Where income comes from}
+\begin{term}{Human capital}
+The present value of all your future earnings. Early in a career it is usually your largest asset, far larger than your savings. Skills, health and reputation are what maintain it.
+\end{term}
+\begin{compare}{active, portfolio and ``passive'' income}
+\begin{tabularx}{\linewidth}{lXXX}
+& \textbf{Active} & \textbf{Portfolio} & \textbf{Passive / leveraged}\\\midrule
+Source & Your time & Your capital & Something built once\\
+Examples & Salary, freelancing & Dividends, interest & Royalties, software, rentals\\
+Pros & Predictable, starts now & No labour once invested & Not tied to hours\\
+Cons & Stops when you stop & Needs capital; can fall & Needs heavy upfront work; often fails\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+Very little income is truly passive. A rental needs repairs and tenants; an online product needs updates and marketing. Ask ``how many hours per month after launch?'' rather than ``is it passive?''.
+\end{nuance}
+
+\section{Employment, freelancing, business}
+\begin{compare}{three ways to sell your work}
+\begin{tabularx}{\linewidth}{lXXX}
+& \textbf{Employee} & \textbf{Freelancer} & \textbf{Business owner}\\\midrule
+Income stability & High & Medium to low & Low at first\\
+Upside & Limited & Limited by hours & Potentially large\\
+Risk & Job loss & Gaps, late payers & Capital loss, debt\\
+Admin and tax & Mostly handled & On you & On you, plus payroll\\
+Benefits & Often included & Buy your own & Buy your own\\
+\end{tabularx}
+\end{compare}
+\begin{pitfall}
+A freelance day rate is not comparable to a salary divided by working days. You must cover unpaid time (sales, admin, holidays, sickness), equipment, insurance, pension and tax.
+\end{pitfall}
+\begin{formula}{minimum freelance rate}
+\[ \text{day rate}=\frac{\text{target pay}+\text{business costs}+\text{pension and insurance}}{\text{billable days per year}} \]
+Taxes on the target pay must be included in ``target pay'' (use a gross figure).
+\end{formula}
+
+\section{Taxes on income: the basics}
+\begin{term}{Progressive tax, marginal rate, effective rate}
+In a \textbf{progressive} system income is cut into \textbf{brackets}, each taxed at its own rate. The \textbf{marginal rate} is the rate on your \emph{next} euro. The \textbf{effective (average) rate} is total tax $\div$ total income.
+\end{term}
+\begin{example}{invented brackets}
+0\% up to \eur{10000}, 20\% from \eur{10000} to \eur{40000}, 40\% above. On \eur{50000}: $0 + 0.20\times30000 + 0.40\times10000 =$ \eur{10000}. Marginal rate 40\%, effective rate 20\%.
+\end{example}
+\begin{pitfall}
+``A raise will push me into a higher bracket and I will take home less.'' Under ordinary bracket rules only the part \emph{above} the threshold is taxed at the higher rate. The nuance: some countries have benefit withdrawals or cliffs where an extra euro really can cost more than a euro. Check yours.
+\end{pitfall}
+
+\section{Raising your income}
+\begin{itemize}
+\item \textbf{Skill up} where the market pays: rare \emph{and} useful beats merely hard.
+\item \textbf{Negotiate.} Research market pay, list your measurable results, name a range, and stay quiet after asking. Negotiate the whole package (bonus, equity, leave, remote work, training).
+\item \textbf{Change employer} when the internal raise lags the market, weighing lost seniority and probation risk.
+\item \textbf{Add a second stream} only if the hourly return beats rest or training. Check your contract for conflict-of-interest and IP clauses.
+\end{itemize}
+\begin{term}{Equity compensation}
+Pay in company ownership. \textbf{Stock options} give the right to buy shares at a fixed \textbf{strike price}. \textbf{RSUs} (restricted stock units) are shares delivered later. \textbf{Vesting} is the schedule on which they become yours; a \textbf{cliff} is the minimum time before any vest.
+\end{term}
+\begin{nuance}
+Equity in a private start-up may end up worth zero, and you may not be able to sell it. Value it cautiously. Holding much of your wealth in your employer's shares ties your job and savings to one company.
+\end{nuance}
+
+\section{Exercises}\label{ex:3}
+Solutions: page~\pageref{sol:3}.
+\begin{drill}{Drill A: progressive tax (0\% to 10{,}000; 20\% to 40{,}000; 40\% above)}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=1,leftmargin=*]
+\item Income \eur{8{,}000}: tax, effective rate, marginal rate?
+\item Income \eur{25{,}000}: tax, effective rate, marginal rate?
+\item Income \eur{40{,}000}: tax, effective rate, marginal rate?
+\item Income \eur{60{,}000}: tax, effective rate, marginal rate?
+\item Income \eur{120{,}000}: tax, effective rate, marginal rate?
+\item A raise takes you from \eur{39000} to \eur{42000}. How much extra do you keep?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: freelance rates}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=7,leftmargin=*]
+\item Target gross pay \eur{40{,}000}, business costs \eur{5{,}000}, pension and insurance \eur{5{,}000}, 200 billable days. Minimum day rate?
+\item Target gross pay \eur{60{,}000}, business costs \eur{8{,}000}, pension and insurance \eur{7{,}000}, 180 billable days. Minimum day rate?
+\item Target gross pay \eur{30{,}000}, business costs \eur{3{,}000}, pension and insurance \eur{2{,}000}, 160 billable days. Minimum day rate?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: equity vesting}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=10,leftmargin=*]
+\item A grant of 4,800 units vests over 4 years, monthly, with a 1-year cliff. How many have vested after 11 months?
+\item A grant of 4,800 units vests over 4 years, monthly, with a 1-year cliff. How many have vested after 12 months?
+\item A grant of 4,800 units vests over 4 years, monthly, with a 1-year cliff. How many have vested after 30 months?
+\item A grant of 3,600 units vests over 3 years, monthly, with a 1-year cliff. How many have vested after 48 months?
+\end{enumerate}
+\end{drill}
+\begin{drill}{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=14,leftmargin=*]
+\item Moving into a higher tax bracket raises the tax on all your income.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Case studies}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=15,leftmargin=*]
+\item Offer A: salary \eur{42000} plus 5\% employer pension. Offer B: \eur{44000}, no pension, 100 extra commuting hours a year. Compare.
+\end{enumerate}
+\end{drill}
+
+\chapter{Business fundamentals: making money from value}
+\section{The profit chain}
+\begin{term}{Revenue, COGS, margins}
+\textbf{Revenue} (turnover, ``top line'') is total sales. \textbf{COGS} (cost of goods sold) is the direct cost of what you sold. \textbf{Gross profit} $=$ revenue $-$ COGS. \textbf{OPEX} is running costs (rent, marketing, admin). \textbf{Operating profit} $=$ gross profit $-$ OPEX. \textbf{Net profit} (``bottom line'') is what remains after interest and tax.
+\end{term}
+\begin{compare}{margin versus markup}
+Buy at \eur{60}, sell at \eur{100}. \textbf{Margin} $=40/100=40\%$ (profit over \emph{price}). \textbf{Markup} $=40/60=66.7\%$ (profit over \emph{cost}). Confusing them underprices your product.
+\end{compare}
+\section{Break-even and unit economics}
+\begin{formula}{break-even}
+\[ \text{units}=\frac{\text{fixed costs}}{\text{price}-\text{variable cost per unit}} \]
+The denominator is the \textbf{contribution margin} per unit.
+\end{formula}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=6cm,xlabel=Units sold,ylabel=Euros,domain=0:200,xmin=0,xmax=200,ymin=0,legend pos=north west,grid=major]
+\addplot[thick,blue]{50*x}; \addlegendentry{revenue (price 50)}
+\addplot[thick,red]{3000+20*x}; \addlegendentry{total cost (3000 + 20 per unit)}
+\addplot[only marks,mark=*] coordinates {(100,5000)}; \addlegendentry{break-even}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{term}{CAC, LTV, churn}
+\textbf{CAC}: customer acquisition cost. \textbf{LTV}: lifetime value, the gross profit expected from one customer. \textbf{Churn}: share of customers lost per period. A rough subscription estimate is $LTV = \text{monthly gross profit per customer}/\text{monthly churn}$. An LTV:CAC around 3 is a common rule of thumb, not a law.
+\end{term}
+\section{Profit is not cash}
+\begin{term}{Working capital and runway}
+\textbf{Working capital} is short-term assets minus short-term debts. \textbf{Runway} is cash $\div$ monthly net burn: how many months you can survive.
+\end{term}
+\begin{nuance}
+A profitable firm can go bankrupt if customers pay in 90 days while suppliers want money in 15. Watch the cash calendar, not only the profit statement.
+\end{nuance}
+\section{Testing an idea cheaply}
+\begin{enumerate}
+\item Name the customer and the painful problem.
+\item Talk to potential buyers before building.
+\item Sell a small version (pre-order, pilot, service first).
+\item Measure margin, CAC and repeat purchase.
+\item Scale only what already works on a small scale.
+\end{enumerate}
+\begin{pitfall}
+\textbf{Red flags of ``make money'' scams:} guaranteed high returns, urgency, recruitment-based pay (\emph{pyramid}), returns paid from new investors' money (\emph{Ponzi}), paying a fee to unlock earnings, secrecy, and unregistered sellers.
+\end{pitfall}
+\begin{takeaway}
+\begin{itemize}
+\item Your earning power is an asset: invest in it.
+\item Know your marginal and effective tax rates.
+\item In business: contribution margin, break-even, cash runway.
+\end{itemize}
+\end{takeaway}
+\section{Exercises}\label{ex:4}
+Solutions: page~\pageref{sol:4}.
+\begin{drill}{Drill A: margin and markup}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=1,leftmargin=*]
+\item Cost \eur{60}, price \eur{100}. Margin and markup?
+\item Cost \eur{8}, price \eur{10}. Margin and markup?
+\item Cost \eur{25}, price \eur{75}. Margin and markup?
+\item Cost \eur{120}, price \eur{150}. Margin and markup?
+\item Cost \eur{30}. What price gives a 40\% \emph{margin}?
+\item Cost \eur{70}. What price gives a 30\% \emph{margin}?
+\item Cost \eur{12}. What price gives a 60\% \emph{margin}?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: break-even, LTV, runway}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=8,leftmargin=*]
+\item Fixed costs \eur{3{,}000} a month, price \eur{50}, variable cost \eur{20}. Break-even units? Profit at 150 units?
+\item Fixed costs \eur{8{,}000} a month, price \eur{25}, variable cost \eur{9}. Break-even units? Profit at 400 units?
+\item Fixed costs \eur{1{,}200} a month, price \eur{15}, variable cost \eur{3}. Break-even units? Profit at 250 units?
+\item Fixed costs \eur{20{,}000} a month, price \eur{200}, variable cost \eur{120}. Break-even units? Profit at 300 units?
+\item Monthly gross profit per customer \eur{20}, churn 5.0\%, CAC \eur{100}. LTV and LTV:CAC?
+\item Monthly gross profit per customer \eur{12}, churn 8.0\%, CAC \eur{90}. LTV and LTV:CAC?
+\item Monthly gross profit per customer \eur{45}, churn 3.0\%, CAC \eur{400}. LTV and LTV:CAC?
+\item Cash \eur{60{,}000}, monthly costs \eur{15{,}000}, monthly revenue \eur{7{,}000}. Runway?
+\item Cash \eur{25{,}000}, monthly costs \eur{6{,}000}, monthly revenue \eur{3{,}500}. Runway?
+\end{enumerate}
+\end{drill}
+\begin{drill}{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=17,leftmargin=*]
+\item A profitable business can run out of cash.
+\item A 50\% markup equals a 50\% margin.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Case studies}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=19,leftmargin=*]
+\item A friend's scheme promises 8\% a month, guaranteed, and pays a bonus for recruits. Diagnose.
+\item You have a business idea. Write three tests costing under \eur{100} that could prove it wrong.
+\end{enumerate}
+\end{drill}
+
+\part{Saving Money}
+\chapter{Budgeting and saving}
+\section{Track first, then decide}
+Collect one to three months of bank and card statements and put every line in a category. Include irregular costs (insurance, gifts, repairs, holidays) by dividing the yearly total by 12.
+\begin{term}{Savings rate}
+Amount saved $\div$ income. State whether you use gross or net income; net is common for personal budgets. Paying down debt principal also raises net worth, so many people count it.
+\end{term}
+\section{Budget methods}
+\begin{compare}{four popular methods}
+\begin{tabularx}{\linewidth}{lXXX}
+\textbf{Method} & \textbf{How} & \textbf{Pros} & \textbf{Cons}\\\midrule
+50/30/20 & 50 needs, 30 wants, 20 saving & Very simple & Unrealistic in expensive cities or low incomes\\
+Zero-based & Every euro is given a job & Precise control & Time consuming\\
+Envelope & Fixed cash or sub-account per category & Hard limit, visual & Clumsy with online spending\\
+Pay yourself first & Auto-transfer savings on payday & Effortless, reliable & Can cause overdraft if set too high\\
+\end{tabularx}
+\end{compare}
+\begin{center}
+\begin{tikzpicture}
+\fill[blue!45] (0,0) -- (90:2) arc (90:-90:2) -- cycle;
+\fill[orange!55] (0,0) -- (-90:2) arc (-90:-198:2) -- cycle;
+\fill[teal!55] (0,0) -- (162:2) arc (162:90:2) -- cycle;
+\node at (0:1.1) {Needs 50}; \node at (216:1.2) {Wants 30}; \node at (126:1.25) {Save 20};
+\end{tikzpicture}
+\end{center}
+\begin{sheetcode}{budget.xlsx (A = label, B = amount)}
+B2: 2500                          // monthly take-home pay
+B3: 1200                          // needs: rent, food, transport, bills
+B4: 600                           // wants: leisure and extras
+B5: =B2-B3-B4                     // what is left to save
+B6: =B5/B2                        // savings rate (format as percent)
+B7: =IF(B5<0,"DEFICIT","OK")      // warning if you overspend
+\end{sheetcode}
+\section{Where to cut: order of impact}
+\begin{enumerate}
+\item The big three: housing, transport, food.
+\item Recurring bills: renegotiate insurance, phone, energy; cancel unused subscriptions.
+\item Impulse spending: use a 48-hour waiting rule.
+\item Small treats: last, and only if you do not value them.
+\end{enumerate}
+\begin{nuance}
+Frugality has limits: you cannot cut below zero, while income has no ceiling. But an income rise followed by an equal spending rise (\textbf{lifestyle inflation}) leaves you exactly where you were.
+\end{nuance}
+\section{Emergency fund and sinking funds}
+\begin{term}{Emergency fund}
+Easily accessible cash for surprises: job loss, urgent repair, medical cost. A common guide is \textbf{3 to 6 months of essential expenses}; more if income is irregular or others depend on you.
+\end{term}
+\begin{compare}{emergency fund versus sinking fund}
+An \textbf{emergency fund} covers the \emph{unexpected}. A \textbf{sinking fund} saves gradually for an \emph{expected} cost (car service, holiday, annual premium). A Christmas present is not an emergency.
+\end{compare}
+\section{Where to keep savings}
+\begin{compare}{places for short-term money}
+\begin{tabularx}{\linewidth}{lXX}
+\textbf{Product} & \textbf{Pros} & \textbf{Cons}\\\midrule
+Current account & Instant access & Little or no interest\\
+Savings account & Accessible, interest & Rate can fall; may trail inflation\\
+Term deposit & Fixed, often higher rate & Money locked; penalty to exit\\
+Money market fund & Tracks short-term rates & Not a bank deposit; small risk, fees\\
+Short government bills & High credit quality (strong issuers) & Price and access details vary\\
+\end{tabularx}
+\end{compare}
+\begin{term}{Deposit guarantee}
+A scheme that repays bank depositors if a bank fails, up to a limit per person per banking group. At the time of writing: \eur{100000} in EU countries, \$250{,}000 per ownership category in the US (FDIC), and \pounds120{,}000 in the UK (FSCS). Verify current limits. It covers deposits, \emph{not} investment losses.
+\end{term}
+\begin{takeaway}
+Automate saving, attack big recurring costs first, keep emergency cash boring and reachable.
+\end{takeaway}
+\section{Exercises}\label{ex:5}
+Solutions: page~\pageref{sol:5}.
+\begin{drill}{Drill A: 50/30/20}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=1,leftmargin=*]
+\item Take-home \eur{1{,}600}. Split it.
+\item Take-home \eur{2{,}500}. Split it.
+\item Take-home \eur{3{,}400}. Split it.
+\item Take-home \eur{4{,}800}. Split it.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: emergency and sinking funds}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=5,leftmargin=*]
+\item Essential costs \eur{1{,}200} a month. Target for 3 months? You save \eur{300} a month: how long?
+\item Essential costs \eur{1{,}800} a month. Target for 6 months? You save \eur{450} a month: how long?
+\item Essential costs \eur{900} a month. Target for 4 months? You save \eur{125} a month: how long?
+\item Essential costs \eur{2{,}500} a month. Target for 6 months? You save \eur{600} a month: how long?
+\item A car insurance premium of \eur{540} is due in 12 months. Monthly sinking-fund amount (ignore interest)?
+\item A holiday of \eur{1{,}500} is due in 8 months. Monthly sinking-fund amount (ignore interest)?
+\item A laptop replacement of \eur{900} is due in 18 months. Monthly sinking-fund amount (ignore interest)?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: the value of small recurring costs}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=12,leftmargin=*]
+\item Cancel \eur{15} a month and invest it at 5\% for 10 years. What could it become?
+\item Cancel \eur{40} a month and invest it at 5\% for 20 years. What could it become?
+\item Cancel \eur{100} a month and invest it at 5\% for 30 years. What could it become?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Multiple choice}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=15,leftmargin=*]
+\item Best home for an emergency fund? \quad (a) shares (b) easy-access savings (c) 5-year locked deposit
+\item A yearly insurance bill should be met from \quad (a) emergency fund (b) sinking fund (c) credit card
+\item Deposit guarantees protect against \quad (a) bank failure (b) share price falls (c) inflation
+\end{enumerate}
+\end{drill}
+\begin{drill}{Case study}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=18,leftmargin=*]
+\item Lena takes home \eur{2200}: rent 900, food 320, transport 150, bills 180, subscriptions 90, leisure 500, other 160. Find the cash flow and propose a way to save \eur{220}.
+\end{enumerate}
+\end{drill}
+
+\chapter{Debt and credit}
+\section{The vocabulary}
+\begin{term}{Secured, unsecured, amortisation, LTV}
+\textbf{Secured} debt is backed by collateral (a mortgage by the home); \textbf{unsecured} is not (most cards). \textbf{Amortisation} is repaying principal and interest on a schedule. \textbf{Loan-to-value (LTV)} $=$ loan $\div$ property value (not the business ``lifetime value'' of chapter 4). \textbf{Default} means failing to repay as agreed.
+\end{term}
+\begin{formula}{loan payment}
+\[ PMT=\frac{P\,r}{1-(1+r)^{-n}} \]
+$P$ amount borrowed, $r$ rate per period, $n$ number of payments.
+\end{formula}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked,bar width=6pt,width=13cm,height=6cm,xlabel=Year,ylabel=Paid per year,ymin=0,legend pos=outer north east]
+\addplot coordinates {(1,5927)(3,5588)(5,5205)(7,4774)(9,4288)(11,3740)(13,3122)(15,2426)(17,1641)(19,757)};\addlegendentry{interest}
+\addplot coordinates {(1,2670)(3,3009)(5,3392)(7,3823)(9,4309)(11,4857)(13,5475)(15,6171)(17,6956)(19,7841)};\addlegendentry{principal}
+\end{axis}
+\end{tikzpicture}
+
+{\small A fixed-payment loan: early payments are mostly interest, later ones mostly principal (\eur{100000} at 6\% over 20 years, every second year shown).}
+\end{center}
+\section{Good debt, bad debt}
+\begin{nuance}
+``Good debt'' is shorthand for borrowing at a modest rate for something likely to raise income or wealth (some study loans, a sensible mortgage, a productive business loan). The label guarantees nothing: a degree with no job prospects or an oversized house can be very bad debt.
+\end{nuance}
+\begin{pitfall}
+\textbf{Minimum payments} on a credit card can stretch repayment over many years, with total interest close to or above the original purchase. \textbf{Buy now, pay later} splits a price into small pieces that are easy to stack and lose track of. \textbf{Payday loans} can carry effective annual rates of several hundred percent.
+\end{pitfall}
+\section{Paying off several debts}
+\begin{compare}{avalanche versus snowball}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{Avalanche} & \textbf{Snowball}\\\midrule
+Order & Highest rate first & Smallest balance first\\
+Pros & Least total interest & Quick wins, motivating\\
+Cons & First win may be slow & Usually costs more\\
+\end{tabularx}
+\end{compare}
+In both, pay the minimum on every debt and put all extra money on the target one.
+\begin{term}{Consolidation and refinancing}
+\textbf{Consolidation} merges debts into one. \textbf{Refinancing} replaces a loan with a new one. Both help only if the total cost falls (fees and longer terms included) and you do not run up the old balances again.
+\end{term}
+\section{Pay debt or invest?}
+Paying off a debt at rate $d$ is like earning a \emph{guaranteed} return of $d$ (before tax effects). Investing offers an \emph{uncertain} expected return. High-rate debt: repay first. Very low-rate debt: investing may win on average, at the price of risk. Always take an employer match first if it exceeds the cost.
+\section{Credit scores}
+Lenders estimate your risk from your payment history, how much of your available credit you use (\textbf{utilisation}), the length of your history and recent applications. Systems differ widely: some countries use scores, others mainly a register of defaults.
+\section{Housing: the largest decision}
+\begin{compare}{renting versus buying}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{Rent} & \textbf{Buy}\\\midrule
+Pros & Flexible, predictable repairs, capital free to invest & Builds equity, stability, control\\
+Cons & Rent can rise, no equity & Large transaction costs, illiquid, concentrated\\
+Tends to suit & Short or uncertain stay & Long stay, stable income\\
+\end{tabularx}
+\end{compare}
+\begin{nuance}
+``Rent is throwing money away'' is false as a general claim: owners also pay unrecoverable costs (interest, property tax, maintenance, insurance, fees, and the opportunity cost of the deposit). Compare those with rent, not the whole mortgage payment with rent.
+\end{nuance}
+\begin{compare}{fixed versus variable rate}
+\textbf{Fixed}: certainty, often a higher starting rate, possible early-repayment penalty. \textbf{Variable}: may be cheaper at first and benefits if rates fall, but payments can jump.
+\end{compare}
+\begin{compare}{leasing versus buying a car}
+\textbf{Lease}: lower upfront, newer car, mileage limits, no ownership. \textbf{Buy}: higher upfront, you bear depreciation but keep the car. Buying a reliable used car and keeping it long is often the cheapest.
+\end{compare}
+\begin{takeaway}
+Kill high-rate debt, judge loans by total cost, and compare unrecoverable costs when choosing housing.
+\end{takeaway}
+\section{Exercises}\label{ex:6}
+Solutions: page~\pageref{sol:6}.
+\begin{drill}{Drill A: loan payments and total cost}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=1,leftmargin=*]
+\item Borrow \eur{10{,}000} at 6.0\% a year, monthly payments over 4 years. Payment and total interest?
+\item Borrow \eur{15{,}000} at 9.0\% a year, monthly payments over 5 years. Payment and total interest?
+\item Borrow \eur{200{,}000} at 4.0\% a year, monthly payments over 25 years. Payment and total interest?
+\item Borrow \eur{200{,}000} at 4.0\% a year, monthly payments over 15 years. Payment and total interest?
+\item Borrow \eur{200{,}000} at 6.0\% a year, monthly payments over 25 years. Payment and total interest?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: first-month split and loan-to-value}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=6,leftmargin=*]
+\item Balance \eur{5{,}000}, rate 18.0\%, payment \eur{150}. How much of this month's payment is interest, how much principal, new balance?
+\item Balance \eur{120{,}000}, rate 3.6\%, payment \eur{700}. How much of this month's payment is interest, how much principal, new balance?
+\item Balance \eur{2{,}000}, rate 24.0\%, payment \eur{50}. How much of this month's payment is interest, how much principal, new balance?
+\item Home price \eur{250{,}000}, deposit \eur{50{,}000}. LTV?
+\item Home price \eur{180{,}000}, deposit \eur{18{,}000}. LTV?
+\item Home price \eur{400{,}000}, deposit \eur{160{,}000}. LTV?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: how long to clear a card?}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=12,leftmargin=*]
+\item Balance \eur{2{,}000} at 20.0\% a year, paying \eur{50} a month, no new purchases. Months and interest? (Simulate or use \texttt{NPER}.)
+\item Balance \eur{2{,}000} at 20.0\% a year, paying \eur{100} a month, no new purchases. Months and interest? (Simulate or use \texttt{NPER}.)
+\item Balance \eur{2{,}000} at 20.0\% a year, paying \eur{200} a month, no new purchases. Months and interest? (Simulate or use \texttt{NPER}.)
+\item Balance \eur{5{,}000} at 24.0\% a year, paying \eur{150} a month, no new purchases. Months and interest? (Simulate or use \texttt{NPER}.)
+\end{enumerate}
+\end{drill}
+\begin{drill}{Decisions}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=16,leftmargin=*]
+\item Debts: A \eur{500} at 8\%, B \eur{3000} at 22\%, C \eur{1500} at 15\%. Give the avalanche and snowball orders.
+\item You have spare cash, a 19\% card balance, and hope for 7\% from shares. What do you do?
+\item A consolidation loan lowers the payment from \eur{400} over 3 years to \eur{260} over 6 years. Is it cheaper?
+\item Rent \eur{1000}. Owning: interest 650, tax and insurance 150, maintenance 200, forgone return on deposit 150. Compare unrecoverable costs.
+\item Explain the difference between secured and unsecured debt and why rates differ.
+\end{enumerate}
+\end{drill}
+\begin{drill}{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=21,leftmargin=*]
+\item Snowball always costs less than avalanche.
+\item A longer loan term lowers the payment and usually raises total interest.
+\item Paying only the minimum is a safe way to manage a card.
+\end{enumerate}
+\end{drill}
+
+\part{Investing Money}
+\chapter{Investing basics and asset classes}
+\section{Saving, investing, speculating}
+\begin{compare}{three different activities}
+\begin{tabularx}{\linewidth}{lXXX}
+& \textbf{Saving} & \textbf{Investing} & \textbf{Speculating}\\\midrule
+Aim & Keep safe & Grow over years & Profit from price moves\\
+Return source & Interest & Profits, interest, rent & Someone paying more\\
+Horizon & Short & Long & Often short\\
+Main risk & Inflation & Market falls & Large or total loss\\
+\end{tabularx}
+\end{compare}
+\section{Risk, return, horizon, liquidity}
+\begin{term}{Volatility, risk premium, liquidity, horizon}
+\textbf{Volatility}: how much returns swing. \textbf{Risk premium}: extra expected return for bearing risk. \textbf{Liquidity}: how quickly and cheaply you can turn an asset into cash. \textbf{Time horizon}: when you need the money.
+\end{term}
+\begin{nuance}
+Higher risk means higher \emph{expected} return only for risks the market rewards, and it is never guaranteed. A single company share is riskier than the whole market without a reliably higher expected return.
+\end{nuance}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (0,0)--(12,0) node[below left]{Typical risk}; \draw[->] (0,0)--(0,5.5) node[above]{Typical expected return};
+\foreach \x/\y/\n in {1/0.8/Cash,3/1.6/Government bonds,5/2.4/Corporate bonds,7/3.2/Real estate,9/4.2/Stocks,11/4.8/Single stocks and crypto?}
+{\fill[blue] (\x,\y) circle (2.5pt); \node[above,font=\small] at (\x,\y) {\n};}
+\end{tikzpicture}
+
+{\small Schematic only. The last group has very high risk with a highly uncertain expected return.}
+\end{center}
+\section{Stocks (shares, equities)}
+A \textbf{stock} is part ownership of a company. You gain from \textbf{dividends} (profit paid out) and \textbf{capital gains} (price rise).
+\begin{term}{Market capitalisation, EPS, P/E, dividend yield}
+\textbf{Market cap} $=$ share price $\times$ shares outstanding. \textbf{EPS}: earnings per share. \textbf{P/E} $=$ price $\div$ EPS. \textbf{Dividend yield} $=$ annual dividend $\div$ price.
+\end{term}
+\begin{compare}{growth versus value}
+\textbf{Growth} stocks: high expected expansion, high P/E, sensitive to disappointment. \textbf{Value} stocks: cheap relative to earnings or assets, may be cheap for a good reason (a \emph{value trap}). Also \textbf{large cap} versus \textbf{small cap} (bigger and steadier versus smaller and more volatile), and \textbf{developed} versus \textbf{emerging} markets.
+\end{compare}
+\section{Bonds}
+A \textbf{bond} is a loan to a government or company. You receive \textbf{coupons} and get the \textbf{face value (par)} back at \textbf{maturity}.
+\begin{term}{Yield, credit rating, duration}
+\textbf{Current yield} $=$ coupon $\div$ price. \textbf{Yield to maturity (YTM)}: total annual return if held to maturity and paid in full. \textbf{Credit rating}: opinion of default risk (\emph{investment grade} versus \emph{high yield/junk}). \textbf{Duration}: sensitivity to rate changes; duration 7 means roughly $-7\%$ if yields rise 1 point.
+\end{term}
+\begin{pitfall}
+Bond prices move \textbf{opposite} to interest rates. ``Government bond'' does not mean the price cannot fall: long-duration bonds fell heavily in 2022.
+\end{pitfall}
+\begin{compare}{stocks versus bonds}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{Stock} & \textbf{Bond}\\\midrule
+You are & Owner & Lender\\
+Income & Dividend, not promised & Coupon, contractual\\
+In bankruptcy & Paid last & Paid before shareholders\\
+Upside & Unlimited in principle & Capped\\
+\end{tabularx}
+\end{compare}
+\section{Real estate, commodities, crypto and others}
+\begin{itemize}
+\item \textbf{Real estate}: rent and price changes. Direct ownership is illiquid and hands-on. \textbf{REITs} are listed companies owning property: liquid, but they move like shares.
+\item \textbf{Commodities and gold}: no cash flow; return depends on price. Sometimes diversifies.
+\item \textbf{Crypto-assets}: extreme volatility, no contractual cash flow for most, custody and fraud risks. If used at all, only money you can afford to lose.
+\item \textbf{Private equity, peer lending, collectibles}: illiquid, hard to value, often high fees.
+\end{itemize}
+\begin{term}{Rental yield}
+\textbf{Gross yield} $=$ annual rent $\div$ price. \textbf{Net yield} subtracts costs, vacancies and purchase fees; it is the one that matters.
+\end{term}
+\section{Exercises}\label{ex:7}
+Solutions: page~\pageref{sol:7}.
+\begin{drill}{Drill A: share ratios}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=1,leftmargin=*]
+\item Price \eur{50}, EPS \eur{2.50}, annual dividend \eur{1.00}, 100 million shares. P/E, yield, market cap?
+\item Price \eur{120}, EPS \eur{4.00}, annual dividend \eur{2.40}, 35 million shares. P/E, yield, market cap?
+\item Price \eur{18}, EPS \eur{3.00}, annual dividend \eur{1.26}, 500 million shares. P/E, yield, market cap?
+\item Price \eur{240}, EPS \eur{3.00}, annual dividend \eur{0.00}, 80 million shares. P/E, yield, market cap?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: bonds}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=5,leftmargin=*]
+\item Face \eur{1{,}000}, coupon 5\%, market price \eur{950}. Current yield? Trading at a premium or discount?
+\item Face \eur{1{,}000}, coupon 3\%, market price \eur{1{,}080}. Current yield? Trading at a premium or discount?
+\item Face \eur{1{,}000}, coupon 4\%, market price \eur{870}. Current yield? Trading at a premium or discount?
+\item Face \eur{1{,}000}, coupon 6\%, market price \eur{1{,}120}. Current yield? Trading at a premium or discount?
+\item Duration 2; yields rise by 1 point(s). Approximate price change?
+\item Duration 7; yields rise by 1 point(s). Approximate price change?
+\item Duration 15; yields rise by 2 point(s). Approximate price change?
+\item Duration 10; yields fall by 1 point(s). Approximate price change?
+\item A 2-year bond: face \eur{1{,}000}, annual coupon 40, required yield 3\%. Price?
+\item A 2-year bond: face \eur{1{,}000}, annual coupon 40, required yield 4\%. Price?
+\item A 2-year bond: face \eur{1{,}000}, annual coupon 40, required yield 6\%. Price?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: property yields}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=16,leftmargin=*]
+\item Price \eur{150{,}000}, purchase costs \eur{12{,}000}, rent \eur{750} a month, yearly costs \eur{2{,}000}. Gross and net yield?
+\item Price \eur{220{,}000}, purchase costs \eur{18{,}000}, rent \eur{900} a month, yearly costs \eur{3{,}500}. Gross and net yield?
+\item Price \eur{90{,}000}, purchase costs \eur{8{,}000}, rent \eur{550} a month, yearly costs \eur{1{,}800}. Gross and net yield?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Multiple choice}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=19,leftmargin=*]
+\item Which has a contractual payment? \quad (a) ordinary share (b) bond (c) gold
+\item Market interest rates rise; existing fixed-rate bond prices \quad (a) rise (b) fall (c) stay
+\item Money needed in 8 months belongs in \quad (a) stocks (b) crypto (c) savings or short deposits
+\end{enumerate}
+\end{drill}
+\begin{drill}{Think with nuance}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=22,leftmargin=*]
+\item A share has a P/E of 6. Is it cheap?
+\item A stock yields 12\%. Why be careful?
+\end{enumerate}
+\end{drill}
+
+\chapter{Funds, brokers, fees and taxes}
+\section{Funds}
+\begin{term}{Fund, index, ETF, NAV, TER}
+A \textbf{fund} pools money from many investors. An \textbf{index} is a rule-based basket used as a benchmark. An \textbf{index fund} copies it. An \textbf{ETF} is a fund traded on an exchange. \textbf{NAV}: value of the fund's assets per unit. \textbf{TER} (or expense ratio): yearly fee as a percentage of assets.
+\end{term}
+\begin{compare}{active versus passive}
+\begin{tabularx}{\linewidth}{lXX}
+& \textbf{Active} & \textbf{Passive (index)}\\\midrule
+Goal & Beat the benchmark & Match it\\
+Fees & Higher & Low\\
+Pros & Can avoid or select things & Cheap, transparent, diversified\\
+Cons & Most lag their benchmark over long periods after fees (see S\&P's SPIVA reports) & Takes every market fall; index may be concentrated\\
+\end{tabularx}
+\end{compare}
+\begin{compare}{ETF versus traditional mutual fund}
+\textbf{ETF}: trades all day at market price, pays a spread and possibly commission. \textbf{Mutual fund}: dealt once a day at NAV, often simple for automatic monthly investing. Neither is automatically cheaper.
+\end{compare}
+\begin{compare}{accumulating versus distributing; physical versus synthetic}
+\textbf{Accumulating} funds reinvest income inside the fund (convenient); \textbf{distributing} funds pay it out (cash flow). Tax treatment may differ, and accumulation is not always tax-free. \textbf{Physical} replication holds the assets; \textbf{synthetic} uses a swap, adding counterparty risk. In the EU, \textbf{UCITS} is a regulated retail fund framework.
+\end{compare}
+\section{Fees compound too}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=6cm,xlabel=Years,ylabel={\eur{10000} at 7\% before fees},domain=0:40,legend pos=north west,grid=major]
+\addplot[thick,blue]{10000*1.068^x};\addlegendentry{0.2\% fee}
+\addplot[thick,orange]{10000*1.06^x};\addlegendentry{1\% fee}
+\addplot[thick,red]{10000*1.05^x};\addlegendentry{2\% fee}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\section{Brokers and orders}
+\begin{term}{Broker, spread, order types}
+A \textbf{broker} executes your trades. The \textbf{bid} is what buyers offer, the \textbf{ask} what sellers want; the difference is the \textbf{spread}. A \textbf{market order} fills now at the available price. A \textbf{limit order} fills only at your price or better. A \textbf{stop order} triggers when a price is reached and may fill much worse in a fast fall.
+\end{term}
+Check: regulator licence, how assets are segregated, all fees (trading, custody, currency conversion), and investor compensation scheme.
+\section{Taxes and shelters}
+\begin{term}{Capital gains, withholding tax, tax-advantaged account}
+\textbf{Capital gains tax} applies to profit on sale. \textbf{Withholding tax} is taken at source, often on dividends. A \textbf{tax-advantaged account} defers or removes some tax: for example 401(k) and IRA (US), ISA and SIPP (UK), PEA (France), and various pension pillars elsewhere.
+\end{term}
+\begin{compare}{taxed later versus taxed now}
+\textbf{Tax-deferred} (traditional pension): deduction now, tax on withdrawal; good if your rate will be lower later. \textbf{Tax-free growth} (Roth, ISA style): no deduction, no tax later; good if your rate will be higher. If the rate is the same both times, the result is identical: $P(1-t)G = PG(1-t)$.
+\end{compare}
+\begin{term}{Employer match}
+Your employer adds money when you contribute to a plan. It is part of your pay; check the vesting rule and the lock-up.
+\end{term}
+\begin{takeaway}
+Low fees, a regulated broker and the right account matter more than picking winners.
+\end{takeaway}
+\section{Exercises}\label{ex:8}
+Solutions: page~\pageref{sol:8}.
+\begin{drill}{Drill A: the cost of fees}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=1,leftmargin=*]
+\item \eur{10{,}000} for 10 years, 6\% before fees. Compare fees of 0.2\% and 1.0\%.
+\item \eur{10{,}000} for 30 years, 6\% before fees. Compare fees of 0.2\% and 1.0\%.
+\item \eur{25{,}000} for 20 years, 6\% before fees. Compare fees of 0.2\% and 1.5\%.
+\item \eur{50{,}000} for 35 years, 6\% before fees. Compare fees of 0.2\% and 2.0\%.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: employer match and spread}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=5,leftmargin=*]
+\item Salary \eur{30{,}000}; you contribute 5\%, employer matches 100\% of your contribution. Total yearly amount?
+\item Salary \eur{45{,}000}; you contribute 6\%, employer matches 50\% of your contribution. Total yearly amount?
+\item Salary \eur{60{,}000}; you contribute 4\%, employer matches 75\% of your contribution. Total yearly amount?
+\item Bid 99.95, ask 100.05. Spread in euros and as percent of the mid price?
+\item Bid 24.80, ask 25.20. Spread in euros and as percent of the mid price?
+\item Bid 1.90, ask 2.10. Spread in euros and as percent of the mid price?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: taxes}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=11,leftmargin=*]
+\item Bought at \eur{5{,}000}, sold at \eur{8{,}000}, capital gains tax 25\% (assumed flat). Tax and net gain?
+\item Bought at \eur{12{,}000}, sold at \eur{15{,}500}, capital gains tax 30\% (assumed flat). Tax and net gain?
+\item Bought at \eur{20{,}000}, sold at \eur{31{,}000}, capital gains tax 19\% (assumed flat). Tax and net gain?
+\item Gross salary slice \eur{1{,}000}, grows 3$\times$. Tax now 30\%, at withdrawal 20\%. Compare deferred and taxed-now accounts.
+\item Gross salary slice \eur{1{,}000}, grows 3$\times$. Tax now 20\%, at withdrawal 30\%. Compare deferred and taxed-now accounts.
+\item Gross salary slice \eur{1{,}000}, grows 3$\times$. Tax now 25\%, at withdrawal 25\%. Compare deferred and taxed-now accounts.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Multiple choice}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=17,leftmargin=*]
+\item A limit buy order at 50 will fill \quad (a) at any price (b) at 50 or lower (c) at 50 or higher
+\item An accumulating fund \quad (a) pays cash dividends (b) reinvests income (c) guarantees gains
+\item TER is charged \quad (a) once at purchase (b) yearly from fund assets (c) only on profit
+\end{enumerate}
+\end{drill}
+\begin{drill}{Read between the lines}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=20,leftmargin=*]
+\item Fund X returned 14\% last year with a 1.8\% fee. Is it good?
+\item List four checks before opening a brokerage account.
+\end{enumerate}
+\end{drill}
+
+\chapter{Building and running a portfolio}
+\section{Diversification}
+\begin{term}{Diversification and correlation}
+\textbf{Diversification} spreads money across assets so one failure hurts little. \textbf{Correlation} ($-1$ to $+1$) measures how two things move together; the lower it is, the more combining them reduces swings.
+\end{term}
+\begin{formula}{two-asset volatility}
+\[ \sigma_p=\sqrt{w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho\,\sigma_1\sigma_2} \]
+\end{formula}
+\begin{term}{Specific and systematic risk}
+\textbf{Specific} (idiosyncratic) risk belongs to one company and can be diversified away. \textbf{Systematic} (market) risk affects nearly everything and cannot.
+\end{term}
+\begin{nuance}
+Correlations are not constant and often rise in crises, exactly when you want them low. Owning five funds that hold the same big companies is not diversification.
+\end{nuance}
+\section{Asset allocation}
+Your split between stocks, bonds and cash drives most of the portfolio's risk. Base it on \textbf{ability} to take risk (horizon, job security, buffer), \textbf{willingness} (how you react to falls) and \textbf{need} (return required for the goal). Use the lowest of ability and willingness.
+\begin{nuance}
+``Hold your age in bonds'' is a rough heuristic. Two 30-year-olds with different jobs and goals can need very different mixes.
+\end{nuance}
+\begin{compare}{three illustrative mixes}
+\begin{tabularx}{\linewidth}{lXXX}
+& \textbf{Cautious} & \textbf{Balanced} & \textbf{Growth}\\\midrule
+Stocks / bonds & 30 / 70 & 60 / 40 & 90 / 10\\
+Pros & Smaller falls & Middle ground & Highest expected growth\\
+Cons & May barely beat inflation & Still falls in crises & Deep, long drawdowns\\
+\end{tabularx}
+\end{compare}
+\section{Investing over time}
+\begin{compare}{lump sum versus dollar-cost averaging (DCA)}
+\textbf{Lump sum} invests everything now; historically it has won more often because markets rose more often than they fell. \textbf{DCA} invests fixed amounts at intervals; it lowers regret and timing risk but keeps cash idle. Investing each salary as it arrives is simply investing as soon as you can.
+\end{compare}
+\begin{term}{Rebalancing}
+Returning to target weights, by calendar (yearly) or threshold (e.g.\ 5 points off). It controls risk; it is not guaranteed to raise return. Using new contributions avoids selling and possible tax.
+\end{term}
+\section{Average return versus compound return}
+\begin{term}{CAGR and volatility drag}
+\textbf{CAGR}: the constant yearly rate linking start and end values, $(V_{end}/V_{start})^{1/n}-1$. The arithmetic average is higher whenever returns vary; the gap is \textbf{volatility drag}, roughly $\sigma^2/2$.
+\end{term}
+\begin{pitfall}
+$+50\%$ then $-50\%$ averages 0\%, but \eur{100} becomes \eur{75}.
+\end{pitfall}
+\begin{pycode}{rebalance.py}
+targets = {"stocks": 0.6, "bonds": 0.4}              # desired weight of each asset
+holdings = {"stocks": 7200, "bonds": 2800}           # current value of each asset
+total = sum(holdings.values())                       # value of the whole portfolio
+for name, weight in targets.items():                 # look at each asset in turn
+    trade = weight * total - holdings[name]          # target value minus current value
+    action = "buy" if trade > 0 else "sell"          # positive means we hold too little
+    print(action, name, round(abs(trade)))           # print the order to place
+\end{pycode}
+\begin{takeaway}
+Choose an allocation you can hold through a crash, diversify broadly, keep costs low, rebalance calmly.
+\end{takeaway}
+\section{Exercises}\label{ex:9}
+Solutions: page~\pageref{sol:9}.
+\begin{drill}{Drill A: portfolio return and volatility}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=1,leftmargin=*]
+\item 60\% stocks (return 7\%, volatility 16\%), 40\% bonds (return 3\%, volatility 6\%), correlation 1.0. Expected return and volatility?
+\item 60\% stocks (return 7\%, volatility 16\%), 40\% bonds (return 3\%, volatility 6\%), correlation 0.2. Expected return and volatility?
+\item 60\% stocks (return 7\%, volatility 16\%), 40\% bonds (return 3\%, volatility 6\%), correlation -0.3. Expected return and volatility?
+\item 90\% stocks (return 7\%, volatility 16\%), 10\% bonds (return 3\%, volatility 6\%), correlation 0.2. Expected return and volatility?
+\item 30\% stocks (return 7\%, volatility 16\%), 70\% bonds (return 3\%, volatility 6\%), correlation 0.2. Expected return and volatility?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: rebalancing}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=6,leftmargin=*]
+\item Target 60/40 stocks/bonds. You hold \eur{7{,}200} stocks and \eur{2{,}800} bonds. What trade?
+\item Target 60/40 stocks/bonds. You hold \eur{4{,}000} stocks and \eur{4{,}000} bonds. What trade?
+\item Target 80/20 stocks/bonds. You hold \eur{45{,}000} stocks and \eur{5{,}000} bonds. What trade?
+\item Target 50/50 stocks/bonds. You hold \eur{18{,}000} stocks and \eur{22{,}000} bonds. What trade?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: CAGR versus average}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=10,leftmargin=*]
+\item Yearly returns: +10\%, +10\%. Arithmetic average, final value of \eur{100}, CAGR?
+\item Yearly returns: +30\%, -10\%. Arithmetic average, final value of \eur{100}, CAGR?
+\item Yearly returns: +50\%, -50\%. Arithmetic average, final value of \eur{100}, CAGR?
+\item Yearly returns: +20\%, -20\%, +20\%. Arithmetic average, final value of \eur{100}, CAGR?
+\item Yearly returns: +8\%, +12\%, -15\%, +9\%. Arithmetic average, final value of \eur{100}, CAGR?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill D: dollar-cost averaging}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=15,leftmargin=*]
+\item Invest \eur{100} at each of these unit prices: 10, 8, 5, 10. Units bought, average cost, value at the last price?
+\item Invest \eur{100} at each of these unit prices: 10, 12, 15, 20. Units bought, average cost, value at the last price?
+\item Invest \eur{100} at each of these unit prices: 20, 16, 12, 10. Units bought, average cost, value at the last price?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Judgement calls}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=18,leftmargin=*]
+\item You need a house deposit in 2 years. A friend suggests 100\% stocks. Respond.
+\item You own 4 funds: global equity, US large cap, technology, and your employer's shares. Are you diversified?
+\item In a crash you sold everything twice before. What does that say about allocation?
+\end{enumerate}
+\end{drill}
+
+\part{Advanced Topics}
+\chapter{Measuring risk and valuing assets}
+\section{Risk measures}
+\begin{term}{Standard deviation, drawdown, beta, Sharpe ratio}
+\textbf{Standard deviation} $\sigma$: typical spread of returns. \textbf{Maximum drawdown}: worst peak-to-trough fall. \textbf{Beta} $\beta$: sensitivity to the market (1.2 means it tends to move 1.2\% per 1\%). \textbf{Sharpe ratio}: excess return per unit of volatility. \textbf{Alpha}: return above what the risk taken would predict.
+\end{term}
+\begin{formula}{Sharpe and CAPM}
+\[ S=\frac{R_p-R_f}{\sigma_p} \qquad E[R]=R_f+\beta\,(E[R_m]-R_f) \]
+$R_f$ is the risk-free rate.
+\end{formula}
+\begin{nuance}
+These measures use past data and often assume ``normal'' bell-shaped returns. Real markets have \textbf{fat tails}: extreme days happen far more often than the bell curve says. CAPM is a teaching model with weak empirical fit; \textbf{factor models} add size, value, profitability, investment and momentum. A factor that worked historically may disappear or lag for a decade.
+\end{nuance}
+\begin{term}{Efficient frontier and efficient market hypothesis}
+The \textbf{efficient frontier} is the set of portfolios with the best expected return for each risk level (Markowitz). The \textbf{efficient market hypothesis} says prices reflect available information, making consistent outperformance very hard. Markets are competitive, not perfect: bubbles and anomalies exist, but exploiting them is difficult.
+\end{term}
+\section{Valuation}
+\begin{term}{Intrinsic value, DCF, multiples}
+\textbf{Intrinsic value} is what an asset is worth based on its cash flows. \textbf{Discounted cash flow (DCF)} adds the present value of future cash flows. \textbf{Multiples} compare ratios (P/E, EV/EBITDA) across similar firms. \textbf{EV} (enterprise value) is roughly market cap plus debt minus cash. \textbf{EBITDA} is earnings before interest, tax, depreciation and amortisation.
+\end{term}
+\begin{formula}{DCF and Gordon growth}
+\[ V=\sum_{t=1}^{n}\frac{CF_t}{(1+r)^t} \qquad \text{Gordon: } P=\frac{D_1}{r-g}\quad (r>g) \]
+\end{formula}
+\begin{compare}{DCF versus multiples}
+\textbf{DCF}: grounded in cash flows, but tiny changes in $r$ or $g$ swing the result. \textbf{Multiples}: quick and market-based, but if the whole sector is overpriced, so is your estimate.
+\end{compare}
+\section{Exercises}\label{ex:10}
+Solutions: page~\pageref{sol:10}.
+\begin{drill}{Drill A: Sharpe ratio and CAPM}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=1,leftmargin=*]
+\item Return 9\%, risk-free 3\%, volatility 15\%. Sharpe ratio?
+\item Return 6\%, risk-free 3\%, volatility 5\%. Sharpe ratio?
+\item Return 14\%, risk-free 2\%, volatility 30\%. Sharpe ratio?
+\item Return 2\%, risk-free 3\%, volatility 8\%. Sharpe ratio?
+\item Risk-free 3\%, market expected 8\%, beta 1.0. CAPM expected return?
+\item Risk-free 3\%, market expected 8\%, beta 1.5. CAPM expected return?
+\item Risk-free 2\%, market expected 7\%, beta 0.6. CAPM expected return?
+\item Risk-free 3\%, market expected 8\%, beta 0.0. CAPM expected return?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: drawdown}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=9,leftmargin=*]
+\item Portfolio path: 100, 120, 90, 130. Maximum drawdown?
+\item Portfolio path: 100, 80, 110, 99, 60, 95. Maximum drawdown?
+\item Portfolio path: 50, 70, 65, 90, 45. Maximum drawdown?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: Gordon model and DCF}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=12,leftmargin=*]
+\item Next dividend \eur{2.00}, required return 8\%, growth 3\%. Value?
+\item Next dividend \eur{2.00}, required return 8\%, growth 5\%. Value?
+\item Next dividend \eur{2.00}, required return 9\%, growth 3\%. Value?
+\item Next dividend \eur{5.00}, required return 10\%, growth 2\%. Value?
+\item Cash flows 100, 100, 100 at the ends of years 1 to 3, discount rate 5\%. Present value?
+\item Cash flows 100, 200, 300 at the ends of years 1 to 3, discount rate 10\%. Present value?
+\item Cash flows 50, 50, 1050 at the ends of years 1 to 3, discount rate 8\%. Present value?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Interpretation}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=19,leftmargin=*]
+\item Fund A: return 12\%, volatility 25\%. Fund B: 8\%, 10\%. Risk-free 2\%. Which is better risk-adjusted?
+\item Compare the two Gordon results with $g=3\%$ and $g=5\%$ above. Lesson?
+\item Why can $r\le g$ not be used in the Gordon formula?
+\end{enumerate}
+\end{drill}
+
+\chapter{Leverage and derivatives (understand before touching)}
+\section{Leverage}
+\begin{term}{Leverage, margin, margin call}
+\textbf{Leverage}: using borrowed money to enlarge exposure. \textbf{Margin}: your own collateral. A \textbf{margin call} demands more collateral after losses; otherwise positions are closed for you.
+\end{term}
+\begin{formula}{leveraged return on your own money}
+\[ R_{equity}=L\,R_{asset}-(L-1)\,c \]
+$L=$ exposure $\div$ own money, $c=$ borrowing rate.
+\end{formula}
+\begin{pitfall}
+With $L=5$, a 20\% fall wipes you out. Daily-reset leveraged ETFs can lose money over time even when the index ends flat.
+\end{pitfall}
+\section{Derivatives}
+\begin{term}{Derivative, future, option, premium, strike}
+A \textbf{derivative} derives its value from an underlying asset. A \textbf{future/forward} obliges both sides to trade later at a set price. An \textbf{option} gives a right without obligation: a \textbf{call} to buy, a \textbf{put} to sell, at the \textbf{strike price} before or at \textbf{expiry}, for a \textbf{premium}. \textbf{Hedging} reduces an existing risk; \textbf{short selling} profits from a fall by selling borrowed assets.
+\end{term}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=6cm,xlabel=Share price at expiry,ylabel=Profit per share,domain=60:140,samples=81,legend pos=north west,grid=major]
+\addplot[thick,blue]{max(x-100,0)-5};\addlegendentry{long call, strike 100, premium 5}
+\addplot[thick,red]{max(100-x,0)-5};\addlegendentry{long put, strike 100, premium 5}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{compare}{buyer versus seller of an option}
+The \textbf{buyer} can lose only the premium. The \textbf{seller (writer)} receives the premium but can lose many times more; a naked call has unlimited loss. A \textbf{covered call} (selling a call on shares you own) caps your upside and keeps the downside.
+\end{compare}
+\begin{nuance}
+Derivatives are essential for hedging (a farmer locking a wheat price). For most individuals speculating with leveraged products (options, CFDs), losses are the common outcome; EU brokers must disclose the percentage of retail CFD accounts losing money.
+\end{nuance}
+\section{Sizing bets}
+\begin{term}{Expected value and Kelly criterion}
+\textbf{Expected value (EV)}: probability-weighted average outcome. For a bet paying $b$ per 1 staked with win probability $p$, $EV=pb-(1-p)$ and the \textbf{Kelly fraction} is $f^*=p-\frac{1-p}{b}$. Real probabilities are uncertain, so practitioners stake less than full Kelly. Negative EV means stake nothing.
+\end{term}
+\section{Exercises}\label{ex:11}
+Solutions: page~\pageref{sol:11}.
+\begin{drill}{Drill A: leverage}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=1,leftmargin=*]
+\item Leverage 2$\times$, asset return +10\%, borrowing 4\%. Return on your money?
+\item Leverage 2$\times$, asset return -10\%, borrowing 4\%. Return on your money?
+\item Leverage 3$\times$, asset return +2\%, borrowing 5\%. Return on your money?
+\item Leverage 5$\times$, asset return -20\%, borrowing 4\%. Return on your money?
+\item Leverage 4$\times$, asset return +15\%, borrowing 6\%. Return on your money?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: option profit at expiry (per share)}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=6,leftmargin=*]
+\item Long call with strike 100, premium 5; share ends at 120. Profit?
+\item Long call with strike 100, premium 5; share ends at 103. Profit?
+\item Long call with strike 100, premium 5; share ends at 80. Profit?
+\item Long put with strike 50, premium 3; share ends at 40. Profit?
+\item Long put with strike 50, premium 3; share ends at 55. Profit?
+\item Long call with strike 30, premium 2; share ends at 32. Profit?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: expected value and Kelly}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=12,leftmargin=*]
+\item Win probability 60\%, win 1 per 1 staked, otherwise lose 1. EV and Kelly fraction?
+\item Win probability 50\%, win 2 per 1 staked, otherwise lose 1. EV and Kelly fraction?
+\item Win probability 30\%, win 3 per 1 staked, otherwise lose 1. EV and Kelly fraction?
+\item Win probability 45\%, win 1 per 1 staked, otherwise lose 1. EV and Kelly fraction?
+\item Win probability 20\%, win 6 per 1 staked, otherwise lose 1. EV and Kelly fraction?
+\end{enumerate}
+\end{drill}
+\begin{drill}{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=17,leftmargin=*]
+\item An option buyer can lose more than the premium.
+\item Selling an uncovered call has capped risk.
+\item A hedge is meant to reduce risk, usually at a cost.
+\end{enumerate}
+\end{drill}
+
+\chapter{Protecting wealth: insurance, behaviour, fraud}
+\section{Insurance}
+\begin{term}{Premium, deductible, exclusion}
+\textbf{Premium}: what you pay. \textbf{Deductible (excess)}: what you pay first in a claim. \textbf{Exclusion}: what is not covered.
+\end{term}
+Insure what would ruin you (liability, health, home, income for those who depend on you); self-insure what you can pay from savings (gadgets).
+\begin{compare}{term versus whole life insurance}
+\textbf{Term}: cover for set years, cheap, no cash value. \textbf{Whole life}: lifelong with a savings part, much dearer, often high charges. Many families are served by term cover plus separate investing; estate planning can be an exception.
+\end{compare}
+\section{Behavioural biases}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Bias} & \textbf{What happens} & \textbf{Defence}\\\midrule
+Loss aversion & Losses hurt more than equal gains please & Written plan, look less often\\
+Herding / FOMO & Buying because others do & Waiting period\\
+Recency & Expecting the recent trend to continue & Look at long histories\\
+Overconfidence & Trading too much & Automate, keep a decision journal\\
+Anchoring & Clinging to the purchase price & Ask: would I buy it today?\\
+Sunk cost & Adding money to justify past money & Judge only the future\\
+Confirmation & Reading only agreeing sources & Seek the best counter-argument\\
+Present bias & Now beats later & Pre-commit, auto-transfer\\\bottomrule
+\end{tabularx}
+\section{Fraud and security}
+\begin{itemize}
+\item Never give codes or passwords to someone who contacts you; call back on a number you found yourself.
+\item Use a password manager and multi-factor authentication.
+\item Check the regulator's register \emph{and} that the contact details match (clone firms exist).
+\item Beware ``recovery'' services that charge a fee to get back scammed money.
+\end{itemize}
+\section{Estate basics}
+A \textbf{will} says who receives what; \textbf{beneficiary designations} on pensions and insurance may override it; a \textbf{power of attorney} lets someone act if you cannot. Rules on inheritance and marriage property differ greatly by country.
+\section{Exercises}\label{ex:12}
+Solutions: page~\pageref{sol:12}.
+\begin{drill}{Drill A: expected cost of insurance}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=1,leftmargin=*]
+\item Premium \eur{300} a year; loss of \eur{200{,}000} with probability 0.1\% a year. Expected loss? Should you insure?
+\item Premium \eur{60} a year; loss of \eur{400} with probability 8\% a year. Expected loss? Should you insure?
+\item Premium \eur{500} a year; loss of \eur{100{,}000} with probability 0.3\% a year. Expected loss? Should you insure?
+\item Premium \eur{90} a year; loss of \eur{700} with probability 10\% a year. Expected loss? Should you insure?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: name the bias}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=5,leftmargin=*]
+\item ``I will sell when it gets back to what I paid.''
+\item ``Everyone at work is buying it.''
+\item ``It rose three years running, so it will keep rising.''
+\item ``I have already put \eur{5000} into this project; I must add more.''
+\item ``I only read forums that like my coin.''
+\item ``I trade daily because I can read the market.''
+\item ``I will start saving next year.''
+\end{enumerate}
+\end{drill}
+\begin{drill}{What would you do?}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=12,leftmargin=*]
+\item A caller claiming to be your bank asks you to move money to a ``safe account''.
+\item Who should consider life insurance?
+\end{enumerate}
+\end{drill}
+
+\chapter{Financial independence, retirement and your plan}
+\section{Goals}
+Make goals \textbf{SMART} (specific, measurable, achievable, relevant, time-bound), and match money to horizon: under 3 years, savings; 3 to 7 years, a cautious mix; longer, a larger share of stocks. These bands are guides, not rules.
+\section{Retirement income}
+Three common pillars: state pension, workplace pension, personal savings.
+\begin{term}{Financial independence and safe withdrawal rate}
+\textbf{Financial independence (FI)}: assets can cover your expenses without work. \textbf{FIRE}: financial independence, retire early. The \textbf{safe withdrawal rate} is the share of the starting portfolio you withdraw in year one, then raise with inflation.
+\end{term}
+\begin{formula}{FI number}
+\[ \text{target}=\frac{\text{annual spending not covered by other income}}{\text{withdrawal rate}} \]
+\end{formula}
+\begin{nuance}
+The ``4\% rule'' (Bengen 1994; the Trinity study 1998) came from US historical data and roughly 30-year retirements. Longer retirements, other countries, fees, taxes and high starting valuations argue for caution and flexibility.
+\end{nuance}
+\begin{term}{Sequence-of-returns risk and longevity risk}
+\textbf{Sequence risk}: poor returns \emph{early} in retirement, while withdrawing, do lasting damage. \textbf{Longevity risk}: outliving your money. Defences: flexible spending, a cash buffer, some guaranteed income.
+\end{term}
+\begin{compare}{annuity (insurance product) versus drawdown}
+\textbf{Annuity}: hand over capital for guaranteed lifetime income; no longevity risk, but little flexibility or inheritance. \textbf{Drawdown}: stay invested and withdraw; flexible, but it can run out.
+\end{compare}
+\section{Your one-page plan}
+\begin{enumerate}
+\item Net worth today and monthly cash flow.
+\item Three goals with amount and date.
+\item Emergency fund target and where it sits.
+\item Debts, rates and payoff order.
+\item Automatic monthly transfers.
+\item Target allocation and rebalancing rule.
+\item What I will do if markets fall 40\%.
+\item Yearly review date.
+\end{enumerate}
+\section{Exercises}\label{ex:13}
+Solutions: page~\pageref{sol:13}.
+\begin{drill}{Drill A: FI number}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=1,leftmargin=*]
+\item Spending \eur{24{,}000} a year, other income \eur{0}, withdrawal rate 4\%. Target?
+\item Spending \eur{36{,}000} a year, other income \eur{12{,}000}, withdrawal rate 4\%. Target?
+\item Spending \eur{36{,}000} a year, other income \eur{12{,}000}, withdrawal rate 3.5\%. Target?
+\item Spending \eur{50{,}000} a year, other income \eur{15{,}000}, withdrawal rate 3\%. Target?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill B: years to target (yearly, end of year)}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=5,leftmargin=*]
+\item Start \eur{0}, add \eur{6{,}000} a year, real return 5\%, goal \eur{300{,}000}.
+\item Start \eur{0}, add \eur{12{,}000} a year, real return 5\%, goal \eur{300{,}000}.
+\item Start \eur{50{,}000}, add \eur{12{,}000} a year, real return 5\%, goal \eur{600{,}000}.
+\item Start \eur{0}, add \eur{12{,}000} a year, real return 3\%, goal \eur{300{,}000}.
+\end{enumerate}
+\end{drill}
+\begin{drill}{Drill C: sequence risk}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=9,leftmargin=*]
+\item Start \eur{100000}, withdraw \eur{6000} at the end of each year. Returns in order: -30\%, +10\%, +30\%. Final balance?
+\item Start \eur{100000}, withdraw \eur{6000} at the end of each year. Returns in order: +30\%, +10\%, -30\%. Final balance?
+\item Start \eur{100000}, withdraw \eur{6000} at the end of each year. Returns in order: +10\%, -30\%, +30\%. Final balance?
+\item Same average return, different balances: why?
+\end{enumerate}
+\end{drill}
+\begin{drill}{Write it}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=13,leftmargin=*]
+\item Turn ``I want to be rich'' into a SMART goal.
+\item Write your crash rule in two sentences.
+\end{enumerate}
+\end{drill}
+\chapter{Final exam}
+Mixed questions from the whole course, without chapter hints. Suggested time: 60 minutes. Pass mark: 80\%.
+\section{Exam paper}\label{ex:14}
+Solutions: page~\pageref{sol:14}.
+\begin{drill}{Questions}
+\begin{enumerate}[label=\textbf{14.\arabic*},start=1,leftmargin=*]
+\item Net worth: assets \eur{85000}, liabilities \eur{52000}.
+\item Real return: nominal 6\%, inflation 2.5\%.
+\item Value of \eur{4000} at 5\% after 12 years.
+\item Tax on \eur{70000} using the chapter brackets.
+\item Break-even: fixed 4500, price 40, variable 25.
+\item Monthly payment on \eur{8000} at 7\% over 3 years.
+\item Price 84, EPS 7. P/E?
+\item Duration 6, yields up 0.5 point.
+\item 70/30 target, holdings 52{,}000 stocks and 18{,}000 bonds. Trade?
+\item \eur{100} goes $-40\%$ then $+50\%$.
+\item Explain TER, spread and marginal tax rate in one sentence each.
+\item Order these for a new earner: invest in shares, clear a 20\% card, build a full emergency fund, small buffer, take employer match.
+\item Name two reasons the 4\% rule may not apply to you.
+\item A product offers high return, no risk, limited time. Your response?
+\end{enumerate}
+\end{drill}
+
+
+\appendix
+\chapter{Solutions and verification}\label{app:sol}
+\begin{takeaway}
+\textbf{How to verify any answer:}
+\begin{enumerate}
+\item \textbf{Reverse it}: compound a present value forward; multiply a break-even quantity by its contribution.
+\item \textbf{Check units}: monthly rate with number of months, yearly with years.
+\item \textbf{Sanity-check size}: growth above the sum of deposits, effective rate at or above the nominal rate.
+\item \textbf{Recompute with a tool}: spreadsheet \texttt{FV}, \texttt{PV}, \texttt{PMT}, \texttt{NPER}, \texttt{RATE}.
+\end{enumerate}
+Amounts are rounded; differences of a euro or so are fine.
+\end{takeaway}
+\section{The core}\label{sol:1}
+\subsection*{Drill A: cash flow and savings rate}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=1,leftmargin=*]
+\item $2000-1700=300$, so \eur{300}. Rate $=300/2000=15.0\%$.
+\item $3200-2400=800$, so \eur{800}. Rate $=800/3200=25.0\%$.
+\item $1800-1950=-150$, so $-$\eur{150}. Rate $=-150/1800=-8.3\%$. A deficit: spending exceeds income.
+\item $4500-2700=1800$, so \eur{1{,}800}. Rate $=1800/4500=40.0\%$.
+\item $2600-2600=0$, so \eur{0}. Rate $=0/2600=0.0\%$.
+\item $5200-3900=1300$, so \eur{1{,}300}. Rate $=1300/5200=25.0\%$.
+\end{enumerate}
+\subsection*{Drill B: net worth}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=7,leftmargin=*]
+\item Assets \eur{7{,}000}, debts \eur{4{,}500}, net worth \eur{2{,}500}.
+\item Assets \eur{26{,}000}, debts \eur{3{,}000}, net worth \eur{23{,}000}.
+\item Assets \eur{4{,}000}, debts \eur{9{,}500}, net worth $-$\eur{5{,}500}.
+\item Assets \eur{55{,}000}, debts \eur{1{,}200}, net worth \eur{53{,}800}.
+\end{enumerate}
+\subsection*{Drill C: inflation and real return}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=11,leftmargin=*]
+\item $(1+0.030)/(1+0.020)-1=0.98\%$. Shortcut gives 1.00\%.
+\item $(1+0.010)/(1+0.040)-1=-2.88\%$. Shortcut gives -3.00\%.
+\item $(1+0.070)/(1+0.030)-1=3.88\%$. Shortcut gives 4.00\%.
+\item $(1+0.050)/(1+0.050)-1=0.00\%$. Shortcut gives 0.00\%.
+\item $(1+0.120)/(1+0.090)-1=2.75\%$. Shortcut gives 3.00\%.
+\item $(1+0.000)/(1+0.020)-1=-1.96\%$. Shortcut gives -2.00\%.
+\item $100\times1.02^{10}=122$, about \eur{122}.
+\item $1000\times1.03^{20}=1806$, about \eur{1{,}806}.
+\item $250\times1.05^{8}=369$, about \eur{369}.
+\item $10000/1.02^{15}$ = \eur{7{,}430}. Check: inflating that by 2.0\% for 15 years returns \eur{10{,}000}.
+\item $5000/1.06^{5}$ = \eur{3{,}736}. Check: inflating that by 6.0\% for 5 years returns \eur{5{,}000}.
+\end{enumerate}
+\subsection*{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=22,leftmargin=*]
+\item \textbf{False.} Wealth is what you keep: assets minus liabilities.
+\item \textbf{False.} Prices still rise, only more slowly. Falling prices are deflation.
+\item \textbf{True.} Cash and debt both fall by 500. Interest paid, however, does reduce net worth.
+\item \textbf{True.} If inflation exceeds it.
+\end{enumerate}
+\subsection*{Sort and explain}
+\begin{enumerate}[label=\textbf{1.\arabic*},start=26,leftmargin=*]
+\item Assets: shares, savings account, money owed to you (if recoverable). Liabilities: mortgage, unpaid tax.
+\item Fixed: rent, streaming. Variable: electricity (usage), restaurants.
+\item Opportunity cost \eur{120} (before tax); net gain about \eur{80} minus materials, ignoring quality and enjoyment.
+\end{enumerate}
+\section{Mathematics of money}\label{sol:2}
+\subsection*{Drill A: compound growth}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=1,leftmargin=*]
+\item $1000\times1.05^{3}$ = \eur{1{,}157.63}. Simple interest would give \eur{1{,}150.00}.
+\item $2500\times1.04^{10}$ = \eur{3{,}700.61}. Simple interest would give \eur{3{,}500.00}.
+\item $10000\times1.07^{20}$ = \eur{38{,}696.84}. Simple interest would give \eur{24{,}000.00}.
+\item $500\times1.08^{30}$ = \eur{5{,}031.33}. Simple interest would give \eur{1{,}700.00}.
+\item $7500\times1.02^{5}$ = \eur{8{,}280.61}. Simple interest would give \eur{8{,}250.00}.
+\item $3000\times1.10^{7}$ = \eur{5{,}846.15}. Simple interest would give \eur{5{,}100.00}.
+\end{enumerate}
+\subsection*{Drill B: run it backwards (present value, rate, time)}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=7,leftmargin=*]
+\item $5000/1.04^{5}$ = \eur{4{,}109.64}. Verify by compounding it forward.
+\item $20000/1.06^{10}$ = \eur{11{,}167.90}. Verify by compounding it forward.
+\item $100000/1.05^{25}$ = \eur{29{,}530.28}. Verify by compounding it forward.
+\item $(1500/1000)^{1/5}-1=8.45\%$.
+\item $(8000/4000)^{1/9}-1=8.01\%$.
+\item $(9000/10000)^{1/3}-1=-3.45\%$.
+\item Rule: $72/3=24.0$. Exact: $\ln 2/\ln(1.03)=23.4$ years.
+\item Rule: $72/6=12.0$. Exact: $\ln 2/\ln(1.06)=11.9$ years.
+\item Rule: $72/9=8.0$. Exact: $\ln 2/\ln(1.09)=8.0$ years.
+\item Rule: $72/12=6.0$. Exact: $\ln 2/\ln(1.12)=6.1$ years.
+\end{enumerate}
+\subsection*{Drill C: effective rates}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=17,leftmargin=*]
+\item $(1+0.06/2)^{2}-1=6.09\%$.
+\item $(1+0.08/4)^{4}-1=8.24\%$.
+\item $(1+0.12/12)^{12}-1=12.68\%$.
+\item $(1+0.24/12)^{12}-1=26.82\%$.
+\item $(1+0.05/365)^{365}-1=5.13\%$.
+\end{enumerate}
+\subsection*{Drill D: regular payments}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=22,leftmargin=*]
+\item $r=0.05/12$, $n=120$: \eur{15{,}528}. Paid in \eur{12{,}000}; growth \eur{3{,}528}.
+\item $r=0.06/12$, $n=240$: \eur{138{,}612}. Paid in \eur{72{,}000}; growth \eur{66{,}612}.
+\item $r=0.07/12$, $n=480$: \eur{131{,}241}. Paid in \eur{24{,}000}; growth \eur{107{,}241}.
+\item $r=0.03/12$, $n=60$: \eur{32{,}323}. Paid in \eur{30{,}000}; growth \eur{2{,}323}.
+\item $C=FV\cdot r/((1+r)^n-1)$ = \eur{265.81}.
+\item $C=FV\cdot r/((1+r)^n-1)$ = \eur{321.99}.
+\item $C=FV\cdot r/((1+r)^n-1)$ = \eur{248.88}.
+\end{enumerate}
+\subsection*{Drill E: percentages and recovery}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=29,leftmargin=*]
+\item $0.1/(1-0.1)=11.1\%$.
+\item $0.2/(1-0.2)=25.0\%$.
+\item $0.33/(1-0.33)=49.3\%$.
+\item $0.6/(1-0.6)=150.0\%$.
+\item $0.8/(1-0.8)=400.0\%$.
+\item +1 percentage point, 100 bp, +50\% relative.
+\end{enumerate}
+\subsection*{Spot the error}
+\begin{enumerate}[label=\textbf{2.\arabic*},start=35,leftmargin=*]
+\item Effective cost is $1.01^{12}-1=12.68\%$, plus any fees.
+\item That is simple interest. Compound: \eur{1331}.
+\item Units do not match: with a monthly rate, $n=120$.
+\end{enumerate}
+\section{Earning}\label{sol:3}
+\subsection*{Drill A: progressive tax (0\% to 10{,}000; 20\% to 40{,}000; 40\% above)}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=1,leftmargin=*]
+\item Tax \eur{0}; effective 0.0\%; marginal 0\%.
+\item Tax \eur{3{,}000}; effective 12.0\%; marginal 20\%.
+\item Tax \eur{6{,}000}; effective 15.0\%; marginal 20\%.
+\item Tax \eur{14{,}000}; effective 23.3\%; marginal 40\%.
+\item Tax \eur{38{,}000}; effective 31.7\%; marginal 40\%.
+\item Extra tax \eur{1{,}000}, so you keep \eur{2{,}000} of \eur{3000}.
+\end{enumerate}
+\subsection*{Drill B: freelance rates}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=7,leftmargin=*]
+\item $(40000+5000+5000)/200$ = \eur{250.00}.
+\item $(60000+8000+7000)/180$ = \eur{416.67}.
+\item $(30000+3000+2000)/160$ = \eur{218.75}.
+\end{enumerate}
+\subsection*{Drill C: equity vesting}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=10,leftmargin=*]
+\item Nothing: before the cliff.
+\item $4800\times12/48=1,200$ units.
+\item $4800\times30/48=3,000$ units.
+\item $3600\times36/36=3,600$ units.
+\end{enumerate}
+\subsection*{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=14,leftmargin=*]
+\item \textbf{False.} Only on the part above the threshold, under ordinary bracket rules.
+\end{enumerate}
+\subsection*{Case studies}
+\begin{enumerate}[label=\textbf{3.\arabic*},start=15,leftmargin=*]
+\item A totals \eur{44100} before tax; B \eur{44000} and costs 100 hours plus travel. A is better on these facts; also weigh prospects and security, and pension access limits.
+\end{enumerate}
+\section{Business fundamentals}\label{sol:4}
+\subsection*{Drill A: margin and markup}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=1,leftmargin=*]
+\item Profit \eur{40}. Margin 40.0\%; markup 66.7\%.
+\item Profit \eur{2}. Margin 20.0\%; markup 25.0\%.
+\item Profit \eur{50}. Margin 66.7\%; markup 200.0\%.
+\item Profit \eur{30}. Margin 20.0\%; markup 25.0\%.
+\item $30/(1-0.4)$ = \eur{50.00}.
+\item $70/(1-0.3)$ = \eur{100.00}.
+\item $12/(1-0.6)$ = \eur{30.00}.
+\end{enumerate}
+\subsection*{Drill B: break-even, LTV, runway}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=8,leftmargin=*]
+\item $3000/(50-20)=100.0$, so 100 units. Profit at 150: \eur{1{,}500}.
+\item $8000/(25-9)=500.0$, so 500 units. Profit at 400: $-$\eur{1{,}600}.
+\item $1200/(15-3)=100.0$, so 100 units. Profit at 250: \eur{1{,}800}.
+\item $20000/(200-120)=250.0$, so 250 units. Profit at 300: \eur{4{,}000}.
+\item LTV $=20/0.05$ = \eur{400}; ratio 4.0.
+\item LTV $=12/0.08$ = \eur{150}; ratio 1.7.
+\item LTV $=45/0.03$ = \eur{1{,}500}; ratio 3.8.
+\item Net burn \eur{8{,}000}; runway $60000/8000=7.5$ months.
+\item Net burn \eur{2{,}500}; runway $25000/2500=10.0$ months.
+\end{enumerate}
+\subsection*{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=17,leftmargin=*]
+\item \textbf{True.} Timing of receipts and payments.
+\item \textbf{False.} A 50\% markup is a 33.3\% margin.
+\end{enumerate}
+\subsection*{Case studies}
+\begin{enumerate}[label=\textbf{4.\arabic*},start=19,leftmargin=*]
+\item $1.08^{12}-1\approx152\%$ a year, guaranteed, with recruitment rewards: classic Ponzi/pyramid signs. Do not invest; report it.
+\item Examples: ten buyer interviews asking what they pay today; a landing page with a pre-order button; delivering the service manually to one paying customer. A good test states the failing result in advance.
+\end{enumerate}
+\section{Budgeting and saving}\label{sol:5}
+\subsection*{Drill A: 50/30/20}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=1,leftmargin=*]
+\item Needs \eur{800}, wants \eur{480}, saving \eur{320}. Check: the three sum to \eur{1{,}600}.
+\item Needs \eur{1{,}250}, wants \eur{750}, saving \eur{500}. Check: the three sum to \eur{2{,}500}.
+\item Needs \eur{1{,}700}, wants \eur{1{,}020}, saving \eur{680}. Check: the three sum to \eur{3{,}400}.
+\item Needs \eur{2{,}400}, wants \eur{1{,}440}, saving \eur{960}. Check: the three sum to \eur{4{,}800}.
+\end{enumerate}
+\subsection*{Drill B: emergency and sinking funds}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=5,leftmargin=*]
+\item Target \eur{3{,}600}; time $3600/300=12.0$, so 12 months.
+\item Target \eur{10{,}800}; time $10800/450=24.0$, so 24 months.
+\item Target \eur{3{,}600}; time $3600/125=28.8$, so 29 months.
+\item Target \eur{15{,}000}; time $15000/600=25.0$, so 25 months.
+\item $540/12$ = \eur{45.00}.
+\item $1500/8$ = \eur{187.50}.
+\item $900/18$ = \eur{50.00}.
+\end{enumerate}
+\subsection*{Drill C: the value of small recurring costs}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=12,leftmargin=*]
+\item \eur{2{,}329} (assumed return, not guaranteed).
+\item \eur{16{,}441} (assumed return, not guaranteed).
+\item \eur{83{,}226} (assumed return, not guaranteed).
+\end{enumerate}
+\subsection*{Multiple choice}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=15,leftmargin=*]
+\item \textbf{(b)}. Safety and access matter more than return.
+\item \textbf{(b)}. It is expected.
+\item \textbf{(a)}. Only deposits, up to the limit.
+\end{enumerate}
+\subsection*{Case study}
+\begin{enumerate}[label=\textbf{5.\arabic*},start=18,leftmargin=*]
+\item Total 2300, deficit \eur{100}. To save 220 she needs 320 of changes, e.g. leisure $-200$, subscriptions $-50$, other $-70$. Needs 1550 are 70\% of pay, so strict 50/30/20 is unrealistic here; housing or income is the longer lever.
+\end{enumerate}
+\section{Debt and credit}\label{sol:6}
+\subsection*{Drill A: loan payments and total cost}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=1,leftmargin=*]
+\item Payment \eur{234.85}; total paid \eur{11{,}273}; interest \eur{1{,}273}.
+\item Payment \eur{311.38}; total paid \eur{18{,}683}; interest \eur{3{,}683}.
+\item Payment \eur{1{,}055.67}; total paid \eur{316{,}702}; interest \eur{116{,}702}.
+\item Payment \eur{1{,}479.38}; total paid \eur{266{,}288}; interest \eur{66{,}288}.
+\item Payment \eur{1{,}288.60}; total paid \eur{386{,}581}; interest \eur{186{,}581}.
+\end{enumerate}
+\subsection*{Drill B: first-month split and loan-to-value}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=6,leftmargin=*]
+\item Interest $=5000\times0.18/12$ = \eur{75.00}; principal \eur{75.00}; balance \eur{4{,}925.00}.
+\item Interest $=120000\times0.036/12$ = \eur{360.00}; principal \eur{340.00}; balance \eur{119{,}660.00}.
+\item Interest $=2000\times0.24/12$ = \eur{40.00}; principal \eur{10.00}; balance \eur{1{,}990.00}.
+\item $(250000-50000)/250000=80.0\%$.
+\item $(180000-18000)/180000=90.0\%$.
+\item $(400000-160000)/400000=60.0\%$.
+\end{enumerate}
+\subsection*{Drill C: how long to clear a card?}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=12,leftmargin=*]
+\item 67 months, about \eur{1{,}323} interest.
+\item 25 months, about \eur{453} interest.
+\item 12 months, about \eur{206} interest.
+\item 56 months, about \eur{3{,}322} interest.
+\end{enumerate}
+\subsection*{Decisions}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=16,leftmargin=*]
+\item Avalanche B, C, A. Snowball A, C, B. Minimums are paid on all in both.
+\item Repay the card: 19\% saved for certain beats an uncertain 7\%. Keep a small buffer first.
+\item Total $400\times36=14400$ versus $260\times72=18720$: it costs \eur{4,320} more, despite the lower payment.
+\item Owning 1150 against renting 1000 per month. Price growth, stay length and transaction costs can reverse the result.
+\item Collateral lowers the lender's loss if you default, so secured debt is usually cheaper; you risk losing the asset.
+\end{enumerate}
+\subsection*{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{6.\arabic*},start=21,leftmargin=*]
+\item \textbf{False.} Avalanche minimises interest.
+\item \textbf{True.} Interest accrues for longer.
+\item \textbf{False.} It maximises time and interest.
+\end{enumerate}
+\section{Asset classes}\label{sol:7}
+\subsection*{Drill A: share ratios}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=1,leftmargin=*]
+\item P/E 20.0; yield 2.00\%; market cap 5,000 million euros.
+\item P/E 30.0; yield 2.00\%; market cap 4,200 million euros.
+\item P/E 6.0; yield 7.00\%; market cap 9,000 million euros.
+\item P/E 80.0; yield 0.00\%; market cap 19,200 million euros.
+\end{enumerate}
+\subsection*{Drill B: bonds}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=5,leftmargin=*]
+\item Coupon \eur{50}; yield 5.26\%; discount.
+\item Coupon \eur{30}; yield 2.78\%; premium.
+\item Coupon \eur{40}; yield 4.60\%; discount.
+\item Coupon \eur{60}; yield 5.36\%; premium.
+\item $-2\times(+1)=-2.0\%$ (approximation; ignores convexity).
+\item $-7\times(+1)=-7.0\%$ (approximation; ignores convexity).
+\item $-15\times(+2)=-30.0\%$ (approximation; ignores convexity).
+\item $-10\times(-1)=+10.0\%$ (approximation; ignores convexity).
+\item $40/1.03+1040/1.03^2$ = \eur{1{,}019.13}.
+\item $40/1.04+1040/1.04^2$ = \eur{1{,}000.00}.
+\item $40/1.06+1040/1.06^2$ = \eur{963.33}.
+\end{enumerate}
+\subsection*{Drill C: property yields}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=16,leftmargin=*]
+\item Gross $=9000/150000=6.00\%$; net $=(9000-2000)/(150000+12000)=4.32\%$.
+\item Gross $=10800/220000=4.91\%$; net $=(10800-3500)/(220000+18000)=3.07\%$.
+\item Gross $=6600/90000=7.33\%$; net $=(6600-1800)/(90000+8000)=4.90\%$.
+\end{enumerate}
+\subsection*{Multiple choice}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=19,leftmargin=*]
+\item \textbf{(b)}. Coupons are promised, subject to default.
+\item \textbf{(b)}. New bonds pay more.
+\item \textbf{(c)}. Short horizon.
+\end{enumerate}
+\subsection*{Think with nuance}
+\begin{enumerate}[label=\textbf{7.\arabic*},start=22,leftmargin=*]
+\item Not necessarily: earnings may be about to fall or be one-off. Compare with the sector and examine debt and cash flow.
+\item A high yield often reflects a fallen price and an expected dividend cut.
+\end{enumerate}
+\section{Funds, fees and taxes}\label{sol:8}
+\subsection*{Drill A: the cost of fees}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=1,leftmargin=*]
+\item Low fee \eur{17{,}573}; high fee \eur{16{,}289}; difference \eur{1{,}284}.
+\item Low fee \eur{54{,}271}; high fee \eur{43{,}219}; difference \eur{11{,}052}.
+\item Low fee \eur{77{,}206}; high fee \eur{60{,}293}; difference \eur{16{,}914}.
+\item Low fee \eur{359{,}723}; high fee \eur{197{,}304}; difference \eur{162{,}419}.
+\end{enumerate}
+\subsection*{Drill B: employer match and spread}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=5,leftmargin=*]
+\item You \eur{1{,}500}, employer \eur{1{,}500}, total \eur{3{,}000}.
+\item You \eur{2{,}700}, employer \eur{1{,}350}, total \eur{4{,}050}.
+\item You \eur{2{,}400}, employer \eur{1{,}800}, total \eur{4{,}200}.
+\item 0.10; 0.10\%.
+\item 0.40; 1.60\%.
+\item 0.20; 10.00\%.
+\end{enumerate}
+\subsection*{Drill C: taxes}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=11,leftmargin=*]
+\item Gain \eur{3{,}000}; tax \eur{750}; net \eur{2{,}250}.
+\item Gain \eur{3{,}500}; tax \eur{1{,}050}; net \eur{2{,}450}.
+\item Gain \eur{11{,}000}; tax \eur{2{,}090}; net \eur{8{,}910}.
+\item Deferred: $3000\times0.80$ = \eur{2{,}400}. Taxed now: $1000\times0.70\times3$ = \eur{2{,}100}. Deferred wins.
+\item Deferred: $3000\times0.70$ = \eur{2{,}100}. Taxed now: $1000\times0.80\times3$ = \eur{2{,}400}. Taxed-now wins.
+\item Deferred: $3000\times0.75$ = \eur{2{,}250}. Taxed now: $1000\times0.75\times3$ = \eur{2{,}250}. Equal.
+\end{enumerate}
+\subsection*{Multiple choice}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=17,leftmargin=*]
+\item \textbf{(b)}. Your price or better; it may not fill.
+\item \textbf{(b)}. Tax rules may still apply.
+\item \textbf{(b)}. It reduces the return every year.
+\end{enumerate}
+\subsection*{Read between the lines}
+\begin{enumerate}[label=\textbf{8.\arabic*},start=20,leftmargin=*]
+\item One year says little. Compare with the right benchmark over many years, after fees, at similar risk.
+\item Licence, asset segregation and compensation scheme, total fees including currency conversion, products and tax reporting.
+\end{enumerate}
+\section{Portfolios}\label{sol:9}
+\subsection*{Drill A: portfolio return and volatility}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=1,leftmargin=*]
+\item Return 5.40\%; volatility 12.00\%. Weighted average of volatilities: 12.00\%.
+\item Return 5.40\%; volatility 10.35\%. Weighted average of volatilities: 12.00\%.
+\item Return 5.40\%; volatility 9.17\%. Weighted average of volatilities: 12.00\%.
+\item Return 6.60\%; volatility 14.53\%. Weighted average of volatilities: 15.00\%.
+\item Return 4.20\%; volatility 6.98\%. Weighted average of volatilities: 9.00\%.
+\end{enumerate}
+\subsection*{Drill B: rebalancing}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=6,leftmargin=*]
+\item Total \eur{10{,}000}, target stocks \eur{6{,}000}: sell \eur{1{,}200} of stocks, buy bonds.
+\item Total \eur{8{,}000}, target stocks \eur{4{,}800}: buy \eur{800} of stocks with bonds.
+\item Total \eur{50{,}000}, target stocks \eur{40{,}000}: sell \eur{5{,}000} of stocks, buy bonds.
+\item Total \eur{40{,}000}, target stocks \eur{20{,}000}: buy \eur{2{,}000} of stocks with bonds.
+\end{enumerate}
+\subsection*{Drill C: CAGR versus average}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=10,leftmargin=*]
+\item Average 10.00\%; value \eur{121.00}; CAGR 10.00\%.
+\item Average 10.00\%; value \eur{117.00}; CAGR 8.17\%.
+\item Average 0.00\%; value \eur{75.00}; CAGR -13.40\%.
+\item Average 6.67\%; value \eur{115.20}; CAGR 4.83\%.
+\item Average 3.50\%; value \eur{112.07}; CAGR 2.89\%.
+\end{enumerate}
+\subsection*{Drill D: dollar-cost averaging}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=15,leftmargin=*]
+\item Units 52.500; average cost \eur{7.62} (mean price \eur{8.25}); value \eur{525.00}.
+\item Units 30.000; average cost \eur{13.33} (mean price \eur{14.25}); value \eur{600.00}.
+\item Units 29.583; average cost \eur{13.52} (mean price \eur{14.50}); value \eur{295.83}.
+\end{enumerate}
+\subsection*{Judgement calls}
+\begin{enumerate}[label=\textbf{9.\arabic*},start=18,leftmargin=*]
+\item Too short: a 40\% fall could not be waited out. Use savings, deposits or short high-quality bonds.
+\item Probably much overlap and a US/technology tilt plus employer concentration. Look through to the holdings.
+\item Your willingness to bear risk is lower than assumed: hold fewer stocks, automate, and write the crash rule in advance.
+\end{enumerate}
+\section{Risk and valuation}\label{sol:10}
+\subsection*{Drill A: Sharpe ratio and CAPM}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=1,leftmargin=*]
+\item $(9-3)/15=0.40$.
+\item $(6-3)/5=0.60$.
+\item $(14-2)/30=0.40$.
+\item $(2-3)/8=-0.12$.
+\item $3+1.0(8-3)=8.0\%$.
+\item $3+1.5(8-3)=10.5\%$.
+\item $2+0.6(7-2)=5.0\%$.
+\item $3+0.0(8-3)=3.0\%$.
+\end{enumerate}
+\subsection*{Drill B: drawdown}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=9,leftmargin=*]
+\item 25.0\% (measured from the running peak).
+\item 45.5\% (measured from the running peak).
+\item 50.0\% (measured from the running peak).
+\end{enumerate}
+\subsection*{Drill C: Gordon model and DCF}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=12,leftmargin=*]
+\item $2/(0.08-0.03)$ = \eur{40.00}.
+\item $2/(0.08-0.05)$ = \eur{66.67}.
+\item $2/(0.09-0.03)$ = \eur{33.33}.
+\item $5/(0.1-0.02)$ = \eur{62.50}.
+\item $\sum CF_t/1.05^t$ = \eur{272.32}.
+\item $\sum CF_t/1.10^t$ = \eur{481.59}.
+\item $\sum CF_t/1.08^t$ = \eur{922.69}.
+\end{enumerate}
+\subsection*{Interpretation}
+\begin{enumerate}[label=\textbf{10.\arabic*},start=19,leftmargin=*]
+\item Sharpe A $0.40$, B $0.60$: B, on this past measure only.
+\item Two points of growth raise value from 40 to 66.67: valuations are very sensitive to assumptions.
+\item The infinite sum of growing dividends does not converge; no company outgrows the discount rate forever.
+\end{enumerate}
+\section{Leverage and derivatives}\label{sol:11}
+\subsection*{Drill A: leverage}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=1,leftmargin=*]
+\item $2(10)-(2-1)(4)=+16\%$.
+\item $2(-10)-(2-1)(4)=-24\%$.
+\item $3(2)-(3-1)(5)=-4\%$.
+\item $5(-20)-(5-1)(4)=-116\%$. You lose more than everything you put in.
+\item $4(15)-(4-1)(6)=+42\%$.
+\end{enumerate}
+\subsection*{Drill B: option profit at expiry (per share)}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=6,leftmargin=*]
+\item Payoff 20 minus 5 = +15. Break-even 105.
+\item Payoff 3 minus 5 = -2. Break-even 105.
+\item Payoff 0 minus 5 = -5. Break-even 105.
+\item Payoff 10 minus 3 = +7. Break-even 47.
+\item Payoff 0 minus 3 = -3. Break-even 47.
+\item Payoff 2 minus 2 = +0. Break-even 32.
+\end{enumerate}
+\subsection*{Drill C: expected value and Kelly}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=12,leftmargin=*]
+\item EV $=0.6\times1-0.40=+0.20$; Kelly 20.0\%.
+\item EV $=0.5\times2-0.50=+0.50$; Kelly 25.0\%.
+\item EV $=0.3\times3-0.70=+0.20$; Kelly 6.7\%.
+\item EV $=0.45\times1-0.55=-0.10$; Kelly -10.0\%. Do not bet.
+\item EV $=0.2\times6-0.80=+0.40$; Kelly 6.7\%.
+\end{enumerate}
+\subsection*{True or false (justify your answer)}
+\begin{enumerate}[label=\textbf{11.\arabic*},start=17,leftmargin=*]
+\item \textbf{False.} The maximum loss is the premium.
+\item \textbf{False.} The price can rise without limit.
+\item \textbf{True.} Like insurance.
+\end{enumerate}
+\section{Protection and behaviour}\label{sol:12}
+\subsection*{Drill A: expected cost of insurance}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=1,leftmargin=*]
+\item Expected loss \eur{200}, below the premium (the insurer's margin). Insure: the loss would be ruinous.
+\item Expected loss \eur{32}, below the premium (the insurer's margin). Self-insure if you can pay it from savings.
+\item Expected loss \eur{300}, below the premium (the insurer's margin). Insure: the loss would be ruinous.
+\item Expected loss \eur{70}, below the premium (the insurer's margin). Self-insure if you can pay it from savings.
+\end{enumerate}
+\subsection*{Drill B: name the bias}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=5,leftmargin=*]
+\item Anchoring, with loss aversion.
+\item Herding / FOMO.
+\item Recency bias.
+\item Sunk cost.
+\item Confirmation bias.
+\item Overconfidence.
+\item Present bias.
+\end{enumerate}
+\subsection*{What would you do?}
+\begin{enumerate}[label=\textbf{12.\arabic*},start=12,leftmargin=*]
+\item Hang up, call the number on your card. Banks do not ask this.
+\item People whose death would leave dependants or co-borrowers short; a single person with none usually has little need.
+\end{enumerate}
+\section{Independence and planning}\label{sol:13}
+\subsection*{Drill A: FI number}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=1,leftmargin=*]
+\item $(24000-0)/0.04$ = \eur{600{,}000}.
+\item $(36000-12000)/0.04$ = \eur{600{,}000}.
+\item $(36000-12000)/0.035$ = \eur{685{,}714}.
+\item $(50000-15000)/0.03$ = \eur{1{,}166{,}667}.
+\end{enumerate}
+\subsection*{Drill B: years to target (yearly, end of year)}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=5,leftmargin=*]
+\item 26 years (first year the balance reaches the goal).
+\item 17 years (first year the balance reaches the goal).
+\item 22 years (first year the balance reaches the goal).
+\item 19 years (first year the balance reaches the goal).
+\end{enumerate}
+\subsection*{Drill C: sequence risk}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=9,leftmargin=*]
+\item \eur{77{,}720}.
+\item \eur{85{,}280}.
+\item \eur{80{,}840}.
+\item Withdrawals after an early loss are taken from a smaller pot, which then has less to recover with.
+\end{enumerate}
+\subsection*{Write it}
+\begin{enumerate}[label=\textbf{13.\arabic*},start=13,leftmargin=*]
+\item Example: hold \eur{20000} in a diversified fund by 31 December 2031 by investing \eur{300} a month; reviewed yearly. Note that the return is not guaranteed.
+\item Example: I will not sell because of a price fall. If weights drift by more than 5 points I rebalance with new money first.
+\end{enumerate}
+\section{Final exam}\label{sol:14}
+\subsection*{Questions}
+\begin{enumerate}[label=\textbf{14.\arabic*},start=1,leftmargin=*]
+\item \eur{33000}.
+\item 3.41\%.
+\item \eur{7{,}183.43}.
+\item \eur{18{,}000}, effective 25.7\%.
+\item 300 units.
+\item \eur{247.02}.
+\item 12.
+\item About $-3\%$.
+\item Total 70{,}000, target 49{,}000: sell 3{,}000 of stocks, buy bonds.
+\item \eur{90}.
+\item TER: yearly fund fee. Spread: gap between bid and ask. Marginal rate: tax on the next euro.
+\item Small buffer, then match and card (match first if the match is large), full emergency fund, then invest in shares.
+\item Any two: longer retirement, non-US markets, fees, taxes, high valuations, inflexible spending.
+\item Walk away: those claims conflict and urgency is a pressure tactic.
+\end{enumerate}
+\chapter{Glossary}
+\begin{longtable}{>{\bfseries}p{4cm}p{11cm}}
+\toprule Term & Meaning\\\midrule\endhead
+Alpha & Return beyond what the risk taken predicts\\
+Amortisation & Scheduled repayment of a loan\\
+APR / APY & Annual rate without / with compounding (US usage)\\
+Asset allocation & Split of a portfolio between asset classes\\
+Basis point & 0.01 percentage point\\
+Bear / bull market & Long fall (often 20\% or more) / long rise\\
+Benchmark & Yardstick for performance\\
+Beta & Sensitivity to market moves\\
+Bond & Tradable loan\\
+CAC & Cost to acquire a customer\\
+CAGR & Constant yearly growth rate\\
+Collateral & Asset pledged against a loan\\
+Compounding & Earning returns on returns\\
+Diversification & Spreading risk\\
+Dividend & Profit paid to shareholders\\
+Drawdown & Fall from a peak\\
+Duration & Bond sensitivity to interest rates\\
+Equity & Ownership; assets minus debts\\
+ETF & Exchange-traded fund\\
+Expense ratio / TER & Yearly fund cost\\
+Hedge & Position that offsets a risk\\
+Index & Rule-based basket of assets\\
+Inflation & General rise in prices\\
+Leverage & Borrowing to enlarge exposure\\
+Liquidity & Ease of turning into cash\\
+Net worth & Assets minus liabilities\\
+P/E & Price divided by earnings per share\\
+Portfolio & All your investments together\\
+Principal & Amount invested or borrowed\\
+Rebalancing & Restoring target weights\\
+REIT & Listed property company\\
+Sharpe ratio & Excess return per unit of volatility\\
+Spread & Ask minus bid\\
+Vesting & Schedule for benefits to become yours\\
+Volatility & Size of price swings\\
+Yield & Income as a share of price\\
+\bottomrule
+\end{longtable}
+
+\chapter{Formula sheet}
+\begin{align*}
+\text{Net worth} &= \text{assets}-\text{liabilities} & r_{real} &= \tfrac{1+r}{1+i}-1\\
+FV &= PV(1+r)^n & EAR &= (1+r/m)^m-1\\
+FV_{ann} &= C\tfrac{(1+r)^n-1}{r} & PMT &= \tfrac{Pr}{1-(1+r)^{-n}}\\
+\text{Break-even} &= \tfrac{F}{p-v} & CAGR &= (V_n/V_0)^{1/n}-1\\
+\text{Sharpe} &= \tfrac{R_p-R_f}{\sigma_p} & E[R] &= R_f+\beta(E[R_m]-R_f)\\
+P &= \tfrac{D_1}{r-g} & \text{FI target} &= \tfrac{\text{spending gap}}{\text{withdrawal rate}}
+\end{align*}
+\section*{Where to go next}
+\begin{itemize}
+\item Your national financial regulator and tax authority: current rules, registers, warnings.
+\item B.~Malkiel, \emph{A Random Walk Down Wall Street}; J.~Bogle, \emph{The Little Book of Common Sense Investing}.
+\item D.~Kahneman, \emph{Thinking, Fast and Slow}: behaviour and bias.
+\item S\&P Dow Jones Indices, SPIVA reports: active versus index funds.
+\end{itemize}
+\end{document}
